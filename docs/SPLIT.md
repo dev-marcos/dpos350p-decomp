@@ -175,6 +175,46 @@ make mixed                                        # inside dpos-re
 node tools/mix_check.mjs --png build/mix          # on the host (node)
 ```
 
+## Firmware from C (step 4, branch `relink-tests`)
+
+Two more rules let every C function leave its assembly:
+
+- **Fragments the C absorbed leave too.** Assembly with no C goes when something points to it
+  and every one of those users has left (they are linked from C, and the C does not call it).
+  These are pieces the analyser had split off a function that is now C (`STATUS.md`, group
+  "frag"; `__exp_kernel` and `__frexp_core` inside `exp`/`tanh`/`frexp`), plus the unused
+  set/way loop at `0x4006A5FC`. 19 units go this way.
+- **Assembly that nothing points to stays.** It is reached in a way the analysis does not see:
+  the 23 case blocks of the sample-rate switch `0x4003F2F4` are reached through a relative table.
+
+With them, `mixlink.py` links all 1,264 C functions, and none of them needs its assembly any
+more. Some pieces were at first held only by a "branch" in 4 bytes of ARM code that the analyser
+had read as a Thumb function (`func_4006a658`, `func_4005e0a8`). Those pieces are among the
+fragments that leave.
+
+`python3 tools/mixlink.py --freeze cbuild` then wrote what stays as sources (`cbuild/README.md`):
+- 42 assembly files, with the units pasted in so that `make split` cannot change them;
+- 10 data files;
+- the link script.
+
+`make firmware` builds from those files, `nonmatching/` and `data/` alone. It compiles every C
+file with the `nmbuild.py` flags, assembles `cbuild/asm`, links with `cbuild/firmware.ld`, and
+`tools/fw_reloc.py` maps each stock function to its new address.
+
+| | |
+|---|---|
+| C functions in the image | 1,264 of 1,264 |
+| assembly units kept (no C) | 71 functions, plus the vectors and the 3 data blobs |
+| assembly left out | 19 fragments |
+| image | about 581 KB, 30 KB below the ZI base |
+
+Tests:
+1. `tools/mix_check.mjs --image build/fw/app.bin --reloc build/fw/reloc.json` shows the same
+   picture as the stock image after 100, 400 and 800 frames.
+2. To check that an edit reaches the image, the toolbar fill colour was changed in
+   `main_toolbar_draw.c` and `make firmware` was run again. The toolbar came out in the new
+   colour, and everything else was unchanged.
+
 ## Regenerating
 
 ```bash

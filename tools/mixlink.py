@@ -64,6 +64,29 @@ class Analysis:
     def idx(self, a):
         return bisect.bisect_right(self.starts, a) - 1
 
+    def runs_into(self, i):
+        """function unit i has no final branch or return: it runs on into unit i + 1"""
+        if i < 0 or i + 1 >= len(self.units) or self.units[i][2] != "func":
+            return False
+        u = self.units[i]
+        th = u[3]["mode"] == "thumb"
+        lin = [(a, s) for a, s in self.em._linear(u[3]) if s > 0]
+        return bool(lin) and lin[-1][0] + lin[-1][1] == u[1] and \
+            not split.is_terminal(disasm_one(self.im, lin[-1][0], th))
+
+    def alive(self, out, roots):
+        """units that stay reachable: from the vector table, the data blobs and what the C
+        names ('roots'), through the units that stay ('out' are linked from C instead)"""
+        seen = set()
+        todo = [i for i, u in enumerate(self.units) if u[2] in ("vectors", "blob")] + list(roots)
+        while todo:
+            i = todo.pop()
+            if i in seen or i in out:
+                continue
+            seen.add(i)
+            todo.extend(self.refs[i])
+        return seen
+
     def _edges(self):
         """sym[i] = units i needs to exist; fixed[i] = (lo, hi) unit ranges that must stay
         exactly as they are if i stays; pool[i] = literals and inline data of other units that i
@@ -74,6 +97,7 @@ class Analysis:
         self.fixed = {i: [] for i in range(len(units))}
         self.pool = {i: set() for i in range(len(units))}
         self.why = {}
+        self.refs = {i: set() for i in range(len(units))}     # units i keeps alive (see alive())
         for i, u in enumerate(units):
             if u[2] != "func":
                 continue
@@ -92,6 +116,8 @@ class Analysis:
                         continue
                     raw = em.ins_text(a, ins, th, u[0]).startswith(".inst")
                     if not raw and t in im.funcs:
+                        if self.idx(t) != i:
+                            self.refs[i].add(self.idx(t))
                         continue          # call or tail call by name: the C defines it
                 if t is None:
                     continue
@@ -100,17 +126,35 @@ class Analysis:
                     continue
                 if raw:
                     self.fixed[i].append((min(i, j), max(i, j)))
+                    self.refs[i].update(range(min(i, j), max(i, j) + 1))
                 elif a in em.pcrel and t not in em.func_of:
                     self.pool[i].add(t)       # a literal or inline data: can stay without its code
                     continue
                 else:
                     self.sym[i].add(j)
+                    self.refs[i].add(j)
                 self.why.setdefault((i, j), f"0x{a:08x} -> 0x{t:08x}{' (raw)' if raw else ''}")
             # runs on into the next unit
-            if lin and lin[-1][0] + lin[-1][1] == u[1] and i + 1 < len(units) and \
-                    not split.is_terminal(disasm_one(im, lin[-1][0], th)):
+            if self.runs_into(i):
                 self.fixed[i].append((i, i + 1))
+                self.refs[i].add(i + 1)
                 self.why.setdefault((i, i + 1), "falls through")
+        # function pointers: pool words, movw/movt pairs, the vector table, the relative word
+        for la, sz in im.lit.items():
+            if sz != 8:
+                for k in range(0, sz, 4):
+                    v = im.u32(la + k)
+                    if em.func_sym(v):
+                        self.refs[self.idx(la)].add(self.idx(v & ~1))
+        for a, (_, v, _) in em.movsym.items():
+            if em.func_sym(v):
+                self.refs[self.idx(a)].add(self.idx(v & ~1))
+        for k in range(8):
+            v = im.u32(BASE + 0x20 + 4 * k)
+            if em.func_sym(v):
+                self.refs[0].add(self.idx(v & ~1))
+        for a, v in em.relwords.items():
+            self.refs[self.idx(a)].add(self.idx(v & ~1))
         # who names each data label: literal words and movw/movt of a unit, the relative word, the C
         self.data_users = {}
         for la, sz in im.lit.items():
@@ -128,15 +172,16 @@ class Analysis:
                 self.data_users.setdefault(v, set()).add("C")
 
 
-def choose(an, cands):
-    """largest set of candidate units that can leave (see module doc) and, for the others,
-    {unit: (unit that needs it, why)}"""
+def choose(an, cands, roots):
+    """largest set of candidate units that can leave (see module doc), the assembly units that
+    stay reachable, and, for candidates that cannot leave, {unit: (unit that needs it, why)}.
+    Assembly that nothing reachable uses any more (pieces of a function now linked from C that
+    the analysis had split off) is left out."""
     out, reasons = set(cands), {}
     while True:
+        live = an.alive(out, roots)
         drop = {}
-        for i in range(len(an.units)):
-            if i in out:
-                continue
+        for i in sorted(live):
             for j in an.sym[i]:
                 if j in out:
                     drop.setdefault(j, (i, an.why[(i, j)]))
@@ -146,7 +191,7 @@ def choose(an, cands):
                         drop.setdefault(j, (i, an.why.get((i, j)) or an.why.get((i, lo)) or
                                             an.why.get((i, hi)) or "fixed range"))
         if not drop:
-            return out, reasons
+            return out, live, reasons
         out -= set(drop)
         reasons.update(drop)
 
@@ -208,14 +253,14 @@ def pool_stub(an, j, targets):
     return lines, labels
 
 
-def remnants(an, gone, named, done):
+def remnants(an, gone, live, named, done):
     """data sections for the d_ labels inside units that leave and are still named: by a unit
     that stays, by the C, or by data kept already ('named' = d_ names used by stubs); 'done' =
     labels the stubs define already"""
     em, im = an.em, an.im
     need = set(named)
     for v, users in an.data_users.items():
-        if any(x == "C" or x not in gone for x in users):
+        if any(x == "C" or x in live for x in users):
             need.add(v)
     secs, files, have = {}, [], set(done)
     while True:
@@ -239,11 +284,62 @@ def remnants(an, gone, named, done):
     return files
 
 
+FW_LD = """/* DPOS350P firmware built from C (`make firmware`). Written once by tools/mixlink.py --freeze;
+ * edit freely. Loaded and run at 0x40000000; the image must end below the ZI base 0x400954A4,
+ * which the scatter-load table (cbuild/asm) zeroes at boot together with the RAM above it. */
+OUTPUT_FORMAT("elf32-littlearm")
+OUTPUT_ARCH(arm)
+ENTRY(vectors)
+SECTIONS
+{
+    .text 0x40000000 : {
+        KEEP(*(.text.40000000))          /* exception vectors: copied to the vector page at reset */
+        *(.text .text.*)
+        *(.rodata .rodata.*)
+        *(.data .data.*)                 /* loaded in place: no copy-down */
+        *(.bss .bss.* COMMON)            /* zeros inside the image */
+    }
+    __image_end = .;
+    ASSERT(__image_end <= 0x%08X, "the image runs into the ZI region")
+    /DISCARD/ : { *(.ARM.attributes) *(.comment) *(.note*) *(.ARM.exidx*) }
+}
+
+/* Names the C uses for things that are not defined in C or in cbuild/asm:
+ * RAM globals of the ZI region (fixed addresses) and old names of assembly routines. */
+%s
+"""
+
+
+def freeze(dst, sec_dir, aliases):
+    """cbuild/: the assembly that stays as self-contained files (the units of asm/ pasted in,
+    so a later `make split` does not change them) and the link script"""
+    out = dst / "asm"
+    out.mkdir(parents=True, exist_ok=True)
+    for old in out.glob("*.s"):
+        old.unlink()
+    inc = re.compile(r'^\s*\.include "(asm/[^"]+)"\s*$')
+    for s in sorted(sec_dir.glob("*.s")):
+        lines = [f"/* {s.stem}: assembly kept in the firmware built from C. Written once by"
+                 f" tools/mixlink.py --freeze from asm/ (tools/split.py); edit freely. */"]
+        for l in s.read_text().splitlines():
+            m = inc.match(l)
+            if not m:
+                lines.append(l)
+                continue
+            body = (ROOT / m.group(1)).read_text().splitlines()
+            lines.append(f"/* ---- {m.group(1)} */")
+            lines += [b for b in body if not b.startswith("/* 0x")]
+        (out / s.name).write_text("\n".join(lines) + "\n")
+    (dst / "firmware.ld").write_text(FW_LD % (RELOC_END, "\n".join(aliases)))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", help="comma-separated stock addresses: replace only these")
     ap.add_argument("--skip", help="comma-separated stock addresses to keep in assembly")
     ap.add_argument("--max", type=int, help="replace at most the first N (address order)")
+    ap.add_argument("--freeze", metavar="DIR", help="also write the assembly that stays, self-contained, "
+                    "and the link script to DIR (cbuild/: the sources of `make firmware`)")
     a = ap.parse_args()
 
     srcs = srcindex.sources()
@@ -263,8 +359,26 @@ def main():
     want = [o for o in want if o not in skip]
     if a.max is not None:
         want = want[:a.max]
-    gone, reasons = choose(an, {uidx[o] for o in want})
+    # what the C names: those functions stay reachable whatever else leaves
+    from concurrent.futures import ThreadPoolExecutor
+    syms = nmbuild.original_symbols()
+
+    def c_undef(o):
+        r = subprocess.run([CROSS + "nm", "-u", str(NM_DIR / f"func_{o:08x}.o")], capture_output=True, text=True,
+                           check=True).stdout
+        return {l.split()[-1] for l in r.splitlines() if l.strip()}
+    with ThreadPoolExecutor() as ex:
+        c_names = set().union(*ex.map(c_undef, want)) if want else set()
+    roots = {uidx[syms[n] & ~1] for n in c_names if syms.get(n) is not None and (syms[n] & ~1) in uidx}
+    # assembly that no instruction or pointer of the image reaches is reached in a way the
+    # analysis does not see (the case blocks of the 0x4003F2F4 switch, through a relative table):
+    # it stays. Only assembly whose every user leaves goes (fragments the C absorbed).
+    referred = set().union(*an.refs.values())
+    roots |= {i for i, u in enumerate(units) if u[2] == "func" and i not in referred}
+    gone, live, reasons = choose(an, {uidx[o] for o in want}, roots)
     gone_addr = {units[i][0] for i in gone}
+    dead = {i for i, u in enumerate(units) if u[2] == "func" and i not in gone and i not in live}
+    away = gone | dead
 
     OUT.mkdir(parents=True, exist_ok=True)
     sec_dir = OUT / "sections"
@@ -274,14 +388,14 @@ def main():
     # assembly: every cluster with the units that stay, plus the remnant data
     objs, ld_lines = [], []
     stubs = {}                           # gone unit -> literals that units staying read from it
-    for i in range(len(units)):
-        if i not in gone:
+    for i in sorted(live):
+        if True:
             for t in an.pool[i]:
-                if an.idx(t) in gone:
+                if an.idx(t) in away:
                     stubs.setdefault(an.idx(t), set()).add(t)
     stub_labels, stub_names = set(), set()
     for k, (i, j) in enumerate(em.clusters):
-        keep = [x for x in range(i, j + 1) if x not in gone]
+        keep = [x for x in range(i, j + 1) if x not in away]
         c0 = units[i][0]
         if c0 == RELOC_END:
             continue                     # bytes past the ZI base (packer residue): left out
@@ -289,7 +403,7 @@ def main():
             body = [f'    .section .text.{c0:08x}, "ax", %progbits']
             for x in range(i, j + 1):
                 u = units[x]
-                if x in gone:
+                if x in away:
                     if stubs.get(x):
                         ls, lb = pool_stub(an, x, stubs[x])
                         body += ls
@@ -309,12 +423,11 @@ def main():
                 objs.append(o)
                 rel = o.relative_to(ROOT).as_posix()
                 ld_lines.append(f"        KEEP({rel}(.text .text.* .rodata .rodata.* .data .data.* .bss .bss.* COMMON))")
-    rem = remnants(an, gone, stub_names, stub_labels)
+    rem = remnants(an, away, live, stub_names, stub_labels)
     for fn, lines, _ in rem:
         (sec_dir / fn).write_text("\n".join(lines) + "\n")
         objs.append(sec_dir / fn.replace(".s", ".o"))
         ld_lines.append(f"        KEEP(*(.rodata.d_{fn[4:12]}))")
-    from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor() as ex:
         list(ex.map(lambda s: subprocess.run([CROSS + "as", *split.ASFLAGS, "-I.", "-o", str(s.with_suffix(".o")),
                                               str(s)], check=True, cwd=ROOT, capture_output=True),
@@ -339,7 +452,6 @@ def main():
                 dup.append((n, defined[n], o))
             defined[n] = o
         undef |= u
-    syms = nmbuild.original_symbols()
     aliases = []
     # an asm caller may name the stock function differently from the C file
     for x in sorted(gone):
@@ -378,6 +490,8 @@ SECTIONS
 }
 %s
 """ % ("\n".join(ld_lines), RELOC_END, "\n".join(aliases)))
+    if a.freeze:
+        freeze(ROOT / a.freeze, sec_dir, aliases)
     (OUT / "objs.rsp").write_text("\n".join(o.relative_to(ROOT).as_posix() for o in objs))
     subprocess.run([CROSS + "ld", "-T", str(lds), "-Map=" + str(OUT / "app.map"), "-o", str(OUT / "app.elf"),
                     "@" + str(OUT / "objs.rsp")], check=True, cwd=ROOT)
@@ -388,7 +502,9 @@ SECTIONS
     val = {l.split()[2]: int(l.split()[0], 16) for l in st.splitlines() if len(l.split()) == 3}
     spans = []
     for x, u in enumerate(units):
-        if u[2] == "func":
+        if x in dead:
+            spans.append([u[0], u[0] + 1, 1 - u[0]])     # gone: a hook there must never fire
+        elif u[2] == "func":
             n = infos[u[0]]["name"] if x in gone else im.fname[u[0]]
             if n in val:
                 nv = val[n] & ~1
@@ -400,6 +516,8 @@ SECTIONS
     size = (OUT / "app.bin").stat().st_size
     rep = [f"C functions available: {len(srcs)}; asked for: {len(want)}; linked from C: {len(gone)}",
            f"kept in assembly although they have C: {len(want) - len(gone)}",
+           f"assembly left out, nothing reachable uses it: {len(dead)} "
+           f"({', '.join(im.fname[units[x][0]] for x in sorted(dead))})",
            f"literal stubs (pools read by assembly that stays): {len(stubs)} units, "
            f"{sum(len(v) for v in stubs.values())} literals",
            f"remnant data sections: {len(rem)} ({sum(n for _, _, n in rem)} labels)",
@@ -412,7 +530,7 @@ SECTIONS
         rep.append(f"  asm kept 0x{units[j][0]:08x} {im.fname[units[j][0]]}: needed by "
                    f"0x{units[i][0]:08x} {im.fname.get(units[i][0], units[i][2])} ({w})")
     (OUT / "report.txt").write_text("\n".join(rep) + "\n")
-    print("\n".join(rep[:6]))
+    print("\n".join(rep[:9]))
 
 
 if __name__ == "__main__":
