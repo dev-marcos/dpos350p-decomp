@@ -142,8 +142,8 @@ STATIC-CONFIRMED from the code. Names are DERIVED unless they come from the Hack
     the C see the same answers.
   - Stubs that receive stack buffers (GT911 register access, `f_getfree`, `f_mkfs` with its stack
     argument) record contents instead of addresses.
-- **Kept in asm**: `power_off`. Also `smec_job_result`'s tail at 0x4004A094, which the analyser
-  split off; the C of `smec_job_result` covers the whole function.
+- **`power_off`** is C since batch 85. Also `smec_job_result`'s tail at 0x4004A094, which the
+  analyser split off; the C of `smec_job_result` covers the whole function.
 
 ## Battery monitor, front-end set-up, lane levels, POST multiplex check (batch 12)
 
@@ -763,9 +763,9 @@ the code does. The meaning of most SYS_INFO fields is still OPEN.
   - the command is 0x02 with a 3-byte address, or 0x12 with a 4-byte address;
   - the data follows in the same `sys_spi_write_then_write`;
   - it returns 0, or −1 when the write enable or the transfer failed.
-- **Left in assembly on purpose**: 0x4003F2F4..0x4003F894 is a single time-base switch
-  function. The analyser split it into 0x4003F2F4, about 24 fragments of 16 to 28 bytes
-  (0x4003F4A4..0x4003F6E8) and 0x4003F704. It needs its own batch with corrected bounds.
+- **Time-base switch**: 0x4003F2F4..0x4003F894 is a single function. The analyser split it
+  into 0x4003F2F4, 23 fragments of 16 to 28 bytes (0x4003F4A4..0x4003F6E8) and 0x4003F704.
+  It is C since batch 85 (`sample_rate_params_set`).
 
 ## Settings image sections, UI text table and the entry pad (batch 26)
 
@@ -1103,11 +1103,11 @@ Spec: `tools/platform_spec/zb_draw_prims.py`, 14 functions. Tests: `tools/emu/te
     SYS+0x800 and SYS+0x801;
   - `channel_minmax_stats(ch)` computes the max, min, mean and range of the middle half of the
     samples of channel ch.
-- Still in assembly:
+- Undefined stock behaviour:
   - 0x4002D164 (text width): for an invalid UTF-8 lead byte it uses a length register that
     was never set;
-  - 0x400300E8, the counterpart of `marker_value_add`: when the value is absent it uses an
-    index register that was never set.
+  - 0x400300E8 (`marker_value_remove` since batch 85), the counterpart of `marker_value_add`:
+    when the value is absent it uses an index register that was never set.
 
 ## View and zoom, MMU, FFT, boot steps, window polling (batch 34)
 
@@ -1662,8 +1662,9 @@ What the values mean on the real probe is DERIVED and was not measured on the de
   the list at SYS+0x880 and let the stock loop call `measure_channel`; the average at
   SYS+0x9A8 / SYS+0xA08 + 8*(n-1) is the value to show.
 - **OPEN:**
-  - 0x400300E8 (remove an item from the measurement list) shifts the list starting from an
-    uninitialised register when the item is not found; not rewritten.
+  - 0x400300E8 (`marker_value_remove`, remove an item from the measurement list) shifts the
+    list starting from an uninitialised register when the item is not found. The C of batch 85
+    only clears slot 23 in that case.
   - `measure_item_draw`: for |v| >= 1e14 the stock code leaves the decimals and prefix
     uninitialised; here they start at 0. Kinds outside 1..12 read the caller's registers and are
     not tested.
@@ -2033,10 +2034,10 @@ quantities (trigger level, edge, window) are DERIVED from how the code uses them
     - u16 SYS+0x29E = the offset of the nearer crossing from c (the right one on a tie). When
       only the right one is found, the left distance counts as the window edge. When none is
       found nothing is stored.
-- **Not converted: the sample-rate table of 0x4003F2F4** (with its tail 0x4003F704). It is read
-  from the disassembly (STATIC-CONFIRMED) but left as assembly:
+- **The sample-rate table of 0x4003F2F4** (with its tail 0x4003F704; C since batch 85,
+  `sample_rate_params_set`):
   - key = ((u64 0x405453A0) x (SYS+0x524 / byte SYS+0x1B1)), times 100 / u16 SYS+0x1C unless byte
-    SYS+0x588 is 11, then halved;
+    SYS+0x588 is 11; the key is then halved in both cases;
   - a 64-bit switch (helper 0x400657FC, 24 entries) sets the FPGA parameters of batch 52:
     byte +0x6E4 = 64 - a, byte +0x6E5 = 64 - b, bytes +0x6E6 / +0x6E7 and word +0x6E8:
 
@@ -2463,9 +2464,9 @@ DERIVED. The menu meanings come from the English labels of the text table (`buil
     - width u16 SYS+0x24 = C x width / step, at least 6.
   - The symbol table splits this function at 0x40042024, 0x400421A0 and 0x40042200. The spec
     entry covers all the pieces.
-- **Still assembly:** 0x4003F2F4, the sample-rate table (see the note just before the batch 55 section).
-  Its default case reads a stack word that is never written and the caller's registers, so it
-  stays as it is.
+- **0x4003F2F4**, the sample-rate table (see the note just before the batch 55 section), is C
+  since batch 85. Its default case reads a stack word that is never written and the caller's
+  registers; the C leaves the fields unchanged there.
 
 ## Bode and level-view toolbars and settings bars (batch 64)
 
@@ -3285,6 +3286,42 @@ rows 25 px instead of 33). The rows alternate in colour through `row_shade_toggl
 
 Labels are grey 0x999999 in font 0x42E65418. Values are white in font 0x42E66258, and the differences
 are shown as absolute values.
+
+## Assembly with undefined stock paths, now C (batch 85, branch `relink-tests`)
+
+C files only (no spec). Tests: `tools/emu/tests/fpga.py`, `platform.py`, `sweep.py`.
+EQUIVALENT in the emulator on the defined inputs; not run on the device.
+
+These functions were kept in assembly because a path of the stock code reads values nobody
+wrote, so no C can be EQUIVALENT on every input. The C does the defined part and picks a fixed
+value (0, or "leave unchanged") for the undefined one. Each file says so in a "Quirk not kept"
+paragraph, and the tests stay on the defined inputs.
+
+| Function | Stock | Undefined path | What the C does there |
+|---|---|---|---|
+| `sample_rate_params_set` | 0x4003F2F4 (one function with its 23 case blocks and tail, `Covers:` line) | a key outside the 24-entry table switches on an unwritten stack word | leaves +0x6E4..+0x6E8 unchanged |
+| `marker_value_remove` | 0x400300E8 | value not in the list: shifts from the caller's ip | only clears slot 23 |
+| `fft_level_stats` | 0x40061F10 | loops that do not run or find nothing leave d10, d12, d13, d15 and a stack word as they were | uses 0 |
+| `csi_set_fmt` | 0x40065D04 | per-channel stack arrays of which only element 0 of some is written | uses 0 (buffer lengths and the +0x50 total are 0) |
+| `mmc_read_csd_cid` | 0x40068134 | copies 4 bytes from past its response buffer to info +0x50 | stores 0 |
+
+Two more that had no C for other reasons:
+- `power_off` (0x4004A1B4): FPGA selector 3, data byte 1, then waits forever for the supply to
+  drop. The harness accepts a `while (1);` as the end of a run.
+- `__aeabi_memset_entry` (0x4005C604, `Covers:` 0x4005C604-0x4005C678): memset with the run-time
+  argument order (dst, n, value), filling from the end down. The analyser had split it at its
+  inner entries 0x4005C630 and 0x4005C664.
+
+`mmc_read_csd_cid` in detail (r[0..3] = resp[3], resp[2], resp[1], resp[0] after CMD9):
+- CSD 2.0 (r[0] bits 31:30 not both clear) unless the card type 0x42E68CB8 is 3:
+  C_SIZE = (r[1] & 0x3F) << 16 | r[2] >> 16, (C_SIZE + 1) x 1024 sectors;
+- CSD 1.0: (C_SIZE + 1) << (C_SIZE_MULT + 2) << READ_BL_LEN bytes;
+- info +4 sectors (also `mmc_capacity`), +8 KB, +0xC = 512; after CMD10, +0x10 manufacturer id
+  and +0x30..+0x34 five bytes of the CID.
+
+`csi_set_fmt`: offset (0, 0) from fmt +0x24 / +0x28. Then one `csi_set_size` per channel, for
+fmt[1] groups of fmt[0] channels. Channel 0 is fmt +4 wide and fmt +8 high, and the height is
+halved when s8 fmt[0x4C] is 4, 8 or 9.
 
 ## Not yet rewritten (next batches)
 

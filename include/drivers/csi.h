@@ -22,6 +22,7 @@ void csi_set_buffer_address(u32 sel, u32 ch, u32 buf, u64 addr);                
 void csi_capture_start(u32 sel, u32 ch_total, u32 mode);                                         /* 0x40065A98 */
 void csi_set_size(u32 sel, u32 ch, u32 hor_len, u32 ver_len, u32 buf_len_y, u32 buf_len_c);      /* 0x40065AE8 */
 void csi_set_offset(u32 sel, u32 ch, u32 hor_start, u32 ver_start);                              /* 0x40065B70 */
+int csi_set_fmt(u32 sel, void *ifc, void *fmt);                                                   /* 0x40065D04 */
 void csi_int_enable(u32 sel, u32 ch, u32 bits);                                                  /* 0x40065BB8 */
 void csi_int_get_status(u32 sel, u32 ch, unsigned char *st);                                     /* 0x40065BD4 */
 void csi_int_clear_status(u32 sel, u32 ch, u32 bits);                                            /* 0x40065C50 */

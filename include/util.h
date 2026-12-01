@@ -7,6 +7,7 @@
 
 u32 marker_value_present(u32 mode, int v);                                                    /* 0x400301A8 */
 unsigned char *str_copy(unsigned char *d, const unsigned char *s);                               /* 0x400342B4 */
+void *__aeabi_memset_entry(void *d, u32 n, u32 c);                                               /* 0x4005C604 */
 void *memset_w(void *d, int v, unsigned int n);                                                  /* 0x400356E4 */
 void fill_u16(unsigned short *d, unsigned short v, u32 n);                                       /* 0x400356F4 */
 void fill_u32(u32 *d, u32 v, u32 n);                                                             /* 0x4003570C */

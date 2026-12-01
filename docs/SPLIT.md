@@ -184,8 +184,13 @@ Two more rules let every C function leave its assembly:
   These are pieces the analyser had split off a function that is now C (`STATUS.md`, group
   "frag"; `__exp_kernel` and `__frexp_core` inside `exp`/`tanh`/`frexp`), plus the unused
   set/way loop at `0x4006A5FC`. 19 units go this way.
-- **Assembly that nothing points to stays.** It is reached in a way the analysis does not see:
-  the 23 case blocks of the sample-rate switch `0x4003F2F4` are reached through a relative table.
+- **Assembly that nothing points to stays.** It is reached in a way the analysis does not see,
+  for example through a relative switch table.
+- **One C file can stand for several stock entries.** When the symbol table split one function
+  into pieces, the C file says which range it replaces with a header line
+  ` * Covers: 0x<lo>-0x<hi>` (read by `tools/srcindex.py`). Every entry in that range leaves with
+  the C. Batch 85 uses it for the sample-rate switch `0x4003F2F4` (with its 23 case blocks and
+  its tail), `__aeabi_memset_entry` and `console_format_conv`.
 
 With them, `mixlink.py` links all 1,264 C functions, and none of them needs its assembly any
 more. Some pieces were at first held only by a "branch" in 4 bytes of ARM code that the analyser
@@ -203,10 +208,10 @@ file with the `nmbuild.py` flags, assembles `cbuild/asm`, links with `cbuild/fir
 
 | | |
 |---|---|
-| C functions in the image | 1,264 of 1,264 |
-| assembly units kept (no C) | 71 functions, plus the vectors and the 3 data blobs |
-| assembly left out | 19 fragments |
-| image | about 581 KB, 30 KB below the ZI base |
+| C functions in the image | 1,271 of 1,271 (since batch 85; 1,264 at first) |
+| assembly units kept (no C) | 28 functions (startup and CP15), plus the vectors and the 3 data blobs (71 before batch 85) |
+| assembly left out | 20 fragments and unused units, plus 35 entries on `Covers:` lines |
+| image | about 580 KB, 31 KB below the ZI base |
 
 Tests:
 1. `tools/mix_check.mjs --image build/fw/app.bin --reloc build/fw/reloc.json` shows the same

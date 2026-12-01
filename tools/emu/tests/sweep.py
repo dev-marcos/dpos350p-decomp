@@ -983,6 +983,21 @@ def t_marker(r):
 TESTS[0x40030060] = t_marker
 
 
+# batch 85: marker_value_remove (0x400300E8). Only values that are in the list: for any other
+# value the stock code shifts the list from an index its caller left in ip (undefined).
+def t_marker_remove(r):
+    vals = [r.choice([0, 0, 1, -1, 5, -5, 100, r.getrandbits(16) - 0x8000]) for _ in range(24)]
+    mode = r.choice([0, 1, 2, 0xFF])
+    x = r.choice(vals)
+    v = -x if mode == 1 else x
+    return Case([mode, v & 0xFFFFFFFF],
+                writes([(SYS + 0x800, bytes([r.choice([0, 1, r.getrandbits(8)]), r.choice([0, 1, 0xFF, r.getrandbits(8)])])),
+                        (SYS + 0x880, b"".join(s16(x) for x in vals) + s16(r.getrandbits(16) - 0x8000))]), ret=V)
+
+
+TESTS[0x400300E8] = t_marker_remove
+
+
 def t_minmax(r):
     buf = SYS + 0x180000
     e = r.choice([0, 1, 2, 10, 40, 100])
@@ -6407,3 +6422,33 @@ def t_cursors84(r):
 
 
 TESTS[0x40031794] = t_cursors84
+
+
+# batch 85: fft_level_stats (0x40061F10). Only inputs where both loops run (h - 2 > 2) and find
+# what they look for: positive bins (finite levels) and a scale that leaves the peak bin above
+# the threshold. Otherwise the stock code reads the caller's VFP registers (see the C file).
+def t_fftstats85(r):
+    n = r.choice([10, 11, 12, 20, 33, 64, 128, 256, r.randrange(10, 400)])
+    h = n // 2
+    bins = [r.choice([r.uniform(0.01, 10), r.uniform(10, 5e4), r.uniform(1, 3e6)]) for _ in range(max(0, h - 4))]
+    a = r.choice([1, 1000, r.getrandbits(20) + 1, r.getrandbits(40) + 1])
+    s = r.choice([1, 2, 10, 100, r.randrange(1, 0x10000)])
+    scale = r.choice([1.5, 2.0, 3.7, 10.0, r.uniform(1.01, 50)])
+    base, step = r.choice([0, 1000, r.getrandbits(40)]), r.choice([1, 1000, r.getrandbits(32), r.getrandbits(48)])
+    gate = r.choice([0, 0, 0, 0, 1])
+
+    def setup(m):
+        m.max_insns = 20_000_000
+        m.w8(0x42E68BB0 + 0x17, gate)
+        m.w8(BLK56 + 4, r.choice([1, 1, 0xFF]) if gate == 0 else 1)
+        m.w32(BLK56 + 0xF8, n)
+        m.write(BLK56 + 0x50, _st50.pack("<d", scale))
+        m.write(BLK56 + 0x100, _st50.pack("<q", base))
+        m.write(BLK56 + 0x110, _st50.pack("<q", step))
+        m.write(SYS + 0x50, _st50.pack("<Q", a))
+        m.write(SYS + 0x20, _st50.pack("<H", s))
+        m.write(0x42D364BC, b"".join(_st50.pack("<f", x) for x in bins))
+    return Case([], setup=setup, ret=V)
+
+
+TESTS[0x40061F10] = t_fftstats85

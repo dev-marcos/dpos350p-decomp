@@ -2,6 +2,7 @@
  * console_format_conv -- stock 0x40066ED0 (232 bytes, ARM)
  * Status: NONMATCHING; behaviour (incl. the ordered MMIO access sequence) verified by tools/emu
  * One conversion after '%': flags '0' (pad) and '-' (left), width digits, then c s d i u x X o '%'; any other character prints the argument in base 3. Returns the pointer after the conversion. The cases are the fragments 0x40066FB8..0x40067098.
+ * Covers: 0x40066ED0-0x4006709C
  */
 #include "hw/platform.h"
 #include "drivers/uart.h"

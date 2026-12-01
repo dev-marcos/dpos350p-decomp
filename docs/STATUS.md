@@ -1,6 +1,6 @@
 # Project status and resume point
 
-Snapshot from 2026-11-18, after Phase 5 batch 84. All addresses apply to build
+Snapshot from 2026-12-01, after batch 85 (branch `relink-tests`; `main` is at batch 84). All addresses apply to build
 2025-06-19 only. Work is paused here; this page is the place to start from next time.
 
 ## 1. Where things stand
@@ -8,16 +8,16 @@ Snapshot from 2026-11-18, after Phase 5 batch 84. All addresses apply to build
 | Item | State |
 |---|---|
 | `make check` | MATCH, SHA-256 `6635ddd6…cefd58c` |
-| Functions with equivalent C | 1264 of 1354 (93.35%) |
-| Code bytes covered by C | 331,398 of 337,504 (98.19%) |
+| Functions with equivalent C | 1271 of 1354 (93.87%); 35 more stock entries are pieces of those functions (`Covers:` line) |
+| Code bytes covered by C | 333,658 of 337,504 (98.86%) |
 | MATCHING C | 0 by construction: Arm Compiler 5 is not licensed here (docs/COMPILER.md) |
-| Emulation tests | every EQUIVALENT function passes 200 cases (400 for the C library); full suite after batch 84, all 1264 EQUIVALENT (unchanged builds keep their cached result, see CONTRIBUTING.md) |
-| Mutation self-test | 1363/1363 mutants detected (`make selftest`, full run after batch 84). Before that, from batch 27 to batch 43, a mutant made stale by a rename stopped the full run at mutant 168, so those batches checked only their own mutants. The self-test now lists stale mutants and stops before building anything |
-| TEST image | `make testiso`: 788 functions compiled in place, emulator only; boots and the menus work (checked by the user on the batch 13 image) |
+| Emulation tests | every EQUIVALENT function passes 200 cases (400 for the C library); full suite after batch 85, all 1271 EQUIVALENT (unchanged builds keep their cached result, see CONTRIBUTING.md) |
+| Mutation self-test | 1383/1383 mutants detected (`make selftest`, full run after batch 85). Before that, from batch 27 to batch 43, a mutant made stale by a rename stopped the full run at mutant 168, so those batches checked only their own mutants. The self-test now lists stale mutants and stops before building anything |
+| TEST image | `make testiso`: 794 functions compiled in place, emulator only; boots and the menus work (checked by the user on the batch 13 image) |
 | Browser emulator | repo `dev-marcos/dpos350p-emu`, submodule `tools/sim` at `5ed2f7e`, runs fully in the browser (docs/SIM.md) |
 
-The two numbers in the table differ because the 90 functions left are almost all small (about
-6 KB together; section 2 says why each stays in assembly).
+The two numbers in the table differ because the 83 entries left are almost all small (about
+3.8 KB together; section 2 says why each stays in assembly).
 
 ### Readability work (branch `readability`)
 
@@ -123,32 +123,36 @@ keeps `make check` at MATCH, all 1264 functions EQUIVALENT, the self-test comple
 | 82 | Signal generator screen: parameter tabs, digit read-outs, arrow pad, preview and waveform picker (5 KB) | 1 | DRIVERS.md |
 | 83 | Top status bar: CH1, CH2, HOR, ACQ, TRI, GEN and MOV tiles (5.1 KB) | 1 | DRIVERS.md |
 | 84 | Cursor read-out panel: cursor-to-volts/seconds conversion, H1 H2 D-T D-F and V1 V2 D-V rows (4.7 KB) | 1 | DRIVERS.md |
+| 85 | Branch `relink-tests`: the assembly the C-built firmware still had. Sample-rate switch with its case blocks, the 4 functions with undefined stock paths (C for the defined part), `power_off`, `__aeabi_memset_entry` (3.3 KB) | 7 | DRIVERS.md |
 
 The exact list, with addresses and case counts, is in PROGRESS.md (`make progress`).
 
 ## 2. What is left
 
-90 functions (6106 bytes) stay in assembly. None of them is a candidate for C; each group says why.
+83 stock entries (3,846 bytes) have no C file of their own. None of them is a candidate for C;
+each group says why. In the firmware built from C (`make firmware`, branch `relink-tests`) only
+the first two groups are still assembly: 28 functions (15 startup, 13 CP15). The others are
+pieces of functions that are now C, or are unused.
 
-| Group | Functions | Bytes | Why |
+| Group | Entries | Bytes | Why |
 |---|---:|---:|---|
 | startup | 15 | 400 | Startup code and exception vectors (0x4008Cxxx): reset, scatter-load, VFP enable, exit stubs, one-instruction handlers. They switch CPU modes and run before C; they need a different harness. |
-| cp15 | 16 | 824 | Cache, MMU and control-register code (CP15 `mcr`/`mrc`, cache walks by set/way, `sys_mmu_init`). C has no way to express it, and the emulator does not model it. |
-| frag | 23 | 1186 | Fragments that the analyser split off a larger function: they start in the middle of a function, use registers set by the code before them, or are literal pools and Thumb data decoded as code. The real function around them is already in C, or is listed here as a whole. |
-| switch | 25 | 1440 | The sample-rate switch 0x4003F2F4 with its case fragments 0x4003F4A4..0x4003F6E8 and its tail 0x4003F704 (one function split by the analyser; its table is documented in DRIVERS.md). Its default case reads a stack word that is never written and the caller's registers, so no C version can be EQUIVALENT. |
-| undef | 4 | 1756 | Functions whose stock behaviour depends on undefined values (uninitialised registers or stack), so no C version can be EQUIVALENT: 0x400300E8 (reads ip when the value is not found), 0x40061F10 (uninitialised VFP registers), `csi_set_fmt` (uninitialised stack arrays), `mmc_read_csd_cid` (copies 4 bytes past its buffer). |
-| lib | 6 | 472 | Library entry points with a register interface, not a C one: `__exp_kernel`, `__frexp_core`, the inner entries of `memset`, the switch-dispatch helper 0x400657FC (reads its table after the call). |
-| noret | 1 | 28 | `power_off`: waits forever for the supply to drop (kept on purpose). |
+| cp15 | 16 | 824 | Cache, MMU and control-register code (CP15 `mcr`/`mrc`, cache walks by set/way, `sys_mmu_init`). C has no way to express it, and the emulator does not model it. 3 of them (0x4006A5FC, 0x4006A658, 0x4006A65C) are not used and are left out of the C-built firmware. |
+| frag | 23 | 1186 | Fragments that the analyser split off a larger function: they start in the middle of a function, use registers set by the code before them, or are literal pools and Thumb data decoded as code. The function around them is in C. |
+| covered | 26 | about 1 KB | The 23 case blocks and the tail 0x4003F704 of the sample-rate switch, and the inner entries 0x4005C630 / 0x4005C664 of memset: the C file of the whole function lists them on its `Covers:` line. |
+| lib | 3 | about 0.3 KB | `__exp_kernel` and `__frexp_core` (inside `exp`, `tanh`, `frexp`, which are C) and the switch-dispatch helper 0x400657FC (its only caller is now C). |
+
+Since batch 85 the C covers the defined part of the functions whose stock code reads values
+nobody wrote: 0x400300E8, 0x40061F10, `csi_set_fmt` and `mmc_read_csd_cid`. Each file says what
+it does on the undefined path ("Quirk not kept"), and the tests stay on the defined inputs.
 
 Addresses by group:
 
 - **startup**: 0x4008CB28 `Reset_Handler`, 0x4008CB94 `vfp_enable`, 0x4008CBBC, 0x4008CBEC `__scatterload`, 0x4008CC1C `__rt_exit_veneer`, 0x4008CC24 `exit`, 0x4008CC28 `_sys_exit`, 0x4008CC3C `__rt_exit`, 0x4008CCE4 `Undef_Handler`, 0x4008CCE8 `SWI_Handler`, 0x4008CCEC `PAbort_Handler`, 0x4008CCF0 `DAbort_Handler`, 0x4008CCF4 `IRQ_Handler`, 0x4008CD2C `FIQ_Handler`, 0x4008CF80 `__scatterload_zeroinit`
 - **cp15**: 0x40042A60 `sys_mmu_init`, 0x400632F8 `dcache_clean_inv_all`, 0x400632FC, 0x4006330C, 0x4006680C, 0x40066814, 0x40066830, 0x4006684C, 0x40066868, 0x40066884, 0x400668A0, 0x400668BC, 0x4006A550, 0x4006A5FC, 0x4006A658, 0x4006A65C
 - **frag**: 0x40040004, 0x40042024, 0x4004219C, 0x400421A0, 0x400421FC, 0x40042200, 0x4004A094, 0x4005E0A8, 0x4005E0AC, 0x4005E104, 0x40062354, 0x40066FB8, 0x40066FC0, 0x40066FD4, 0x40067010, 0x40067058, 0x40067060, 0x40067068, 0x40067070, 0x40067078, 0x40068F64, 0x4006A3F8, 0x4006A4D0
-- **switch**: 0x4003F2F4, 0x4003F4A4, 0x4003F4C0, 0x4003F4DC, 0x4003F4F8, 0x4003F514, 0x4003F524, 0x4003F540, 0x4003F55C, 0x4003F56C, 0x4003F57C, 0x4003F598, 0x4003F5B4, 0x4003F5D0, 0x4003F5EC, 0x4003F608, 0x4003F624, 0x4003F640, 0x4003F65C, 0x4003F678, 0x4003F694, 0x4003F6B0, 0x4003F6CC, 0x4003F6E8, 0x4003F704
-- **undef**: 0x400300E8, 0x40061F10, 0x40065D04 `csi_set_fmt`, 0x40068134 `mmc_read_csd_cid`
-- **lib**: 0x4005C604 `__aeabi_memset_entry`, 0x4005C630, 0x4005C664, 0x400657FC, 0x40069F6C `__frexp_core`, 0x4006A400 `__exp_kernel`
-- **noret**: 0x4004A1B4 `power_off`
+- **covered**: 0x4003F4A4, 0x4003F4C0, 0x4003F4DC, 0x4003F4F8, 0x4003F514, 0x4003F524, 0x4003F540, 0x4003F55C, 0x4003F56C, 0x4003F57C, 0x4003F598, 0x4003F5B4, 0x4003F5D0, 0x4003F5EC, 0x4003F608, 0x4003F624, 0x4003F640, 0x4003F65C, 0x4003F678, 0x4003F694, 0x4003F6B0, 0x4003F6CC, 0x4003F6E8, 0x4003F704, 0x4005C630, 0x4005C664
+- **lib**: 0x400657FC, 0x40069F6C `__frexp_core`, 0x4006A400 `__exp_kernel`
 
 Phase 5 is complete for everything that can be written as C: each remaining function belongs to one of the groups above. Further work is on the documentation of data and behaviour (section 4), and on new features built on the C sources.
 
@@ -162,7 +166,7 @@ in place only where it fits. To link the whole firmware from C, the steps are:
 | 1 | Relocatable assembly: every reference inside the image is a symbol, units grouped in 277 clusters that the linker may place anywhere (`docs/SPLIT.md`, "Relocatable output") | **done**: `make check` MATCH; the clusters linked in reversed and shuffled orders boot like the stock image in the emulator (`tools/relink_test.py`, `tools/relink_check.mjs`) |
 | 2 | C without image addresses: texts, tables, pictures and initialised globals of the image become `d_<address>` symbols (`include/image.h`, `docs/CONTRIBUTING.md`); library calls through fixed pointers use `CODE_ADDR(name)` | **done**: 936 uses in 146 files (674 texts, 244 pointers/integers, 18 code addresses); only a bit mask equal to `0x40000000` is left. 164 of the 237 changed objects link to the same bytes; the other 73 differ only where GCC can no longer fold a known address; emutest decides |
 | 3 | Mixed link: the C objects in place of their assembly units, linked anywhere (`tools/mixlink.py`, `make mixed`; `docs/SPLIT.md`, "Mixed link") | **done**: 1,254 of 1,264 C functions linked from C (10 kept by raw Thumb branches and interior labels); the image is 29 KB smaller than the stock one, so it fits below the ZI base. In the emulator it shows the same picture as the stock image after 100, 400 and 800 frames (`tools/mix_check.mjs`). The C is now compiled without NEON |
-| 4 | Whole build from C; assembly only for the startup code and the functions above (`make firmware`, `cbuild/README.md`; `docs/SPLIT.md`, "Firmware from C") | **done**: all 1,264 C functions in the image; 71 assembly functions without C stay in `cbuild/asm` and 19 fragments the C absorbed are left out. It builds from `nonmatching/`, `cbuild/` and `data/` alone, with no analysis of the stock image. In the emulator it shows the same picture as the stock image, and a change to a C file shows up on screen after `make firmware`. Emulator only |
+| 4 | Whole build from C; assembly only for the startup code and the functions above (`make firmware`, `cbuild/README.md`; `docs/SPLIT.md`, "Firmware from C") | **done**: all 1,271 C functions in the image (1,264 at first; batch 85 added the last 7). Only 28 assembly functions stay in `cbuild/asm`: startup and CP15. The 20 fragments and unused units the C absorbed are left out, and so are the 35 entries on `Covers:` lines. It builds from `nonmatching/`, `cbuild/` and `data/` alone, with no analysis of the stock image. In the emulator it shows the same picture as the stock image, and a change to a C file shows up on screen after `make firmware`. Emulator only |
 | 5 | First run on a device, after a recovery path is known (OPEN) | |
 
 ## 3. How to resume (checklist)

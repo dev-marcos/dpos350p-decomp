@@ -627,6 +627,7 @@ address,name,type,evidence_level,source,note
 0x4003F0C0,state_backup_all,function,DERIVED,this-project:phase5 (acquisition),
 0x4003F0E0,state_restore_all,function,DERIVED,this-project:phase5 (acquisition),
 0x4003F894,timebase_apply,function,DERIVED,this-project:phase5 (acquisition),
+0x4003F2F4,sample_rate_params_set,function,DERIVED,this-project:phase5 batch 85 (acquisition),time-base switch: FPGA params SYS+0x6E4..0x6E8 from a 24-key table; covers the case blocks to 0x4003F894
 0x4003F8B8,runtime_ready_read,function,DERIVED,this-project:phase5 (acquisition),
 0x4003F8E0,pulse_fpga_selector_0x08_0_1,function,DERIVED,this-project:phase5 (acquisition; name: Hack ACQUISITION.md),
 0x4003F910,write_sys_info_0x6f0_to_fpga,function,DERIVED,this-project:phase5 (acquisition; name: Hack ACQUISITION.md),
@@ -1069,6 +1070,7 @@ address,name,type,evidence_level,source,note
 0x4002FC38,list_c_window_buttons_update,function,DERIVED,this-project:phase5 (ui),
 0x4002FDCC,numpad_key_buttons_update,function,DERIVED,this-project:phase5 (ui),
 0x40030060,marker_value_add,function,DERIVED,this-project:phase5 (acquisition),
+0x400300E8,marker_value_remove,function,DERIVED,this-project:phase5 batch 85 (processing),removes a value from the 24 s16 markers at SYS+0x880 (counterpart of marker_value_add)
 0x40032A58,channel_minmax_stats,function,DERIVED,this-project:phase5 (acquisition),
 0x40042280,view_bounds_update,function,DERIVED,this-project:phase5 (acquisition),
 0x400423B8,zoom_index_fit,function,DERIVED,this-project:phase5 (acquisition),
@@ -1100,6 +1102,7 @@ address,name,type,evidence_level,source,note
 0x40062284,levels_panel_a_stats,function,DERIVED,this-project:phase5 (trace),
 0x40061580,fft_input_prepare_b,function,DERIVED,this-project:phase5 (acquisition),
 0x40063798,fpga_position_update,function,DERIVED,this-project:phase5 (acquisition),
+0x40061F10,fft_level_stats,function,DERIVED,this-project:phase5 batch 85 (processing),level statistics of the FFT bins into the levels block 0x42E68668 (max/min/mean dB; bins above the peak threshold; peak frequency)
 0x40062E14,measure_setup,function,DERIVED,this-project:phase5 (acquisition),
 0x40056214,bode_cursor_drag_buttons,function,DERIVED,this-project:phase5 (trace),
 0x40056724,levels_marker_drag_buttons,function,DERIVED,this-project:phase5 (trace),

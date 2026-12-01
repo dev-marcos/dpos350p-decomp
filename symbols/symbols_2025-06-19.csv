@@ -224,7 +224,7 @@ address,size,name,type,evidence_level,source
 0x40030008,8,calibration_button_update,function_arm,DERIVED,this-project:phase5 (ui)
 0x40030010,80,pool_40030010,literal_pool,DERIVED,analyze.py
 0x40030060,136,marker_value_add,function_arm,DERIVED,this-project:phase5 (acquisition)
-0x400300E8,192,func_400300e8,function_arm,DERIVED,analyze.py:prologue
+0x400300E8,192,marker_value_remove,function_arm,DERIVED,analyze.py:prologue
 0x400301A8,56,marker_value_present,function_arm,DERIVED,this-project:phase5 (ui)
 0x400301E0,2328,value_si_scale,function_arm,DERIVED,this-project:phase5 (display)
 0x40030AF8,1116,measure_item_draw,function_arm,DERIVED,this-project:phase5 (display)
@@ -581,7 +581,7 @@ address,size,name,type,evidence_level,source
 0x4003F0E0,32,state_restore_all,function_arm,DERIVED,this-project:phase5 (acquisition)
 0x4003F100,96,pool_4003f100,literal_pool,DERIVED,analyze.py
 0x4003F160,404,fpga_params_6e4_sync,function_arm,DERIVED,this-project:phase5 (acquisition)
-0x4003F2F4,432,func_4003f2f4,function_arm,DERIVED,analyze.py:rea
+0x4003F2F4,432,sample_rate_params_set,function_arm,DERIVED,analyze.py:rea
 0x4003F4A4,28,func_4003f4a4,function_arm,DERIVED,analyze.py:gap-code
 0x4003F4C0,28,func_4003f4c0,function_arm,DERIVED,analyze.py:gap-code
 0x4003F4DC,28,func_4003f4dc,function_arm,DERIVED,analyze.py:gap-code
@@ -1214,7 +1214,7 @@ address,size,name,type,evidence_level,source
 0x40061DA4,12,pool_40061da4,literal_pool,DERIVED,analyze.py
 0x40061DB0,300,fft_levels_db,function_arm,DERIVED,this-project:phase5 (trace)
 0x40061EDC,52,pool_40061edc,literal_pool,DERIVED,analyze.py
-0x40061F10,724,func_40061f10,function_arm,DERIVED,analyze.py:rea
+0x40061F10,724,fft_level_stats,function_arm,DERIVED,analyze.py:rea
 0x400621E4,8,pool_400621e4,literal_pool,DERIVED,analyze.py
 0x400621EC,144,levels_plot_stats,function_arm,DERIVED,this-project:phase5 (trace)
 0x4006227C,8,pool_4006227c,literal_pool,DERIVED,analyze.py

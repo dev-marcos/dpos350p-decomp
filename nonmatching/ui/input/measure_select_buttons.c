@@ -28,7 +28,7 @@ void measure_select_buttons(void)
             c = i / 12;
             k = i % 12 + 1;
             if (marker_value_present(c, k))
-                func_400300e8(c, k);
+                marker_value_remove(c, k);
             else
                 marker_value_add(c, k);
             return;

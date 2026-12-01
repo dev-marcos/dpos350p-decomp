@@ -342,6 +342,32 @@ TESTS[0x40066030] = ccase(lambda r: [r.getrandbits(32)])
 TESTS[0x400660C8] = ccase(lambda r: [r.getrandbits(32)])
 TESTS[0x4006610C] = ccase(lambda r: [r.getrandbits(8)])
 
+
+def _size_stub():
+    def fn(m, a):           # csi_set_size: 4 register arguments plus the two on the stack
+        sp = m.reg(A.UC_ARM_REG_SP)
+        m.calls.append(("csi_set_size", *[m.reg(x) for x in (A.UC_ARM_REG_R0, A.UC_ARM_REG_R1, A.UC_ARM_REG_R2,
+                                                               A.UC_ARM_REG_R3)],
+                        int.from_bytes(m.read(sp, 4), "little"), int.from_bytes(m.read(sp + 4, 4), "little")))
+    return Stub("csi_set_size*", 0x40065AE8, fn, 0)
+
+
+def csi_fmt_case(r):
+    fmt = bytearray(r.getrandbits(8) for _ in range(0x60))
+    chans, groups = r.choice([(1, 1), (1, 1), (0, 1), (1, 0), (2, 1), (1, 2), (2, 2), (4, 1), (1, 4), (3, 1)])
+    fmt[0], fmt[1] = chans, groups
+    fmt[0x4C] = r.choice([0, 4, 8, 9, 3, 0x84, r.getrandbits(8)])
+    base = csi_state(r)
+
+    def setup(m):
+        base(m)
+        m.write(BUF + 0x200, bytes(fmt))
+    return Case([sel(r), BUF + 0x100, BUF + 0x200], setup, ret=R,
+                stubs=CSI_STUBS[:1] + (rec("csi_set_offset", 0x40065B70, 4), _size_stub()))
+
+
+TESTS[0x40065D04] = csi_fmt_case
+
 # ---------------------------------------------------------------- SD/MMC (part 1)
 MMC0 = 0x01C0F000
 
@@ -470,6 +496,29 @@ for a in (0x4006866C, 0x40068794):
     TESTS[a] = m2(lambda r: [mn(r), r.choice([0, 1, 1000, r.getrandbits(32)]), r.choice([0, 1, 2, 8]),
                              r.choice([BUF + 0x400, BUF + 0x401, 0])])
 TESTS[0x40068918] = m2(lambda r: [mn(r)])
+
+
+def csd_case(r):
+    """mmc_read_csd_cid: mmc_cmd replaced by a stub that fills the response words"""
+    resp = [[r.getrandbits(32) for _ in range(4)] for _ in range(2)]
+    for v in resp[0:1]:
+        v[3] = v[3] & 0x3FFFFFFF | r.choice([0, 0x40000000, 0x80000000, 0xC0000000])
+
+    def cmd(m, a):          # k-th mmc_cmd of this run gets resp[k] (both runs see the same words)
+        k = sum(1 for c in m.calls if c[0] == "mmc_cmd")
+        words = resp[k] if k < len(resp) else [0, 0, 0, 0]
+        cp = m.reg(A.UC_ARM_REG_R1)
+        sp = m.reg(A.UC_ARM_REG_SP)
+        m.calls.append(("mmc_cmd", m.reg(A.UC_ARM_REG_R0), m.reg(A.UC_ARM_REG_R2), m.reg(A.UC_ARM_REG_R3),
+                        int.from_bytes(m.read(sp, 4), "little"), int.from_bytes(m.read(sp + 4, 4), "little")))
+        for i, w in enumerate(words):
+            m.uc.mem_write(cp + 0xC + 4 * i, w.to_bytes(4, "little"))
+        return 0
+    return Case([mn(r), BUF + 0x3100, BUF + 0x3200], mmc2_state(r), ret=V,
+                stubs=MMC_STUBS + (Stub("mmc_cmd*", 0x4006810C, cmd, 0),))
+
+
+TESTS[0x40068134] = csd_case
 TESTS[0x4006A530] = lambda r: Case([r.getrandbits(32), r.getrandbits(32), r.choice([0, 1, 31, 32, 33, 63, 64, 100, 255, 256, r.getrandbits(32)])], ret=64)
 
 # ---------------------------------------------------------------- display (TCON0 + DE2)
@@ -545,6 +594,9 @@ TESTS[0x40034454] = fbcase(lambda r: [])
 TESTS[0x4003446C] = fbcase(lambda r: [])
 TESTS[0x400356E4] = fbcase(lambda r: [BUF + r.choice([0, 1, 2, 3]), r.getrandbits(8) | r.choice([0, 0x100]),
                                       r.choice([0, 1, 3, 4, 7, 16, 33, 100])], R, stubs=())
+# batch 85: the stock memset itself (0x4005C604, with its inner entries)
+TESTS[0x4005C604] = fbcase(lambda r: [BUF + r.choice([0, 1, 2, 3]), r.choice([0, 1, 2, 3, 4, 5, 7, 15, 16, 17, 31, 33, 100, r.randrange(400)]),
+                                      r.getrandbits(8) | r.choice([0, 0x100, 0xFFFFFF00])], R, stubs=())
 TESTS[0x400356F4] = fbcase(lambda r: [BUF + 2 * r.randrange(8), r.getrandbits(32), r.choice([0, 1, 2, 7, 100])], stubs=())
 TESTS[0x4003570C] = fbcase(lambda r: [BUF + 4 * r.randrange(8), r.getrandbits(32), r.choice([0, 1, 2, 7, 100])], stubs=())
 TESTS[0x40035724] = fbcase(lambda r: [BUF + 0x100 + r.randrange(4), BUF + r.randrange(4), r.choice([0, 1, 3, 4, 17, 64, 100])], R, stubs=())

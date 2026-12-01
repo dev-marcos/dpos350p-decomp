@@ -350,7 +350,7 @@ measure_select_buttons:  /* 0x400529f0 */
     beq .L40052ef4  /* 40052ee4 */
     add sp, sp, #4  /* 40052ee8 */
     ldm sp!, {lr}  /* 40052eec */
-    b func_400300e8  /* 40052ef0 */
+    b marker_value_remove  /* 40052ef0 */
 .L40052ef4:
     add sp, sp, #4  /* 40052ef4 */
     ldm sp!, {lr}  /* 40052ef8 */

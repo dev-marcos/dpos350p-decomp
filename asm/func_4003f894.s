@@ -7,7 +7,7 @@ timebase_apply:  /* 0x4003f894 */
 .Lstart_4003f894:
     stmdb sp!, {lr}  /* 4003f894 */
     sub sp, sp, #4  /* 4003f898 */
-    bl func_4003f2f4  /* 4003f89c */
+    bl sample_rate_params_set  /* 4003f89c */
     bl fpga_params_6e4_sync  /* 4003f8a0 */
     bl adc_lanes_config_for_rate  /* 4003f8a4 */
     bl smec_byte_params_sync  /* 4003f8a8 */

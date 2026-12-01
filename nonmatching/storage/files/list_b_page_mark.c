@@ -8,6 +8,7 @@
 #include "hw/fpga.h"
 #include "fatfs_app.h"
 #include "stock_asm.h"
+#include "util.h"
 #include "storage/files.h"
 #include "sys_info.h"
 #include "shared/storage.h"

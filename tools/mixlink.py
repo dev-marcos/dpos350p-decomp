@@ -172,11 +172,13 @@ class Analysis:
                 self.data_users.setdefault(v, set()).add("C")
 
 
-def choose(an, cands, roots):
+def choose(an, cands, roots, group=None):
     """largest set of candidate units that can leave (see module doc), the assembly units that
     stay reachable, and, for candidates that cannot leave, {unit: (unit that needs it, why)}.
     Assembly that nothing reachable uses any more (pieces of a function now linked from C that
-    the analysis had split off) is left out."""
+    the analysis had split off) is left out. group[j] = the units that leave or stay with j (one
+    C function that covers several stock entries)."""
+    group = group or {}
     out, reasons = set(cands), {}
     while True:
         live = an.alive(out, roots)
@@ -192,6 +194,9 @@ def choose(an, cands, roots):
                                             an.why.get((i, hi)) or "fixed range"))
         if not drop:
             return out, live, reasons
+        for j in list(drop):
+            for k in group.get(j, ()):
+                drop.setdefault(k, drop[j])
         out -= set(drop)
         reasons.update(drop)
 
@@ -374,8 +379,18 @@ def main():
     # analysis does not see (the case blocks of the 0x4003F2F4 switch, through a relative table):
     # it stays. Only assembly whose every user leaves goes (fragments the C absorbed).
     referred = set().union(*an.refs.values())
-    roots |= {i for i, u in enumerate(units) if u[2] == "func" and i not in referred}
-    gone, live, reasons = choose(an, {uidx[o] for o in want}, roots)
+    # a C file that covers several stock entries (srcindex.covers): they leave with it
+    absorbed, group = set(), {}
+    for o in want:
+        cv = srcindex.covers(srcs[o])
+        if cv:
+            g = {i for i, u in enumerate(units) if u[2] == "func" and cv[0] <= u[0] < cv[1]}
+            assert uidx[o] in g, f"0x{o:08x}: Covers does not include the entry"
+            absorbed |= g - {uidx[o]}
+            for i in g:
+                group[i] = g
+    roots |= {i for i, u in enumerate(units) if u[2] == "func" and i not in referred and i not in absorbed}
+    gone, live, reasons = choose(an, {uidx[o] for o in want} | absorbed, roots, group)
     gone_addr = {units[i][0] for i in gone}
     dead = {i for i, u in enumerate(units) if u[2] == "func" and i not in gone and i not in live}
     away = gone | dead
@@ -418,7 +433,7 @@ def main():
             objs.append(sec_dir / f"sec_{c0:08x}.o")
             ld_lines.append(f"        KEEP(*(.text.{c0:08x}))")
         for x in range(i, j + 1):
-            if x in gone:
+            if x in gone and x not in absorbed:
                 o = NM_DIR / f"func_{units[x][0]:08x}.o"
                 objs.append(o)
                 rel = o.relative_to(ROOT).as_posix()
@@ -454,7 +469,7 @@ def main():
         undef |= u
     aliases = []
     # an asm caller may name the stock function differently from the C file
-    for x in sorted(gone):
+    for x in sorted(gone - absorbed):
         an_name, c_name = im.fname[units[x][0]], infos[units[x][0]]["name"]
         if an_name != c_name and an_name not in defined:
             aliases.append(f"{an_name} = {c_name};")
@@ -502,10 +517,12 @@ SECTIONS
     val = {l.split()[2]: int(l.split()[0], 16) for l in st.splitlines() if len(l.split()) == 3}
     spans = []
     for x, u in enumerate(units):
-        if x in dead:
+        if x in dead or x in absorbed & gone:
             spans.append([u[0], u[0] + 1, 1 - u[0]])     # gone: a hook there must never fire
         elif u[2] == "func":
             n = infos[u[0]]["name"] if x in gone else im.fname[u[0]]
+            if x in gone and x in absorbed:
+                continue
             if n in val:
                 nv = val[n] & ~1
                 spans.append([u[0], u[0] + 1 if x in gone else u[1], nv - u[0]])
@@ -514,8 +531,9 @@ SECTIONS
     (OUT / "reloc.json").write_text(json.dumps(spans))
 
     size = (OUT / "app.bin").stat().st_size
-    rep = [f"C functions available: {len(srcs)}; asked for: {len(want)}; linked from C: {len(gone)}",
-           f"kept in assembly although they have C: {len(want) - len(gone)}",
+    rep = [f"C functions available: {len(srcs)}; asked for: {len(want)}; linked from C: {len(gone - absorbed)}"
+           f" (and {len(absorbed & gone)} more stock entries they cover)",
+           f"kept in assembly although they have C: {len(want) - len(gone - absorbed)}",
            f"assembly left out, nothing reachable uses it: {len(dead)} "
            f"({', '.join(im.fname[units[x][0]] for x in sorted(dead))})",
            f"literal stubs (pools read by assembly that stays): {len(stubs)} units, "

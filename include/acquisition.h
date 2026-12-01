@@ -30,6 +30,7 @@ void acquisition_geometry_setup(void);                                          
 void scaled_pair_update(u32 mode);                                                               /* 0x4003C0AC */
 void runtime_rearm_setup(void);                                                                  /* 0x4003C520 */
 void acq_defaults_reset(void);                                                                   /* 0x4003EB40 */
+void sample_rate_params_set(void);                                                               /* 0x4003F2F4 */
 void timebase_apply(void);                                                                       /* 0x4003F894 */
 void runtime_ready_read(void);                                                                   /* 0x4003F8B8 */
 void acq_done_read(void);                                                                        /* 0x4003F9D0 */

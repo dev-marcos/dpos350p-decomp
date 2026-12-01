@@ -14,7 +14,7 @@ measure_setup:  /* 0x40062e14 */
     mov r0, #1  /* 40062e2c */
     strb r0, [r6, #5]  /* 40062e30 */
     bl fft_spur_cancel  /* 40062e34 */
-    bl func_40061f10  /* 40062e38 */
+    bl fft_level_stats  /* 40062e38 */
     vldr d0, [r6, #0x20]  /* 40062e3c */
     vldr d1, [r6, #0x28]  /* 40062e40 */
     vadd.f64 d1, d0, d1  /* 40062e44 */

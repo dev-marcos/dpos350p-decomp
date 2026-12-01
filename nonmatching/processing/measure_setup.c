@@ -21,7 +21,7 @@ void measure_setup(void)
     auto_level_search();
     *(volatile unsigned char *)(0x42E68668u + 5) = 1;
     fft_spur_cancel();
-    func_40061f10();
+    fft_level_stats();
     d = (LEVELS(max_level_dbmv) - (LEVELS(f_020) + LEVELS(f_028)) * 0.5) / 6.0;
     LEVELS(attenuation) = d;
     LEVELS(reference) = LEVELS(max_level_dbmv) + d * 0.5;

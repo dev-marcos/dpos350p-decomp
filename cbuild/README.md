@@ -4,8 +4,8 @@
 
 | Input | What |
 |---|---|
-| `nonmatching/**/*.c` | all 1,264 functions written in C, compiled with the flags of `tools/nmbuild.py` (the objects `make emutest` checks) |
-| `cbuild/asm/sec_*.s` | the assembly that has no C: startup and exception vectors, CP15 cache/MMU code, the sample-rate switch `0x4003F2F4`, the 4 functions with undefined stock behaviour, the library entries with a register interface, `power_off`, and the data blobs (fonts, pictures, rodata), each placed by `.incbin` from `data/` |
+| `nonmatching/**/*.c` | all 1,271 functions written in C, compiled with the flags of `tools/nmbuild.py` (the objects `make emutest` checks) |
+| `cbuild/asm/sec_*.s` | the assembly that has no C (28 functions): startup and exception vectors, CP15 cache/MMU code, and the data blobs (fonts, pictures, rodata), each placed by `.incbin` from `data/` |
 | `cbuild/asm/rem_*.s` | data that lived inside a function now written in C and that something still names (`d_XXXXXXXX`) |
 | `cbuild/firmware.ld` | link script: vectors first, then everything else wherever it lands; ends below the ZI base `0x400954A4`; names for the RAM globals |
 

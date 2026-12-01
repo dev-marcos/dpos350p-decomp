@@ -23,7 +23,7 @@ void ui_window_40_draw(void)
     if (CB8(0) == 0 || LEVELS(f_004) == 0) {
         auto_level_search();
         fft_spur_cancel();
-        func_40061f10();
+        fft_level_stats();
     }
     measure_values_clamp();
     levels_update_chain();

@@ -731,6 +731,49 @@ TESTS[0x4003F064] = lambda r: Case([], ret=V, stubs=(MEMCPY, rec("ef1c", 0x4003E
 TESTS[0x4003F0C0] = lambda r: Case([], ret=V, stubs=tuple(rec("s%x" % a, a, 0) for a in (0x4003F024, 0x4003F034, 0x4003F044, 0x4003F054)))
 TESTS[0x4003F0E0] = lambda r: Case([], ret=V, stubs=tuple(rec("s%x" % a, a, 0) for a in (0x4003F064, 0x4003F088, 0x4003F098, 0x4003F0A8)))
 TESTS[0x4003F894] = lambda r: Case([], ret=V, stubs=tuple(rec("s%x" % a, a, 0) for a in (0x4003F2F4, 0x4003F160, 0x40063F04, 0x40063CD0, 0x40063CB0)))
+# batch 85: sample_rate_params_set (0x4003F2F4, the time-base switch). Only keys of its 24-entry
+# table: any other key takes the stock default path, whose result is undefined (see the C file).
+RATE_KEYS = (50000, 125000, 250000, 500000, 1250000, 2500000, 5000000, 12500000, 25000000, 50000000,
+             125000000, 250000000, 500000000, 1250000000, 2500000000, 5000000000, 12500000000, 25000000000,
+             40000000000, 50000000000, 125000000000, 250000000000, 400000000000, 500000000000)
+
+
+def t_rate85(r):
+    key = r.choice(RATE_KEYS)                         # drawn once: retries redraw only the rest
+    while True:
+        tdiv = 11 if r.random() < 0.4 else r.choice([0, 5, 10, 12, 22, 23, 24, 41])
+        q = r.randrange(1, 9)                         # byte SYS+0x1B1
+        m = r.choice([1, 1, 2, 4, 5, 10])             # SYS+0x524 / q
+        w = q * m + r.randrange(q)                     # the 32-bit division truncates
+        d = r.choice([1, 2, 4, 5, 8, 10, 20, 25, 50, 100, 1000])   # u16 SYS+0x1C
+        lo = 2 * key + r.randrange(2)                  # the key is halved at the end
+        if tdiv == 11:
+            if lo % m:
+                continue
+            base = lo // m
+        else:
+            # base * m * 100 // d == lo
+            t = -(-lo * d // 100)
+            if t % m:
+                continue
+            base = t // m
+            if base * m * 100 // d != lo:
+                continue
+        if base >> 64 == 0:
+            break
+    old = bytes(r.getrandbits(8) for _ in range(8))
+
+    def setup(m_):
+        m_.write(0x405453A0, base.to_bytes(8, "little"))
+        m_.write(SYS + 0x524, w.to_bytes(4, "little"))
+        m_.write(SYS + 0x1B1, bytes([q]))
+        m_.write(SYS + 0x588, bytes([tdiv]))
+        m_.write(SYS + 0x1C, d.to_bytes(2, "little"))
+        m_.write(SYS + 0x6E4, old)
+    return Case([], setup=setup, ret=V)
+
+
+TESTS[0x4003F2F4] = t_rate85
 for _a, _t in ((0x4003FAB0, 0x400636BC), (0x4003FAB4, 0x40063714), (0x4003FAE4, 0x40063798)):
     TESTS[_a] = (lambda t: lambda r: Case([r.getrandbits(32)], ret=V, stubs=(rec("t", t, 1),)))(_t)
 PIO = (rec("pio_set_bit", 0x40063274, 2), rec("pio_clr_bit", 0x40063288, 2))
@@ -1992,3 +2035,8 @@ def t_map_if(r):
 TESTS[0x4005C918] = t_map_if
 TESTS[0x40051C04] = lambda r: Case([], ret=V, stubs=(rec("fmt", 0x40049BB4, 0), rec("mount", 0x40049B80, 0), rec("a", 0x4003486C, 0),
                                                      rec("b", 0x400358B8, 0), rec("c", 0x40036B00, 0)))
+
+
+# batch 85: power_off never returns; both builds run into the instruction limit after the same
+# two FPGA writes, and the outcome compares the recorded calls and memory
+TESTS[0x4004A1B4] = lambda r: Case([], ret=V, stubs=(rec("sel", 0x4004927C, 1), rec("wr", 0x40049214, 1)))

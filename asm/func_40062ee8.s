@@ -19,7 +19,7 @@ ui_window_40_draw:  /* 0x40062ee8 */
 .L40062f14:
     bl auto_level_search  /* 40062f14 */
     bl fft_spur_cancel  /* 40062f18 */
-    bl func_40061f10  /* 40062f1c */
+    bl fft_level_stats  /* 40062f1c */
 .L40062f20:
     bl measure_values_clamp  /* 40062f20 */
     bl levels_update_chain  /* 40062f24 */

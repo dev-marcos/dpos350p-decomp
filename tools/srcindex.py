@@ -21,6 +21,16 @@ def orig_of(path):
     return int(m.group(2), 16)
 
 
+COVERS = re.compile(r"^\s*\*\s*Covers: 0x([0-9A-Fa-f]{8})-0x([0-9A-Fa-f]{8})", re.M)
+
+
+def covers(path):
+    """stock range [lo, hi) the C file replaces as a whole, when the symbol table split one
+    function into several entries (header line ' * Covers: 0x<lo>-0x<hi>'); None otherwise"""
+    m = COVERS.search(Path(path).read_text(errors="replace")[:4096])
+    return (int(m.group(1), 16), int(m.group(2), 16)) if m else None
+
+
 def name_of(path):
     return HEADER.search(Path(path).read_text(errors="replace")[:4096]).group(1)
 

@@ -6,6 +6,8 @@
 #include "rt/bits.h"
 
 void marker_value_add(u32 mode, int v);                                                          /* 0x40030060 */
+void marker_value_remove(u32 mode, int v);                                                       /* 0x400300E8 */
+void fft_level_stats(void);                                                                       /* 0x40061F10 */
 void value_si_scale(u32 kind, u32 unused, long long v, long long *out, int *dec, int *prefix);   /* 0x400301E0 */
 void channel_minmax_stats(u32 ch);                                                               /* 0x40032A58 */
 void channel_freq_measure(u32 ch);                                                               /* 0x40032B5C */

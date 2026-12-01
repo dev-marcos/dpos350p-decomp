@@ -25,9 +25,11 @@ struct levels_block {
     double max_volts;                    /* +0x018 DERIVED: voltage of the "Max = " line */
     double f_020;                        /* +0x020 */
     double f_028;                        /* +0x028 */
-    unsigned char _pad3[0x18];
+    double level_range;                  /* +0x030 DERIVED: max - min level over the FFT bins, dB (fft_level_stats) */
+    double above_first_freq;             /* +0x038 DERIVED: frequency of the first bin above the max-amplitude threshold (fft_level_stats) */
+    double above_last_freq;              /* +0x040 DERIVED: frequency of the last bin above that threshold (fft_level_stats) */
     double f_048;                        /* +0x048 */
-    unsigned char _pad4[0x8];
+    double amplitude_scale;              /* +0x050 DERIVED: divisor of the peak amplitude for the threshold (fft_level_stats) */
     unsigned int markers_on;             /* +0x058 DERIVED: frequency markers shown */
     int marker1_x;                       /* +0x05C DERIVED: marker C1 x offset in the plot */
     int marker2_x;                       /* +0x060 DERIVED: marker C2 x offset in the plot */
@@ -97,7 +99,11 @@ _Static_assert(offsetof(struct levels_block, max_level_dbmv) == 0x10, "max_level
 _Static_assert(offsetof(struct levels_block, max_volts) == 0x18, "max_volts");
 _Static_assert(offsetof(struct levels_block, f_020) == 0x20, "f_020");
 _Static_assert(offsetof(struct levels_block, f_028) == 0x28, "f_028");
+_Static_assert(offsetof(struct levels_block, level_range) == 0x30, "level_range");
+_Static_assert(offsetof(struct levels_block, above_first_freq) == 0x38, "above_first_freq");
+_Static_assert(offsetof(struct levels_block, above_last_freq) == 0x40, "above_last_freq");
 _Static_assert(offsetof(struct levels_block, f_048) == 0x48, "f_048");
+_Static_assert(offsetof(struct levels_block, amplitude_scale) == 0x50, "amplitude_scale");
 _Static_assert(offsetof(struct levels_block, markers_on) == 0x58, "markers_on");
 _Static_assert(offsetof(struct levels_block, marker1_x) == 0x5C, "marker1_x");
 _Static_assert(offsetof(struct levels_block, marker2_x) == 0x60, "marker2_x");
