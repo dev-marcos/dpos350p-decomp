@@ -14,6 +14,7 @@
 #include "sys_info.h"
 #include "state/ui_texts.h"
 #include "state/theme.h"
+#include "ui/fonts.h"
 
 /* Same functions, declared the way the stock code calls them (see the definitions for the
  * full interface): the C must pass exactly these registers. */
@@ -26,7 +27,6 @@ void screenshot_path_make_raw(u32 v) __asm__("screenshot_path_make");
 #define BRS16(o)  (*(volatile short *)(0x40544E68u + 0xF90u + (o)))
 #define TXE(k)    (0x42C2FE74u + (k) * 0x1A0u)
 #define TXP(k)    (*(const char *volatile *)TXE(k))
-#define TEXT_W    (*(volatile unsigned short *)0x42E68BE4u)
 #define TREC(o)   ((volatile unsigned char *)(0x42E61FF8u + (o)))
 #define NAME      ((const char *)(0x40544E68u + 0x88C1u))
 #define THUMB_W   (*(volatile unsigned short *)(0x40544E68u + 0x109684u))
@@ -61,30 +61,30 @@ static void tb_bars(u32 x, u32 y, u32 w, u32 img, u32 title, u32 bar_rec)
     u32 i, cx, cy, xa, xb;
     /* title bar: image, title, "count", "page n / m" */
     text_spacing_set(2);
-    font_set(0x42E658D8u);
+    font_set(FONT_15W);
     draw_colour_set(0x202020);
     rect_fill(x, y, w, 0x1E);
     draw_colour_set(0xBBBBBB);
     draw_text_shadowed(U16(x + 5), U16(y + 5), img, 2, 2, 0);   /* stock: last argument is an unset stack byte */
     text_shadow_draw(U16(x + TEXT_DX(UI_TEXT(title)) + 0x23), U16(y + TEXT_DY(UI_TEXT(title)) + 8), TXP(title), 1, 2, 0);
     text_spacing_set(1);
-    font_set(0x42E64A98u);
+    font_set(FONT_15);
     draw_colour_set(0x777777);
     xa = x + 0x249;
     tb_label(xa, y + 7, 119);
-    xa = xa + TEXT_W + TEXT_DX(UI_TEXT(119)) + 6;
+    xa = xa + g_text_width + TEXT_DX(UI_TEXT(119)) + 6;
     tb_number(xa, y + 7, BRS16(0x10));
-    tb_label(xa + TEXT_W + 6, y + 7, 120);
+    tb_label(xa + g_text_width + 6, y + 7, 120);
     xb = x + 0x2DF;
     tb_label(xb, y + 7, 119);
-    xb = xb + TEXT_W + TEXT_DX(UI_TEXT(119)) + 6;
+    xb = xb + g_text_width + TEXT_DX(UI_TEXT(119)) + 6;
     tb_number(xb, y + 7, BRS16(0x12));
-    tb_label(xb + TEXT_W + 6, y + 7, 121);
+    tb_label(xb + g_text_width + 6, y + 7, 121);
     xa = x + 0x37A;
     tb_label(xa, y + 7, 123);
-    xa = xa + TEXT_W + TEXT_DX(UI_TEXT(123));
+    xa = xa + g_text_width + TEXT_DX(UI_TEXT(123));
     tb_label(xa, y + 7, 122);
-    xa = xa + TEXT_W + TEXT_DX(UI_TEXT(122)) + 6;
+    xa = xa + g_text_width + TEXT_DX(UI_TEXT(122)) + 6;
     tb_number(xa, y + 7, BRS16(0xE) + 1);
     draw_colour_set(0);
     rect_fill(U16(x + 0x2C4), U16(y + 7), 2, 0xF);
@@ -92,7 +92,7 @@ static void tb_bars(u32 x, u32 y, u32 w, u32 img, u32 title, u32 bar_rec)
 
     /* bottom bar: six 170 x 60 buttons with separators and labels */
     text_spacing_set(2);
-    font_set(0x42E658D8u);
+    font_set(FONT_15W);
     draw_colour_set(0x202020);
     cy = 0x21C - y;
     rect_fill(x, U16(cy), w, 0x3C);
@@ -125,7 +125,7 @@ static void tb_draw(u32 lay, void (*path)(u32), u32 grid_rec, u32 img, u32 title
     volatile unsigned short *item;
     volatile unsigned char *sel;
 
-    tb_frame(x, y, w, h, 0x42E65418u);
+    tb_frame(x, y, w, h, FONT_13W);
     idx = (u32)(BRS16(0xE) * BR16(0xA));
     cy = 0x2D;
     for (row = 0; row < 3; row++, cy += 0xA5) {

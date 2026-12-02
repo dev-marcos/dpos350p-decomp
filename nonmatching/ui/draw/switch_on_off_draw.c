@@ -8,14 +8,15 @@
 #include "hw/fpga.h"
 #include "ui/draw.h"
 #include "shared/access.h"
+#include "ui/fonts.h"
 
 void switch_on_off_draw(u32 x, u32 y, u32 on)
 {
     volatile u32 *t = (volatile u32 *)(0x40544E68u + 0x3DD568u);
-    u32 font = W32(0x42E68C74u);
-    unsigned short h = H16(0x42E68BE2u);
+    u32 font = g_font;
+    unsigned short h = g_text_spacing;
     text_spacing_set(2);
-    font_set(0x42E64F58u);
+    font_set(FONT_13);
     draw_colour_set(t[0]);
     rect_fill(x, (unsigned short)(y + 2), 0x3C, 0x1C);
     if (on) {

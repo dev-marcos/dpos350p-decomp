@@ -18,7 +18,6 @@
 
 #define FT_WHITE    0x00FFFFFFu
 #define FT_RED      0x00FF2222u
-#define FT_FONT     0x42E658D8u
 #define FT_OK       ((const char *)IMG(4008ffc8))     /* 成功 */
 #define FT_FAIL     ((const char *)IMG(4008ffd0))     /* 异常 */
 #define FT_CH1_FAIL ((const char *)IMG(4008effc))     /* 通道1异常 */
@@ -62,17 +61,17 @@ void factory_test_tester(void)
     fb_target_back();
     fb_clear_current();
     draw_colour_set(FT_WHITE);
-    font_set(FT_FONT);
+    font_set(FONT_15W);
     text_spacing_set(1);
     text_draw(15, 15, (const char *)IMG(4008d32c));       /* 请插入测试器并按 OK 键继续... */
     draw_colour_set(0x555555);
     rect_fill(452, 240, 120, 120);
     draw_colour_set(FT_WHITE);
     text_spacing_set(3);
-    font_set(0x42E65D98u);
+    font_set(FONT_18);
     text_draw(502, 290, (const char *)IMG(40051964));     /* "OK" */
     text_spacing_set(1);
-    font_set(FT_FONT);
+    font_set(FONT_15W);
     fb_present();
     do
         gt911_poll();

@@ -10,26 +10,26 @@
 
 void font_metrics_build(volatile unsigned char *d)
 {
-    const unsigned char *p = *(const unsigned char * volatile *)(d + 0x4BC);
+    const unsigned char *p = *(const unsigned char * volatile *)(d + FONT_DATA);
     u32 a = p[1] | (p[0] << 8), b = p[3] | (p[2] << 8);
     int end = (unsigned short)(a + 4), i;
     unsigned short n = 0, mx = 0;
     for (i = 4; i < end; i++) {
         if (p[i]) {
             volatile unsigned short *h = (volatile unsigned short *)(d + n * 2);
-            h[5] = i + 1;
+            h[5] = i + 1;                         /* FONT_START + 2n */
             if (n) {
                 unsigned short v = 0xFFFF + (i + 1) - h[4];
-                h[0x130] = v;
+                h[0x130] = v;                     /* FONT_WIDTH + 2(n - 1): distance - 1 */
                 if (mx < v)
                     mx = v;
             }
             n++;
         }
     }
-    *(volatile unsigned short *)(d + 2) = a;
-    *(volatile unsigned short *)(d + 4) = b;
-    *(volatile unsigned short *)(d + 6) = 0xFFFF + n;
-    *(volatile unsigned short *)(d + 8) = mx;
-    *(const unsigned char * volatile *)(d + 0x4BC) = p;
+    *(volatile unsigned short *)(d + FONT_STRIDE) = a;
+    *(volatile unsigned short *)(d + FONT_HEIGHT) = b;
+    *(volatile unsigned short *)(d + FONT_LAST) = 0xFFFF + n;
+    *(volatile unsigned short *)(d + FONT_MAX_W) = mx;
+    *(const unsigned char * volatile *)(d + FONT_DATA) = p;
 }

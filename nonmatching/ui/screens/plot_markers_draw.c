@@ -13,8 +13,6 @@
 
 #define SYS 0x40544E68u
 #define SH16(a) (*(volatile short *)(a))
-#define FONT 0x42E658D8u             /* normal font */
-#define FONT_S 0x42E64F58u           /* small font */
 
 static int clamp(int a, int lo, int hi)
 {
@@ -30,7 +28,7 @@ static void big_tag(int p, u32 col, u32 xt, const char *s)
 
     draw_colour_set(col);
     rect_fill(1, (p - 7) & 0xFFFF, 0xB, 0xF);
-    font_set(FONT);
+    font_set(FONT_15W);
     draw_colour_set(0);
     text_draw(xt, (p - 6) & 0xFFFF, s);
     draw_colour_set(col);
@@ -46,7 +44,7 @@ static void small_tag(int p, u32 col, u32 xt, const char *s)
 
     draw_colour_set(col);
     rect_fill(1, (p - 6) & 0xFFFF, 6, 0xD);
-    font_set(FONT_S);
+    font_set(FONT_13);
     draw_colour_set(col);
     for (i = 0; i <= 6; i++) {
         hspan_fill((p - i) & 0xFFFF, 7, (0xE - i) & 0xFFFF);
@@ -79,7 +77,7 @@ static void trig_big(int p)
         hspan_fill((p + i) & 0xFFFF, 0x3A3 + i, 0x3AA);
     }
     rect_fill(0x3AB, (p - 7) & 0xFFFF, 0xB, 0xF);
-    font_set(FONT);
+    font_set(FONT_15W);
     draw_colour_set(0);
     text_draw(0x3AD, (p - 6) & 0xFFFF, "T");
 }
@@ -94,7 +92,7 @@ static void trig_small(int p)
         hspan_fill((p + i) & 0xFFFF, 0x3A8 + i, 0x3AF);
     }
     rect_fill(0x3B0, (p - 6) & 0xFFFF, 6, 0xD);
-    font_set(FONT_S);
+    font_set(FONT_13);
     draw_colour_set(0);
     text_draw(0x3AE, (p - 5) & 0xFFFF, "T");
 }
@@ -106,12 +104,12 @@ static void h_right(int px, int pw, int yc)
 
     draw_colour_set(0xFF00);
     rect_fill(xr & 0xFFFF, (yc - 7) & 0xFFFF, 0xB, 0xF);
-    font_set(FONT);
+    font_set(FONT_15W);
     for (i = 0; i < 8; i++) {
         hspan_fill((yc - i) & 0xFFFF, x6 & 0xFFFF, (x6 + 7 - i) & 0xFFFF);
         hspan_fill((yc + i) & 0xFFFF, x6 & 0xFFFF, (x6 + 7 - i) & 0xFFFF);
     }
-    font_set(FONT);
+    font_set(FONT_15W);
     draw_colour_set(0);
     text_draw((x6 - 8) & 0xFFFF, (yc - 6) & 0xFFFF, "H");
 }
@@ -126,7 +124,7 @@ static void h_left(int yc)
         hspan_fill((yc + i) & 0xFFFF, i + 1, 8);
     }
     rect_fill(9, (yc - 7) & 0xFFFF, 0xB, 0xF);
-    font_set(FONT);
+    font_set(FONT_15W);
     draw_colour_set(0);
     text_draw(0xA, (yc - 6) & 0xFFFF, "H");
 }
@@ -138,7 +136,7 @@ static void h_down(int p, int yt)
 
     draw_colour_set(0xFF00);
     rect_fill((p - 7) & 0xFFFF, yt & 0xFFFF, 0xF, 0xB);
-    font_set(FONT);
+    font_set(FONT_15W);
     for (i = 0; i < 8; i++) {
         vline_draw((p - i) & 0xFFFF, y2 & 0xFFFF, (y2 + 7 - i) & 0xFFFF);
         vline_draw((p + i) & 0xFFFF, y2 & 0xFFFF, (y2 + 7 - i) & 0xFFFF);
@@ -153,7 +151,7 @@ static void h_down_small(int p, int yt)
 
     draw_colour_set(0xFF00);
     rect_fill((p - 6) & 0xFFFF, yt & 0xFFFF, 0xD, 8);
-    font_set(FONT_S);
+    font_set(FONT_13);
     for (i = 0; i <= 6; i++) {
         vline_draw((p - i) & 0xFFFF, y2 & 0xFFFF, (y2 + 7 - i) & 0xFFFF);
         vline_draw((p + i) & 0xFFFF, y2 & 0xFFFF, (y2 + 7 - i) & 0xFFFF);

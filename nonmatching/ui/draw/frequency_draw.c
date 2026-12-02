@@ -8,12 +8,12 @@
 #include "hw/fpga.h"
 #include "libc.h"
 #include "ui/draw.h"
+#include "ui/fonts.h"
 
 /* Same functions, declared the way the stock code calls them (see the definitions for the
  * full interface): the C must pass exactly these registers. */
 u32 number_text_width_mode0_raw(u32 lo, u32 hi, u32 dec) __asm__("number_text_width_mode0");
 
-#define TW (*(volatile unsigned short *)0x42E68BE4u)
 
 u32 frequency_draw(u32 x, u32 y, u32 measure, double d)
 {
@@ -62,6 +62,6 @@ u32 frequency_draw(u32 x, u32 y, u32 measure, double d)
     if (measure)
         return number_text_width_mode0_raw((u32)q, (u32)((unsigned long long)q >> 32), dec) + text_width(u) + 4;
     number_draw_mode0(x, y, (u32)q, (u32)((unsigned long long)q >> 32), dec);
-    text_draw((unsigned short)(x + TW + 4), y, u);
+    text_draw((unsigned short)(x + g_text_width + 4), y, u);
     return 0;
 }

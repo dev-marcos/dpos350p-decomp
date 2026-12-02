@@ -51,7 +51,7 @@ void bode_sweep_run(void)
     BODES(log_start) = l0;
     BODES(log_span) = span;
     step = span / (double)(int)BODES(freq_count);
-    font_set(0x42E658D8u);
+    font_set(FONT_15W);
     text_spacing_set(1);
     for (i = 0; (n = BODES(freq_count)) >= i; i++) {
         pct = n ? 100 * i / n : 0;

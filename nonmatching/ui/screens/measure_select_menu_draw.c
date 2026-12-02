@@ -63,7 +63,7 @@ void measure_select_menu_draw(void)
 {
     u32 x = WREC(11, x), y = WREC(11, y), w = WREC(11, w), h = WREC(11, h);
 
-    font_set(0x42E658D8u);
+    font_set(FONT_15W);
     text_spacing_set(1);
     draw_colour_set(THEME_MENU_BG);
     rect_fill(x & 0xFFFF, y, w, h);

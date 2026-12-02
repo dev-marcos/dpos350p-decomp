@@ -10,6 +10,7 @@
 #include "ui/draw.h"
 #include "ui/screens.h"
 #include "sys_info.h"
+#include "ui/fonts.h"
 
 #define SYSB      0x40544E68u
 #define U16(v)    ((v) & 0xFFFFu)
@@ -17,11 +18,8 @@
 #define S16(o)    (*(volatile unsigned short *)(SYSB + (o)))
 #define S32(o)    (*(volatile int *)(SYSB + (o)))
 #define S64(o)    (*(volatile long long *)(SYSB + (o)))
-#define TEXT_W    (*(volatile unsigned short *)0x42E68BE4u)
 
 #define CP_GREY   0x999999u
-#define CP_LFONT  0x42E65418u
-#define CP_VFONT  0x42E66258u
 
 struct cpc {
     long long v;
@@ -87,12 +85,12 @@ static void cp_row(struct cpc *c, u32 kind, u32 off, u32 x8, u32 top, u32 rh, co
 
     value_si_scale(kind, 0, S64(off), &c->v, &c->dec, &c->pre);
     draw_colour_set(CP_GREY);
-    font_set(CP_LFONT);
+    font_set(FONT_13W);
     text_draw(U16(x8), U16(ly), l1);
     if (l2)
-        text_draw(U16(TEXT_W + x8 + l2dx), U16(ly), l2);
+        text_draw(U16(g_text_width + x8 + l2dx), U16(ly), l2);
     draw_colour_set(0xFFFFFF);
-    font_set(CP_VFONT);
+    font_set(DIGITS_17);
     text_spacing_set(3);
     if (flags & CP_ABS) {
         if (c->v < 0)
@@ -108,9 +106,9 @@ static void cp_row(struct cpc *c, u32 kind, u32 off, u32 x8, u32 top, u32 rh, co
                             (unsigned char)c->dec);
     }
     text_spacing_set(2);
-    numx = numx + TEXT_W + 7;
+    numx = numx + g_text_width + 7;
     draw_colour_set(CP_GREY);
-    font_set(CP_LFONT);
+    font_set(FONT_13W);
     s = cp_unit(unit, c->pre);
     if (s)
         text_draw(U16(numx), U16(ly), s);
@@ -178,7 +176,7 @@ void cursor_panel_draw(void)
 
     /* row backgrounds and headers */
     text_spacing_set(2);
-    font_set(CP_LFONT);
+    font_set(FONT_13W);
     y = py;
     if (S8(0x802)) {
         cp_block(px, y, rh, 5, "HOR");

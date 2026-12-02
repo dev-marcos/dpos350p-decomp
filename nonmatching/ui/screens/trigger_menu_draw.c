@@ -59,7 +59,7 @@ void trigger_menu_draw(void)
     u32 x = WREC(17, x), y = WREC(17, y), w = WREC(17, w), h = WREC(17, h);
     u32 r;
 
-    font_set(0x42E658D8u);
+    font_set(FONT_15W);
     text_spacing_set(1);
     draw_colour_set(THEME_MENU_BG);
     rect_fill(x, y, w, h);

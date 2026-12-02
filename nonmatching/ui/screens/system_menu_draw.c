@@ -46,7 +46,7 @@ void system_menu_draw(void)
     const char *s;
     int k;
 
-    font_set(0x42E658D8u);
+    font_set(FONT_15W);
     text_spacing_set(1);
     draw_colour_set(THEME_MENU_BG);
     rect_fill(x, y, w, h);
@@ -77,10 +77,10 @@ void system_menu_draw(void)
             rect_fill(xo & 0xFFFF, r & 0xFFFF, 0x41, 0x1E);
         }
     }
-    font_set(0x42E658D8u);
+    font_set(FONT_15W);
     r += 0x48;
     arrow_row(x, r, w, IMGU(400891d8), UI_TEXT(13), 0x1D8, 5);
-    font_set(0x42E658D8u);
+    font_set(FONT_15W);
     r += 0x3C;
     arrow_row(x, r, w, IMGU(40089348), UI_TEXT(14), 0x1E2, 5);
     r += 0x3C;

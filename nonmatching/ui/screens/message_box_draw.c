@@ -14,7 +14,7 @@ void message_box_draw(int x, int y, u32 text, int align)
     volatile unsigned short *b = (volatile unsigned short *)0x42E68C38u;
     const char *s = (const char *)text;
     int w;
-    font_set(0x42E658D8u);
+    font_set(FONT_15W);
     text_spacing_set(2);
     w = (unsigned short)(text_width(s) + 0x32);
     if (align == 0) {

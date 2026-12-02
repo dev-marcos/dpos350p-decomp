@@ -24,7 +24,7 @@ void config_slot_menu_draw(void)
     u32 x2, w2, ys, e;
     int i;
 
-    font_set(0x42E658D8u);
+    font_set(FONT_15W);
     text_spacing_set(1);
     draw_colour_set(THEME_MENU_BG);
     rect_fill(x, y, w, h);

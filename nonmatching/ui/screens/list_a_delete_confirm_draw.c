@@ -12,6 +12,7 @@
 #include "shared/access.h"
 #include "state/ui_texts.h"
 #include "state/theme.h"
+#include "ui/fonts.h"
 
 #define WR16(o) H16(0x42E64520u + (o))
 #define BTN ((volatile unsigned char *)0x42E61FF8u)
@@ -27,14 +28,14 @@ static void delete_dialog(u32 roff, u32 boff, int dx_in_x2)
     rect_fill(x, y, w, h);
     draw_colour_set(THEME_MENU_TEXT);
     text_spacing_set(1);
-    font_set(0x42E658D8u);
+    font_set(FONT_15W);
     x1 = U16(x + 0x38);
     text_shadow_draw(U16(x1 + TEXT_DX(UI_TEXT(118))), U16(ty + TEXT_DY(UI_TEXT(118))), TEXT_STR(UI_TEXT(118)), 1, 2, 0);
-    x2 = U16(H16(0x42E68BE4u) + x1 + (dx_in_x2 ? TEXT_DX(UI_TEXT(118)) : 0) + 8);
+    x2 = U16(g_text_width + x1 + (dx_in_x2 ? TEXT_DX(UI_TEXT(118)) : 0) + 8);
     number_mode0_shadow_draw(x2, U16(ty), H16(0x40544E68u + 0x88BE), 0, 0, 1, 2, 0);
-    x3 = U16(H16(0x42E68BE4u) + x2 + 8);
+    x3 = U16(g_text_width + x2 + 8);
     text_shadow_draw(U16(x3 + TEXT_DX(UI_TEXT(120))), U16(ty + TEXT_DY(UI_TEXT(120))), TEXT_STR(UI_TEXT(120)), 1, 2, 0);
-    text_shadow_draw(U16(H16(0x42E68BE4u) + x3), U16(ty), " ?", 1, 2, 0);
+    text_shadow_draw(U16(g_text_width + x3), U16(ty), " ?", 1, 2, 0);
     bx = cx - 0x78;
     by = y + 0x50;
     draw_colour_set(THEME_OPTION);

@@ -20,7 +20,7 @@ void touch_targets_test(void)
     fb_target_back();
     fb_clear_current();
     draw_colour_set(0xCCCCCC);
-    font_set(0x42E658D8);
+    font_set(FONT_15W);
     text_spacing_set(1);
     rect_fill(0x14, 0x14, 0x50, 0x50);
     rect_fill(0x39C, 0x14, 0x50, 0x50);

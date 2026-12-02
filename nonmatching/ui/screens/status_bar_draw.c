@@ -141,7 +141,7 @@ void status_bar_draw(void)
     struct sbc st, *c = &st;
 
     y1 = y + 0x19;
-    font_set(0x42E658D8u);
+    font_set(FONT_15W);
     text_spacing_set(2);
 
     sb_channel(c, x, y, 0x3E, 0x68, 0xFFFF00, "CH1", 0xAC);

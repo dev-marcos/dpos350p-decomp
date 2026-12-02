@@ -14,6 +14,8 @@ void trigger_level_drag_draw(void);                                             
 void screenshot_view_draw(void);                                                                  /* 0x40025D08 */
 void sys_rect_fill(void);                                                                        /* 0x4002C5C4 */
 void sys_rect_redraw_gated(void);                                                           /* 0x4002CC6C */
+#include "ui/fonts.h"
+
 void font_set(u32 a);                                                                   /* 0x4002CCCC */
 void fonts_init(void);                                                                           /* 0x4002CCD8 */
 void glyph_14x14_draw(u32 x, u32 y, unsigned short code);                                        /* 0x4002CDC4 */

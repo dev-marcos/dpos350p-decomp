@@ -8,8 +8,8 @@
 #include "hw/fpga.h"
 #include "libc.h"
 #include "ui/draw.h"
+#include "ui/fonts.h"
 
-#define TW (*(volatile unsigned short *)0x42E68BE4u)
 
 static void num(u32 x, u32 y, u32 sg, long long v, u32 dec)
 {
@@ -38,5 +38,5 @@ void voltage_uv_draw(u32 x, u32 y, u32 sg, double d)
         u = "V";
     } else
         return;
-    text_draw((unsigned short)(x + TW + 4), y, u);
+    text_draw((unsigned short)(x + g_text_width + 4), y, u);
 }

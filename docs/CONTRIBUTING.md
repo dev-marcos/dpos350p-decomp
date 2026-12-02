@@ -178,6 +178,27 @@ Some other shared tables and blocks have their own header:
 
 Before adding a local `#define` for an address, look in `include/shared/` and `include/state/`.
 
+### Naming globals
+
+A RAM global gets its name in the header of the module it belongs to, as an lvalue macro of the
+type the code reads it with:
+
+```c
+#define g_text_width (*(volatile unsigned short *)0x42E68BE4u)    /* width + 1 of the last text_draw */
+```
+
+`python3 tools/name_globals.py <header>` then rewrites the C (`--dry` lists first): every
+`(*(volatile T *)0x...u)` and access macro (`H16(0x...u)`...) of the same type becomes the name,
+local `#define`s of the same access are dropped, and the header is included where needed. Uses
+with another type or with address arithmetic are listed and left alone. Before and after, compare
+the objects; nothing may change:
+
+```bash
+sha256sum build/nonmatching/*.bin > /tmp/before.sha
+python3 tools/name_globals.py include/ui/fonts.h && python3 tools/nmbuild.py
+sha256sum build/nonmatching/*.bin | diff /tmp/before.sha - && echo IDENTICAL
+```
+
 ### Addresses inside the image (`image.h`)
 
 A text, table, picture or initialised global that lives **in the image** (below `0x400954A4`)
@@ -297,6 +318,8 @@ Compilation gains less than the CPU count because file access on `/mnt/f` is the
 | `tools/cmpfunc.py` | byte and instruction similarity of an object against the image |
 | `tools/progress.py` | writes `docs/PROGRESS.md` |
 | `tools/whydiff.py` | first divergence when `make check` fails |
+| `tools/name_globals.py` | replaces raw accesses to a RAM global by its name ("Naming globals") |
+| `tools/font_dump.py` | draws the fonts of the image as PNG sheets in `build/fonts/` (docs/MEMORY_MAP.md, "Fonts") |
 
 Evidence levels (HW-CONFIRMED / STATIC-CONFIRMED / DERIVED / OPEN) apply to every name and
 claim. Do not promote a working name to a confirmed one without evidence.

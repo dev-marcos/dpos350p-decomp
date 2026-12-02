@@ -1,40 +1,43 @@
 /*
  * fonts_init -- stock 0x4002CCD8 (236 bytes, ARM)
  * Status: NONMATCHING; behaviour (incl. the ordered MMIO access sequence) verified by tools/emu
- * Sets up the nine font descriptors (0x4C0 bytes each): byte +0 (1 or 8) and the glyph data pointer +0x4BC (in the graphics blob), then font_metrics_build on each.
+ * Sets up the nine font descriptors (include/ui/fonts.h, 0x4C0 bytes each): byte +0 (1 or 8) and the glyph data pointer +0x4BC (in the graphics blob), then font_metrics_build on each.
  */
 #include "hw/platform.h"
 
 #include "hw/fpga.h"
 #include "ui/draw.h"
 
+#define TYPE(f) (*(volatile unsigned char *)((f) + FONT_TYPE))
+#define DATA(f) (*(volatile u32 *)((f) + FONT_DATA))
+
 void fonts_init(void)
 {
-    *(volatile unsigned char *)0x42E64F58u = 1;
-    *(volatile u32 *)0x42E65414u = IMGU(4007da1c);
-    *(volatile unsigned char *)0x42E65418u = 1;
-    *(volatile u32 *)0x42E658D4u = IMGU(4007a4ec);
-    *(volatile unsigned char *)0x42E64A98u = 1;
-    *(volatile u32 *)0x42E64F54u = IMGU(40076c98);
-    *(volatile unsigned char *)0x42E658D8u = 1;
-    *(volatile u32 *)0x42E65D94u = IMGU(40072d78);
-    *(volatile unsigned char *)0x42E65D98u = 1;
-    *(volatile u32 *)0x42E66254u = IMGU(4006ddec);
-    *(volatile unsigned char *)0x42E66258u = 8;
-    *(volatile u32 *)0x42E66714u = IMGU(400841f0);
-    *(volatile unsigned char *)0x42E66718u = 8;
-    *(volatile u32 *)0x42E66BD4u = IMGU(400836e8);
-    *(volatile unsigned char *)0x42E66BD8u = 8;
-    *(volatile u32 *)0x42E67094u = IMGU(4008279c);
-    *(volatile unsigned char *)0x42E67098u = 8;
-    *(volatile u32 *)0x42E67554u = IMGU(400809d0);
-    font_metrics_build((volatile unsigned char *)0x42E64F58u);
-    font_metrics_build((volatile unsigned char *)0x42E65418u);
-    font_metrics_build((volatile unsigned char *)0x42E64A98u);
-    font_metrics_build((volatile unsigned char *)0x42E658D8u);
-    font_metrics_build((volatile unsigned char *)0x42E65D98u);
-    font_metrics_build((volatile unsigned char *)0x42E66258u);
-    font_metrics_build((volatile unsigned char *)0x42E66718u);
-    font_metrics_build((volatile unsigned char *)0x42E66BD8u);
-    font_metrics_build((volatile unsigned char *)0x42E67098u);
+    TYPE(FONT_13) = 1;
+    DATA(FONT_13) = IMGU(4007da1c);
+    TYPE(FONT_13W) = 1;
+    DATA(FONT_13W) = IMGU(4007a4ec);
+    TYPE(FONT_15) = 1;
+    DATA(FONT_15) = IMGU(40076c98);
+    TYPE(FONT_15W) = 1;
+    DATA(FONT_15W) = IMGU(40072d78);
+    TYPE(FONT_18) = 1;
+    DATA(FONT_18) = IMGU(4006ddec);
+    TYPE(DIGITS_17) = 8;
+    DATA(DIGITS_17) = IMGU(400841f0);
+    TYPE(DIGITS_20) = 8;
+    DATA(DIGITS_20) = IMGU(400836e8);
+    TYPE(DIGITS_24) = 8;
+    DATA(DIGITS_24) = IMGU(4008279c);
+    TYPE(DIGITS_33) = 8;
+    DATA(DIGITS_33) = IMGU(400809d0);
+    font_metrics_build((volatile unsigned char *)FONT_13);
+    font_metrics_build((volatile unsigned char *)FONT_13W);
+    font_metrics_build((volatile unsigned char *)FONT_15);
+    font_metrics_build((volatile unsigned char *)FONT_15W);
+    font_metrics_build((volatile unsigned char *)FONT_18);
+    font_metrics_build((volatile unsigned char *)DIGITS_17);
+    font_metrics_build((volatile unsigned char *)DIGITS_20);
+    font_metrics_build((volatile unsigned char *)DIGITS_24);
+    font_metrics_build((volatile unsigned char *)DIGITS_33);
 }

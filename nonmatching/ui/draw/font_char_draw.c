@@ -8,18 +8,18 @@
 #include "hw/fpga.h"
 #include "ui/draw.h"
 #include "shared/access.h"
+#include "ui/fonts.h"
 
-#define FONT (*(volatile u32 *)0x42E68C74u)
 
 void font_char_draw(u32 x, u32 y, u32 ch)
 {
-    const unsigned char *bits = *(const unsigned char * volatile *)(FONT + 0x4BC);
+    const unsigned char *bits = *(const unsigned char * volatile *)(g_font + FONT_DATA);
     unsigned short r, k;
     ch = (unsigned short)ch;
-    for (r = 0; r < H16(FONT + 4) - 1; r++) {
-        u32 o = H16(FONT + 2) * (r + 1) + H16(FONT + 2 * ch + 0xA);
+    for (r = 0; r < H16(g_font + FONT_HEIGHT) - 1; r++) {
+        u32 o = H16(g_font + FONT_STRIDE) * (r + 1) + H16(g_font + 2 * ch + FONT_START);
         u32 xx = (unsigned short)x, yy = r + (unsigned short)y;
-        for (k = 0; k < H16(FONT + 2 * ch + 0x262); k++, o++, xx++)
+        for (k = 0; k < H16(g_font + 2 * ch + FONT_WIDTH); k++, o++, xx++)
             if (bits[(unsigned short)o])
                 pixel_put((unsigned short)xx, (unsigned short)yy);
     }

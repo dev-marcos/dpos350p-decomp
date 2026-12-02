@@ -21,9 +21,9 @@ void levels_max_panel_draw(void)
     x = LEVELS(plot_x) + 8;
     y = LEVELS(plot_y) + 8;
     text_spacing_set(1);
-    font_set(0x42E64F58u);
+    font_set(FONT_13);
     text_spacing_set(2);
-    font_set(0x42E658D8u);
+    font_set(FONT_15W);
     draw_colour_set(0xDDDDDD);
     text_draw(x & 0xFFFF, y & 0xFFFF, (const char *)IMG(400902c0));
     x += H16(ADV);

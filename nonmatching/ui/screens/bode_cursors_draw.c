@@ -9,9 +9,9 @@
 #include "ui/draw.h"
 #include "ui/screens.h"
 #include "state/bode_block.h"
+#include "ui/fonts.h"
 
 #define U16(v) ((unsigned short)(v))
-#define TW (*(volatile unsigned short *)0x42E68BE4u)
 
 static void row(u32 y, const char *lab, u32 sz, double f, double g, double ph, u32 sg)
 {
@@ -20,18 +20,18 @@ static void row(u32 y, const char *lab, u32 sz, double f, double g, double ph, u
     text_spacing_set(sz);
     text_draw(U16(x), U16(y), lab);
     text_spacing_set(2);
-    x += TW;
+    x += g_text_width;
     if (sz != 4)
         x -= 2;
     text_draw(U16(x), U16(y), "= ");
     text_spacing_set(2);
-    x += TW;
+    x += g_text_width;
     draw_colour_set(0xBBBBBB);
     frequency_draw(U16(x), U16(y), 0, f);
     x += frequency_draw(U16(x), U16(y), 1, f) + 0x14;
     draw_colour_set(0xFF8800);
     level_label_db(U16(x), U16(y), sg, g);
-    x += TW + 0x3C;
+    x += g_text_width + 0x3C;
     draw_colour_set(0x88FF);
     phase_deg_draw(U16(x), U16(y), sg, ph);
 }
@@ -58,7 +58,7 @@ void bode_cursors_draw(void)
     c1 = BODES(cursor1);
     c2 = BODES(cursor2);
     n = ((int)(BODES(plot_y) + BODES(plot_h)) - (int)top + 1) / 4;
-    font_set(0x42E65418u);
+    font_set(FONT_13W);
     draw_colour_set(0xBBBBBB);
     if (n != 0) {
         x = (u32)c1 + x1 + 0xFFFF;
@@ -81,7 +81,7 @@ void bode_cursors_draw(void)
     text_draw(U16(x - 3), U16(top), "C");
     text_draw(U16(x - 2), U16(top + 9), "2");
     text_spacing_set(1);
-    font_set(0x42E658D8u);
+    font_set(FONT_15W);
     y = BODES(plot_h) + BODES(plot_y) - 0x37;
     row(y, "C1 ", 4, BODES(c1_freq), BODES(c1_gain), BODES(c1_phase), 1);
     row(y + 0x11, "C2 ", 3, BODES(c2_freq), BODES(c2_gain), BODES(c2_phase), 1);

@@ -23,9 +23,9 @@ make map
 |---|---:|---|---|
 | `0x40000000–0x4000001F` | 32 | 8 × `ldr pc,[pc,#0x18]` exception vectors | STATIC-CONFIRMED |
 | `0x40000020–0x4000003F` | 32 | vector addresses: reset `0x4008CB28`, undef `…CCE4`, swi `…CCE8`, pabort `…CCEC`, dabort `…CCF0`, reserved `0`, irq `…CCF4`, fiq `…CD2C` | STATIC-CONFIRMED |
-| `0x40000040–0x40019AF3` | 105,140 | bitmap fonts (upstream). No code. Internal structure not yet decoded | DERIVED (area), OPEN (structure) |
+| `0x40000040–0x40019AF3` | 105,140 | 14 × 14 bitmap font: the 3,755 GB2312 level-1 Chinese characters (section 1a) | STATIC-CONFIRMED (format), DERIVED (character set) |
 | `0x40019AF4–0x4006DDEB` | 344,824 | **main code**: 1,305 ARM functions + 25 Thumb runtime/libm functions, with their literal pools | DERIVED |
-| `0x4006DDEC–0x4008CB27` | 126,268 | graphics/bitmaps (upstream). Starts with a small parameter table (`04 6B 00 12 64 00 …`) | DERIVED (area), OPEN (structure) |
+| `0x4006DDEC–0x4008CB27` | 126,268 | the nine strip fonts back to back, `0x4006DDEC–0x40084A0D` (93,211 bytes, section 1a; what looked like a parameter table, `04 6B 00 12 …`, is the header of the first one), then data not yet decoded | STATIC-CONFIRMED (fonts), OPEN (rest) |
 | `0x4008CB28–0x4008CFB7` | 1,168 | **startup and runtime**: reset, VFP enable, `__scatterload`, exit, vector handlers, zero-init, plus a few strings in between | STATIC-CONFIRMED / DERIVED |
 | `0x4008CFB8–0x400954A3` | 34,028 | read-only data: UI strings (EN/PT/RU, UTF-8), USB/SD/FatFs messages, region table (`0x4008D9F0`), tables, GB2312 font, and at the end a small RW area | DERIVED |
 | `0x400954A4–0x400957DF` | 828 | **not part of the program**: lies past the ZI base and is zeroed at boot. The bytes are x86 Windows stack residue (`0x00F6FAxx` stack addresses, `0x77xxxxxx` ntdll return addresses), i.e. an uninitialised buffer in FNIRSI's packer | DERIVED |
@@ -51,6 +51,59 @@ are short unclassified runs inside the code area, mostly inline strings such as 
 bytes are counted as data. Function extents include the bytes that the function's own control
 flow jumps over (235 holes, 2,674 bytes). These are armcc inline constants and strings, kept
 inside the function so that a byte-exact split stays trivial.
+
+## 1a. Fonts
+
+Read from the C that draws text (`fonts_init`, `font_metrics_build`, `font_char_draw`,
+`font_char_tint_draw`, `glyph_14x14_draw`, `text_draw`). `tools/font_dump.py` draws every font as
+a PNG sheet in `build/fonts/` (made from the FNIRSI image, so not committed). Names are in
+`include/ui/fonts.h`.
+
+**Strip fonts.** Each one is a picture of all its glyphs side by side:
+
+| Offset | Content |
+|---|---|
+| +0 | u16 big-endian stride: bytes per row |
+| +2 | u16 big-endian height: rows, the marker row included |
+| +4 | `height` rows of `stride` bytes. Row 0 marks the glyphs: a non-zero byte at data index i (header included) starts a glyph at i + 1. The other rows are the pixels |
+
+`font_metrics_build` turns the markers into the descriptor (0x4C0 bytes of RAM, one per font):
+
+| Field | Offset | Content |
+|---|---|---|
+| `FONT_TYPE` | +0x000 | u8: 1 = on/off pixels (any non-zero byte), 8 = one intensity byte per pixel (anti-aliased, mixed with the drawing colour by `font_char_tint_draw`) |
+| `FONT_STRIDE` | +0x002 | u16: stride |
+| `FONT_HEIGHT` | +0x004 | u16: height. The code draws rows 1 .. height - 1 |
+| `FONT_LAST` | +0x006 | u16: glyphs - 1 |
+| `FONT_MAX_W` | +0x008 | u16: widest glyph (the advance when text is centred) |
+| `FONT_START` | +0x00A | u16[]: start of each glyph |
+| `FONT_WIDTH` | +0x262 | u16[]: width of each glyph = distance to the next start - 1, so one blank column is dropped |
+| `FONT_DATA` | +0x4BC | pointer to the strip in the image |
+
+| Name | Descriptor | Data | Type | Height (rows drawn) | Glyphs | Widths |
+|---|---|---|---:|---|---:|---|
+| `FONT_18` | 0x42E65D98 | 0x4006DDEC | 1 | 18 (17) | 135 | 2..11 |
+| `FONT_15W` | 0x42E658D8 | 0x40072D78 | 1 | 15 (14) | 135 | 2..11 |
+| `FONT_15` | 0x42E64A98 | 0x40076C98 | 1 | 15 (14) | 135 | 2..9 |
+| `FONT_13W` | 0x42E65418 | 0x4007A4EC | 1 | 13 (12) | 135 | 1..11 |
+| `FONT_13` | 0x42E64F58 | 0x4007DA1C | 1 | 13 (12) | 135 | 1..9 |
+| `DIGITS_33` | 0x42E67098 | 0x400809D0 | 8 | 33 (32) | 13 | 6..20 |
+| `DIGITS_24` | 0x42E66BD8 | 0x4008279C | 8 | 24 (23) | 13 | 3..14 |
+| `DIGITS_20` | 0x42E66718 | 0x400836E8 | 8 | 20 (19) | 13 | 3..12 |
+| `DIGITS_17` | 0x42E66258 | 0x400841F0 | 8 | 17 (16) | 13 | 2..10 |
+
+- The 135 glyphs of the type-1 fonts are A–Z, a–z, 48 Cyrillic letters, 10 accented Latin and
+  German letters, 0–9 and 15 signs, in the order of `font_glyph_index`. The W font of a height
+  has the same strokes as the other one, in wider letter cells (DERIVED from the sheets).
+- The 13 glyphs of the digit fonts are 0–9, `.`, `+`, `-` (`char_to_digit_glyph`).
+- `FONT_15W` is the usual UI font (about 60 `font_set` calls).
+
+**14 × 14 font** at 0x40000040: 28 bytes per glyph, 2 bytes per row, MSB first.
+`glyph_14x14_draw` takes a two-byte code and uses glyph hi × 94 + lo - 0x4141. `text_draw` finds
+the code in the u16 table 0x42CF64B4, indexed by the Unicode value, for any character that the
+type-1 fonts lack. The 3,755 glyphs are the GB2312 level-1 Chinese characters in GB2312 order
+(啊 阿 埃 挨 …). So the code is the GB2312 code minus 0x6F60 (0xB0A1 becomes 0x4141). The order
+was checked on the drawn sheet: DERIVED.
 
 ## 2. Startup sequence and RAM layout
 
@@ -136,7 +189,8 @@ Names: 105 functions have names.
 ## 5. OPEN items
 
 - Exact start of ER_RW.
-- Internal structure of the font area, the graphics area and the rodata tables (Phase 6).
+- Internal structure of the rest of the graphics area (`0x40084A0E` onwards) and of the rodata
+  tables (Phase 6). The fonts are decoded (section 1a).
 - About 1.5 KB of OPEN data inside the code area: inline strings, plus possible leaf functions
   reached only through computed addresses.
 - Whether `0x40066530` is cos and `0x40066534` is sin (or the reverse), and the exact AEABI

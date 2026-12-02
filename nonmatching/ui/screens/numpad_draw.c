@@ -37,7 +37,7 @@ void numpad_draw(void)
     rect_fill(x0, y0, w, h);
     y0 += 1;
     x = x0 + 1;
-    font_set(0x42E66BD8u);
+    font_set(DIGITS_24);
     text_spacing_set(5);
     draw_colour_set(0x202020);
     rect_fill(x & 0xFFFF, y0 & 0xFFFF, (w - 2) & 0xFFFF, 0x3C);

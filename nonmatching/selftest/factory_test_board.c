@@ -14,11 +14,11 @@
 #include "ui/draw.h"
 #include "sys_info.h"
 #include "state/factory_block.h"
+#include "ui/fonts.h"
 
 #define FT8(o)      (*(volatile unsigned char *)(0x42E68AE0u + (o)))
 #define FT_WHITE    0x00FFFFFFu
 #define FT_RED      0x00FF2222u
-#define FT_FONT     0x42E658D8u
 #define FT_OK       ((const char *)IMG(4008ffc8))     /* 成功 */
 #define FT_FAIL     ((const char *)IMG(4008ffd0))     /* 异常 */
 #define FT_CH1_FAIL ((const char *)IMG(4008effc))     /* 通道1异常 */
@@ -57,7 +57,6 @@ static void ft_fail2(u32 x, u32 y, u32 ok1, u32 ok2)
     ft_halt();
 }
 
-#define TEXT_W (*(volatile unsigned short *)0x42E68BE4u)
 
 void factory_test_board(void)
 {
@@ -65,7 +64,7 @@ void factory_test_board(void)
     fb_target_back();
     fb_clear_current();
     draw_colour_set(FT_WHITE);
-    font_set(FT_FONT);
+    font_set(FONT_15W);
     text_spacing_set(1);
     text_draw(15, 15, (const char *)IMG(4008e8e8));       /* 磁盘初始化 ... */
     fb_present();
@@ -97,7 +96,7 @@ void factory_test_board(void)
                 continue;
             draw_colour_set(FT_RED);
             text_draw(160, y, (const char *)(IMGU(4008ffd8) + 8 * k));
-            text_draw((TEXT_W + (k ? 0xA1 : 0xA6)) & 0xFFFF, y, FT_FAIL);
+            text_draw((g_text_width + (k ? 0xA1 : 0xA6)) & 0xFFFF, y, FT_FAIL);
             fb_present();
             y += 25;
         }

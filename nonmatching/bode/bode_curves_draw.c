@@ -52,7 +52,7 @@ void bode_curves_draw(void)
     curve(0x8D20, 0xFF8800);
     curve(0x9CC0, 0x88FF);
     text_spacing_set(2);
-    font_set(0x42E658D8u);
+    font_set(FONT_15W);
     x = BODES(plot_x) + BODES(plot_w) - 0x40;
     y = BODES(plot_y) + 2;
     draw_colour_set(0x55000000);

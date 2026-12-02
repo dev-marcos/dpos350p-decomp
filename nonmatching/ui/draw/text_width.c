@@ -8,9 +8,8 @@
 #include "hw/fpga.h"
 #include "ui/draw.h"
 #include "shared/access.h"
+#include "ui/fonts.h"
 
-#define FONT W32(0x42E68C74u)
-#define SPACING H16(0x42E68BE2u)
 
 /* One UTF-8 sequence at s: returns the code (only its low 16 bits are used) and sets *n to
    its length. An invalid lead byte gives code 0 and leaves *n unchanged. */
@@ -40,7 +39,7 @@ static u32 utf8_next(const char *s, unsigned char *n)
 
 u32 text_width(const char *s)
 {
-    u32 sp = SPACING, font = FONT, w = 0;
+    u32 sp = g_text_spacing, font = g_font, w = 0;
     unsigned short i = 0;
     unsigned char n = 1;
     while ((unsigned char)s[i]) {
@@ -49,13 +48,13 @@ u32 text_width(const char *s)
         if (t == 1) {
             unsigned short g = font_glyph_index((unsigned short)code);
             if (g != 0xFFFF)
-                w += sp + H16(font + 0x262 + 2u * g);
+                w += sp + H16(font + FONT_WIDTH + 2u * g);
             else
                 w += sp + 14;
         } else if (t == 8) {
             unsigned short g = char_to_digit_glyph((unsigned short)code);
             if (g != 0xFFFF)
-                w += sp + H16(font + 0x262 + 2u * g);
+                w += sp + H16(font + FONT_WIDTH + 2u * g);
         }
         i = (unsigned short)(i + n);
     }

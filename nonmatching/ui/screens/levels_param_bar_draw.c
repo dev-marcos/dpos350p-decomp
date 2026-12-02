@@ -66,7 +66,7 @@ void levels_param_bar_draw(void)
     u32 tx, e, k;
 
     draw_colour_set(0xFFFFFF);
-    font_set(0x42E658D8u);
+    font_set(FONT_15W);
     text_spacing_set(2);
     draw_colour_set(0);
     rect_fill(x, y, w, h);

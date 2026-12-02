@@ -46,7 +46,7 @@ void fft_settings_menu_draw(void)
     u32 r, xo, tw;
     int i;
 
-    font_set(0x42E658D8u);
+    font_set(FONT_15W);
     text_spacing_set(1);
     draw_colour_set(THEME_MENU_BG);
     rect_fill(x, y, w, h);
@@ -75,7 +75,7 @@ void fft_settings_menu_draw(void)
     label_row(x, r, IMGU(4008c148), UI_TEXT(139));
     switch_on_off_draw((x + 0x110) & 0xFFFF, r & 0xFFFF, LEVELS(panel_b_on));
     wide_button(x, r, w, 0xC14);
-    font_set(0x42E658D8u);
+    font_set(FONT_15W);
     r += 0x3C;
     label_row(x, r, IMGU(40089be8), UI_TEXT(68));
     icon_19c7c_draw((x + 0x126) & 0xFFFF, r & 0xFFFF);

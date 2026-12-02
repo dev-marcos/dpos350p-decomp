@@ -8,8 +8,8 @@
 #include "hw/fpga.h"
 #include "libc.h"
 #include "ui/draw.h"
+#include "ui/fonts.h"
 
-#define TW (*(volatile unsigned short *)0x42E68BE4u)
 
 static void num(u32 x, u32 y, u32 sg, long long v, u32 dec)
 {
@@ -33,5 +33,5 @@ void phase_deg_draw(u32 x, u32 y, u32 sg, double d)
         num(x, y, sg, v / 100, 1);
     else if ((unsigned long long)(v + 999999) < 1999999)
         num(x, y, sg, v / 1000, 0);
-    text_draw((unsigned short)(x + TW + 4), y, "deg");
+    text_draw((unsigned short)(x + g_text_width + 4), y, "deg");
 }

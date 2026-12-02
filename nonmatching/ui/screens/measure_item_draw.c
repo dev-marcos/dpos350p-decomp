@@ -10,6 +10,7 @@
 #include "ui/draw.h"
 #include "ui/screens.h"
 #include "shared/access.h"
+#include "ui/fonts.h"
 
 #define SYS 0x40544E68u
 #define U16(v) ((unsigned short)(v))
@@ -30,7 +31,7 @@ void measure_item_draw(u32 x, u32 y, u32 ch, u32 kind)
     text_spacing_set(2);
     draw_colour_set(0x888888);
     x += 3;
-    font_set(0x42E658D8u);
+    font_set(FONT_15W);
     y += 4;
     if (kind - 1 <= 11) {
         text_draw(U16(x), U16(y), label[kind - 1]);
@@ -54,16 +55,16 @@ void measure_item_draw(u32 x, u32 y, u32 ch, u32 kind)
     v = out;
     yy = y - 3;
     draw_colour_set(ch == 0 ? 0xFFFF00u : 0x00FFFFu);
-    x2 = H16(0x42E68BE4u) + x + 3;
+    x2 = g_text_width + x + 3;
     text_draw(U16(x2), U16(yy), sign);
     text_spacing_set(2);
-    xn = H16(0x42E68BE4u) + x2;
-    font_set(0x42E66718u);
+    xn = g_text_width + x2;
+    font_set(DIGITS_20);
     number_draw_mode0(U16(xn), U16(yy - 2), (u32)v, (u32)((unsigned long long)v >> 32), (unsigned char)dec);
-    xu = H16(0x42E68BE4u) + xn + 3;
+    xu = g_text_width + xn + 3;
     text_spacing_set(1);
     draw_colour_set(0x888888);
-    font_set(0x42E658D8u);
+    font_set(FONT_15W);
     if (kind >= 1 && kind <= 6) {
         if ((u32)prefix <= 4)
             unit = volt[prefix];

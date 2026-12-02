@@ -11,9 +11,9 @@
 #include "ui/draw.h"
 #include "ui/input.h"
 #include "state/bode_block.h"
+#include "ui/fonts.h"
 
 #define U16(v) ((unsigned short)(v))
-#define TW (*(volatile unsigned short *)0x42E68BE4u)
 
 void bode_grid_draw(void)
 {
@@ -22,7 +22,7 @@ void bode_grid_draw(void)
     if (g_touch->serviced)
         return;
     text_spacing_set(2);
-    font_set(0x42E658D8u);
+    font_set(FONT_15W);
     draw_colour_set(0);
     rect_fill(0, U16(BODES(plot_y) - 4), 0x3FC, U16(BODES(plot_h) + 0x1C));
     draw_colour_set(0x444444);

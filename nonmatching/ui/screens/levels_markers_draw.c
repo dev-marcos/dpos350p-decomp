@@ -47,7 +47,7 @@ void levels_markers_draw(void)
     m1 = W32(BLK + 0x5C);
     m2 = W32(BLK + 0x60);
     n = (u32)((int)(LEVELS(plot_h) + LEVELS(plot_y) - r4 + 1) / 4);
-    font_set(0x42E65418u);
+    font_set(FONT_13W);
     draw_colour_set(0x88FFFFFFu);
     if (n) {
         for (i = 0; i < n; i++)
@@ -72,7 +72,7 @@ void levels_markers_draw(void)
     text_draw((r7 - 3) & 0xFFFF, (r6 - 0xB) & 0xFFFF, (const char *)IMG(40060b90));
     text_draw((r7 - 2) & 0xFFFF, (r6 - 2) & 0xFFFF, (const char *)IMG(40060b98));
     text_spacing_set(1);
-    font_set(0x42E658D8u);
+    font_set(FONT_15W);
     draw_colour_set(0xBBBBBB);
     x = LEVELS(plot_x) + 0xA;
     y = LEVELS(plot_h) + LEVELS(plot_y) - 0x37;

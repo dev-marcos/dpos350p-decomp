@@ -8,9 +8,8 @@
 #include "hw/fpga.h"
 #include "ui/draw.h"
 #include "shared/access.h"
+#include "ui/fonts.h"
 
-#define FONT W32(0x42E68C74u)
-#define SPACING H16(0x42E68BE2u)
 
 /* One UTF-8 sequence at s: returns the code (only its low 16 bits are used) and sets *n to
    its length. An invalid lead byte gives code 0 and leaves *n unchanged. */
@@ -38,7 +37,6 @@ static u32 utf8_next(const char *s, unsigned char *n)
     return 0;
 }
 
-#define CENTRED (*(volatile unsigned char *)0x42E68BE0u)
 
 void text_draw(u32 x, u32 y, const char *s)
 {
@@ -48,32 +46,32 @@ void text_draw(u32 x, u32 y, const char *s)
     y = (unsigned short)y;
     while ((unsigned char)s[i]) {
         u32 code = utf8_next(s + i, &n);
-        u32 font = FONT, t = *(volatile unsigned char *)font;
+        u32 font = g_font, t = *(volatile unsigned char *)font;
         if (t == 1) {
             unsigned short g = font_glyph_index((unsigned short)code);
             if (g == 0xFFFF) {
                 glyph_14x14_draw((unsigned short)x, y, H16(0x42CF64B4u + 2u * (unsigned short)code));
-                x = SPACING + x + 14;
-            } else if (CENTRED == 0) {
+                x = g_text_spacing + x + 14;
+            } else if (g_text_centred == 0) {
                 font_char_draw((unsigned short)x, y, g);
-                x = SPACING + (H16(FONT + 0x262 + 2u * g) + x);
+                x = g_text_spacing + (H16(g_font + FONT_WIDTH + 2u * g) + x);
             } else {
-                font_char_draw((unsigned short)(x - (H16(font + 0x262 + 2u * g) >> 1)), y, g);
-                x = SPACING + (H16(FONT + 8) + x);
+                font_char_draw((unsigned short)(x - (H16(font + FONT_WIDTH + 2u * g) >> 1)), y, g);
+                x = g_text_spacing + (H16(g_font + FONT_MAX_W) + x);
             }
         } else if (t == 8) {
             unsigned short g = char_to_digit_glyph((unsigned short)code);
             if (g != 0xFFFF) {
-                if (CENTRED == 0) {
+                if (g_text_centred == 0) {
                     font_char_tint_draw((unsigned short)x, y, g);
-                    x = SPACING + (H16(FONT + 0x262 + 2u * g) + x);
+                    x = g_text_spacing + (H16(g_font + FONT_WIDTH + 2u * g) + x);
                 } else {
-                    font_char_tint_draw((unsigned short)(x - (H16(font + 0x262 + 2u * g) >> 1)), y, g);
-                    x = SPACING + (H16(FONT + 8) + x);
+                    font_char_tint_draw((unsigned short)(x - (H16(font + FONT_WIDTH + 2u * g) >> 1)), y, g);
+                    x = g_text_spacing + (H16(g_font + FONT_MAX_W) + x);
                 }
             }
         }
         i = (unsigned short)(i + n);
     }
-    H16(0x42E68BE4u) = (unsigned short)(x - x0 + 1);
+    g_text_width = (unsigned short)(x - x0 + 1);
 }

@@ -45,7 +45,7 @@ void gen_screen_draw(void)
     int v;
 
     text_centring_set(0);
-    font_set(0x42E658D8u);
+    font_set(FONT_15W);
     text_spacing_set(1);
     draw_colour_set(PAL(1));
     draw_colour_set(0);
@@ -66,13 +66,13 @@ void gen_screen_draw(void)
     draw_colour_set(PAL(5));
     for (i = 0; i < 0x23; i++)
         hspan_fill(U16(cy + 0x22 - i), x, U16(x + i));
-    font_set(0x42E64A98u);
+    font_set(FONT_15);
     draw_colour_set(0xC0C0C0);
     for (i = 0; i < 4; i++)
         gs_text(x + 0x23 + TEXT_DX(UI_TEXT(46 + i)), y + 0x17 + 0x3F * i + TEXT_DY(UI_TEXT(46 + i)), TXP(46 + i));
 
     text_spacing_set(2);                                      /* units */
-    font_set(0x42E658D8u);
+    font_set(FONT_15W);
     gs_text(x + 0x9E + 0xB9, y + 0x1E, "Hz");
     gs_text(x + 0x9E + 0x66, y + 0x5D, "VPP");
     gs_text(GN32(0x2F04) == 0 ? x + 0x9E + 0x66 : x + 0x9E + 0x7A, y + 0x9C, "VDC");
@@ -80,7 +80,7 @@ void gen_screen_draw(void)
 
     text_centring_set(1);                                      /* read-outs */
     text_spacing_set(1);
-    font_set(0x42E66BD8u);
+    font_set(DIGITS_24);
     draw_colour_set(0xFFFFFF);
     v = GN32(0x2EFC);
     d[0] = v / 10000000;
@@ -198,7 +198,7 @@ void gen_screen_draw(void)
     touch_button_set_rect(U16(x + 0x229), U16(y + 0x5A), 0x5C, 0x46, TREC(0x674));
     touch_button_set_rect(U16(x + 0x229), U16(y), 0x5C, 0x5A, TREC(0x67E));
 
-    font_set(0x42E658D8u);                            /* waveform preview */
+    font_set(FONT_15W);                            /* waveform preview */
     text_spacing_set(1);
     draw_colour_set(PAL(1));
     rect_fill(x, U16(y + 0xFC), U16(w - 3), 0xBE);
@@ -215,7 +215,7 @@ void gen_screen_draw(void)
         }
 
     if (GENS(f_00c)) {                                             /* waveform picker */
-        font_set(0x42E64A98u);
+        font_set(FONT_15);
         draw_colour_set(PAL(1));
         rect_fill(x, y, U16(w - 3), 0xF9);
         draw_colour_set(PAL(4));

@@ -13,7 +13,7 @@ void display_start(void)
 {
     draw_state_defaults();
     draw_colour_set(0x00FFFFFFu);
-    font_set(0x42E64A98u);
+    font_set(FONT_15);
     lcd_start();
     fb_clear_all();
 }

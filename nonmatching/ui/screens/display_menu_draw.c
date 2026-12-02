@@ -14,6 +14,7 @@
 #include "shared/access.h"
 #include "state/ui_texts.h"
 #include "state/theme.h"
+#include "ui/fonts.h"
 
 /* Same functions, declared the way the stock code calls them (see the definitions for the
  * full interface): the C must pass exactly these registers. */
@@ -44,7 +45,7 @@ void display_menu_draw(void)
     u32 x = WREC(10, x), y = WREC(10, y), w = WREC(10, w), h = WREC(10, h);
     u32 r0 = y + 0x14, r, nw;
 
-    font_set(0x42E658D8u);
+    font_set(FONT_15W);
     text_spacing_set(1);
     draw_colour_set(THEME_MENU_BG);
     rect_fill(x, y, w, h);
@@ -81,7 +82,7 @@ void display_menu_draw(void)
     r += 0x3C;
     label_row(x, r, IMGU(4008bcf8), UI_TEXT(22));
     text_spacing_set(2);
-    text_shadow_draw((H16(0x42E68BE4u) + x + 0x41) & 0xFFFF, (r + 3) & 0xFFFF, (const char *)IMG(40090318), 1, 2, 0);
+    text_shadow_draw((g_text_width + x + 0x41) & 0xFFFF, (r + 3) & 0xFFFF, (const char *)IMG(40090318), 1, 2, 0);
     text_spacing_set(1);
     icon_19c7c_draw((x + 0x186) & 0xFFFF, r & 0xFFFF);
     wide_button(x, r, w, 0x246);

@@ -8,8 +8,8 @@
 #include "hw/fpga.h"
 #include "libc.h"
 #include "ui/draw.h"
+#include "ui/fonts.h"
 
-#define TW (*(volatile unsigned short *)0x42E68BE4u)
 
 static void num(u32 x, u32 y, u32 sg, long long v, u32 dec)
 {

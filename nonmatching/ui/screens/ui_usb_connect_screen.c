@@ -25,7 +25,7 @@ void ui_usb_connect_screen(void)
     draw_colour_set(0);
     rect_fill(x, y, w, h);
     text_spacing_set(2);
-    font_set(0x42E658D8u);
+    font_set(FONT_15W);
     draw_colour_set(THEME_MENU_BG);
     draw_colour_set(0x252525);
     rect_fill(x, y, w, 0x1E);
