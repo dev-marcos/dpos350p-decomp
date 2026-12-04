@@ -1403,6 +1403,17 @@ Spec: `tools/platform_spec/zj_selftests_dispatch.py`, 5 functions. Tests: `tools
 
   It is skipped while byte 0x42E68BC7 is set.
 
+  The table, as the emulator records it (EMU-CONFIRMED, `tools/sim/web/core/board.js`):
+  - selector 0x3D = 1 opens the load, 0x3D = 0 closes it; then comes `fpga_sel42_43_fill`
+    (what 0x42/0x43 mean is OPEN);
+  - 0x41 carries the point count - 2, 0x3C the x10 flag (the clock at G+0x2F40 is ten times the
+    sample rate), 0x31 the gain word G+0x2F38, 0x32 the word G+0x2F3C;
+  - a sample is a 14-bit DAC code from the output table G+0xFB6: the middle is G+0x2F48 = 0x2000 and
+    the full swing is ±G+0x2F30 (at most 8000);
+  - after boot the firmware loads 2000 points at 2 MHz (1 kHz square, gain word 0x4AF). All 15
+    waveforms of the GEN picker load their own table. 'DC' is the offset alone, and the arbitrary
+    wave (14) stays flat until arbitrary data is loaded.
+
 ## Output-level and capture-lane self-tests, numpad parser, measurement limits (batch 42)
 
 Spec: `tools/platform_spec/zk_selftests_numpad.py`, 4 functions. Tests: `tools/emu/tests/sweep.py`.

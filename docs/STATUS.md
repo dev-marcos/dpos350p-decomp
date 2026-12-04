@@ -222,9 +222,8 @@ Environment: WSL distro `dpos-re`. Run every command as
   (batch 14).
 - The meaning of the trigger fields SYS_INFO+0x288/0x28C/0x2A0/0x63C/0x6F2, and of the
   class written to SYS+0x51C/0x51D. The arithmetic is STATIC-CONFIRMED; the names are DERIVED.
-- The generator's FPGA table (selectors 0x3F/0x40/0x43). Decoding it would let the emulator
-  produce the real generator waveform instead of a synthesised one. It was offered but not
-  started.
+- The generator's FPGA selectors 0x42/0x43 (`fpga_sel42_43_fill`). The sample table itself
+  (0x3D..0x41) is decoded, and the emulator plays it (DRIVERS.md, batch 41).
 - The role of the 0x40018000–0x40033FFF region (probably UI).
 - The original compiler options (armcc 5 is assumed). MATCHING needs a licensed Arm Compiler 5.
 
