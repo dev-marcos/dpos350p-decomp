@@ -11,11 +11,12 @@
 #include "util.h"
 #include "sys_info.h"
 #include "shared/access.h"
+#include "state/buffers.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 #define LEN W32(SYS + 0x3DA53Cu)
 #define CELLS (SYS + 0x3DA548u)
-#define ZBUF 0x416431E8u
+#define ZBUF RESAMPLE_BUF
 #define ZMID (ZBUF + 0x4E20u)
 
 void list_c_record_preview(u32 a)

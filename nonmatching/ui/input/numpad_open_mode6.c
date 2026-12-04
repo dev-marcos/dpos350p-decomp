@@ -9,8 +9,9 @@
 #include "ui/input.h"
 #include "ui/windows.h"
 #include "state/entry_pad.h"
+#include "state/ui_windows.h"
 
-#define WIN21   ((volatile unsigned short *)(0x42E64520u + 0x21u * 14u))
+#define WIN21   ((volatile unsigned short *)(WREC_BASE + 0x21u * 14u))
 
 void numpad_open_mode6(u32 x, u32 y)
 {

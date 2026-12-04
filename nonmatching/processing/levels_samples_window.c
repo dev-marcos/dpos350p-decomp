@@ -12,12 +12,13 @@
 #include "sys_info.h"
 #include "state/levels_block.h"
 #include "shared/access.h"
+#include "state/buffers.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 
 #define SB 0x42CC64B4u
 #define PTR 0x42E68CB0u
-#define OUT 0x416431E8u
+#define OUT RESAMPLE_BUF
 #define MID (OUT + 0xF4240u)
 #define FIN 0x4191F8A8u
 

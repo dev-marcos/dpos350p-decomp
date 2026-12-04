@@ -9,13 +9,15 @@
 #include "ui/draw.h"
 #include "util.h"
 #include "shared/access.h"
+#include "sys_info.h"
+#include "state/buffers.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 
-#define PAL_A 0x42E45864u
-#define PAL_B 0x42E47B8Cu
-#define TAB_A 0x42E56C30u
-#define TAB_B 0x42E583A0u
+#define PAL_A INTENSITY_PAL_A
+#define PAL_B INTENSITY_PAL_B
+#define TAB_A LEVEL_RAMP_A
+#define TAB_B LEVEL_RAMP_B
 
 void intensity_palettes_init(void)
 {

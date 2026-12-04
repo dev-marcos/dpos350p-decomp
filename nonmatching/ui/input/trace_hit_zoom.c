@@ -10,11 +10,12 @@
 #include "sys_info.h"
 #include "state/touch_ctl.h"
 #include "shared/access.h"
+#include "state/buffers.h"
 
-#define SYS 0x40544E68u
-#define U 0x42E68998u                /* drag state */
+#define SYS SYS_INFO_BASE
+#define U TCS_BASE                /* drag state */
 
-#define TRACES 0x413F92E8u           /* trace sample buffers */
+#define TRACES TRACE_DISP_BUF           /* trace sample buffers */
 typedef double (*sqrt_fn)(double);
 #define SQRT_T ((sqrt_fn)CODE_ADDR(sqrt))   /* sqrt at 0x4003DF74 is Thumb */
 

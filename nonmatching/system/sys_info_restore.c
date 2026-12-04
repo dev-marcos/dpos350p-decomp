@@ -8,9 +8,10 @@
 #include "hw/fpga.h"
 #include "system.h"
 #include "util.h"
+#include "sys_info.h"
 
 void sys_info_restore(void)
 {
-    memcpy((void *)0x40544E68u, SYS_BACKUP, SYS_SIZE);
+    memcpy((void *)SYS_INFO_BASE, SYS_BACKUP, SYS_SIZE);
     applied_state_invalidate();
 }

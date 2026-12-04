@@ -9,11 +9,12 @@
 #include "processing.h"
 #include "sys_info.h"
 #include "shared/access.h"
+#include "state/buffers.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 
-#define HITS(tr) (0x400954A4u + (tr) * 0x12BE70u)
-#define PTS 0x411AF3E8u
+#define HITS(tr) (HIT_BUF + (tr) * 0x12BE70u)
+#define PTS TRACE_BUF
 
 #define INC(i, k) (H16(base + 2u * (u32)(i)) = (unsigned short)(H16(base + 2u * (u32)(i)) + (k)))
 

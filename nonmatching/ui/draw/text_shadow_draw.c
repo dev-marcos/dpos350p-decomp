@@ -8,10 +8,11 @@
 #include "hw/fpga.h"
 #include "ui/draw.h"
 #include "shared/access.h"
+#include "ui/colour.h"
 
 void text_shadow_draw(u32 x, u32 y, const char *s, u32 n, unsigned char m, unsigned char alpha)
 {
-    u32 saved = W32(0x42E68664u), xx, j;
+    u32 saved = g_colour, xx, j;
     draw_colour_set((u32)alpha << 24);
     for (xx = (unsigned short)x + 1; n; n--, xx++)
         for (j = 0; j < m; j++)

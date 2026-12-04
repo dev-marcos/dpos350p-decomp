@@ -14,7 +14,7 @@
 
 void list_c_record_select(u32 v)
 {
-    volatile unsigned short *p = (volatile unsigned short *)(0x40544E68u + 0xD744u);
+    volatile unsigned short *p = (volatile unsigned short *)(SYS_INFO_BASE + 0xD744u);
     int st = SI(capture_cells), n = st * SI(capture_slot_count), i;
     for (i = 0; i < n; i += st, p += st) {
         if (((u32)((p[0] << 8) & 0xFF00) | (p[1] & 0xFF)) == v) {
@@ -25,7 +25,7 @@ void list_c_record_select(u32 v)
             SI(capture_len) = c;
             c |= p[3] & 0xFF;
             SI(capture_len) = c;
-            copy_u16((unsigned short *)(0x40544E68u + 0x3DA548u), (const unsigned short *)(p + 4), c);
+            copy_u16((unsigned short *)(SYS_INFO_BASE + 0x3DA548u), (const unsigned short *)(p + 4), c);
             return;
         }
     }

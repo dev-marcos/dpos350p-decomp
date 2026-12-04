@@ -9,10 +9,11 @@
 #include "ui/draw.h"
 #include "ui/input.h"
 #include "util.h"
+#include "state/ui_windows.h"
 
 void screenshot_view_draw(void)
 {
-    volatile unsigned short *r = (volatile unsigned short *)(0x42E64520u + 0x13A);
+    volatile unsigned short *r = (volatile unsigned short *)(WREC_BASE + 0x13A);
     const unsigned short *s = (const unsigned short *)0x42468A58u;
     int i, o = 0;
     touch_button_set_rect(r[0], r[1], r[2], r[3], (volatile unsigned char *)0x42E627FCu);

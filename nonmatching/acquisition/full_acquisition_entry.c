@@ -13,6 +13,7 @@
 #include "util.h"
 #include "sys_info.h"
 #include "shared/access.h"
+#include "state/buffers.h"
 
 /* Same functions, declared the way the stock code calls them (see the definitions for the
  * full interface): the C must pass exactly these registers. */
@@ -20,10 +21,10 @@ void bank_unpack_0_3_n_raw(u32 dst, u32 ch, u32 n) __asm__("bank_unpack_0_3_n");
 void first_conversion_wrapper_raw(u32 dst, u32 ch, u32 n) __asm__("first_conversion_wrapper");
 void second_conversion_wrapper_raw(u32 dst, u32 ch, u32 n) __asm__("second_conversion_wrapper");
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 #define SEG W32(SYS + 0x2B0)
-#define HIST 0x42AC7CF4u
-#define TMP 0x416431E8u
+#define HIST ROLL_HIST_BUF
+#define TMP RESAMPLE_BUF
 #define ROLL_N 0x31128u
 
 static void table(u32 i)

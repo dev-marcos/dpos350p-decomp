@@ -7,8 +7,9 @@
 
 #include "hw/fpga.h"
 #include "ui/draw.h"
+#include "shared/framebuffer.h"
 
 void draw_target_default(void)
 {
-    *(volatile u32 *)IMG(40095498) = 0x41FB8FE8u;
+    *(volatile u32 *)IMG(40095498) = FB_FRONT_BASE;
 }

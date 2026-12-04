@@ -14,9 +14,11 @@
 #include "shared/access.h"
 #include "state/ui_texts.h"
 #include "state/theme.h"
+#include "state/touch_buttons.h"
+#include "sys_info.h"
 
-#define SYS 0x40544E68u
-#define BTN 0x42E61FF8u              /* touch button records */
+#define SYS SYS_INFO_BASE
+#define BTN BTN_TABLE              /* touch button records */
 
 static void label_row(u32 x, u32 y, u32 img, u32 e)
 {

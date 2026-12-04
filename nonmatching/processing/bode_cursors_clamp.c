@@ -7,10 +7,11 @@
 
 #include "hw/fpga.h"
 #include "processing.h"
+#include "state/bode_block.h"
 
 void bode_cursors_clamp(void)
 {
-    volatile unsigned char *b = (volatile unsigned char *)0x42E180C8u;
+    volatile unsigned char *b = (volatile unsigned char *)BODES_BASE;
     volatile int *a = (volatile int *)(b + 0xAC64);
     int lim = *(volatile unsigned short *)(b + 4) - 2, x, y;
     if (a[0] < 2)

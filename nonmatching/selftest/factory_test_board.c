@@ -16,7 +16,7 @@
 #include "state/factory_block.h"
 #include "ui/fonts.h"
 
-#define FT8(o)      (*(volatile unsigned char *)(0x42E68AE0u + (o)))
+#define FT8(o)      (*(volatile unsigned char *)(FACT_BASE + (o)))
 #define FT_WHITE    0x00FFFFFFu
 #define FT_RED      0x00FF2222u
 #define FT_OK       ((const char *)IMG(4008ffc8))     /* 成功 */

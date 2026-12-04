@@ -15,9 +15,11 @@
 #include "shared/access.h"
 #include "state/ui_texts.h"
 #include "state/theme.h"
+#include "state/touch_buttons.h"
+#include "sys_info.h"
 
-#define SYS 0x40544E68u
-#define BTN 0x42E61FF8u              /* touch button records */
+#define SYS SYS_INFO_BASE
+#define BTN BTN_TABLE              /* touch button records */
 
 /* one toolbar button: background, icon (colour c is set and at once replaced by the theme
    colour, as in the stock code), centred label of text entry e, touch record, pressed shade */
@@ -40,7 +42,7 @@ static void tool_button(u32 tx, u32 y, u32 c, u32 img, u32 e, u32 rec)
     }
 }
 
-#define BLK 0x42E68668u
+#define BLK LEVELS_BASE
 
 static void lp_head(u32 tx, u32 y, u32 wd, u32 e)
 {

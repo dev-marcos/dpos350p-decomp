@@ -8,8 +8,9 @@
 #include "hw/fpga.h"
 #include "system.h"
 #include "util.h"
+#include "state/levels_block.h"
 
 void state_d_backup(void)
 {
-    memcpy((void *)0x42E68800u, (void *)0x42E68668u, 0x198);
+    memcpy((void *)0x42E68800u, (void *)LEVELS_BASE, 0x198);
 }

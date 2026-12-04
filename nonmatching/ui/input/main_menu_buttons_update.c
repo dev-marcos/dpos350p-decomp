@@ -7,10 +7,11 @@
 
 #include "hw/fpga.h"
 #include "ui/input.h"
+#include "state/touch_buttons.h"
 
 void main_menu_buttons_update(void)
 {
-    touch_button_update((volatile unsigned char *)0x42E61FFAu);
+    touch_button_update((volatile unsigned char *)BREC_BASE);
     touch_button_update((volatile unsigned char *)0x42E62004u);
     touch_button_update((volatile unsigned char *)0x42E6200Eu);
     touch_button_update((volatile unsigned char *)0x42E62018u);

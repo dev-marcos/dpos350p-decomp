@@ -10,6 +10,7 @@
 #include "processing.h"
 #include "util.h"
 #include "sys_info.h"
+#include "state/buffers.h"
 
 void gen_resample2(void)
 {
@@ -18,7 +19,7 @@ void gen_resample2(void)
     u32 m = tot / per + 1;
     unsigned long long x = D2ULZ((double)per * 1.02);
     u32 step, i;
-    unsigned short *w = (unsigned short *)(0x416431E8u + 0x4E20);
+    unsigned short *w = (unsigned short *)(RESAMPLE_BUF + 0x4E20);
     x = x * SI(f_554);
     x = x * m;
     step = (u32)__aeabi_uldivmod(x, tot);
@@ -27,7 +28,7 @@ void gen_resample2(void)
         u32 q = tot / m;
         copy_u16(w - (q >> 1), GEN_BUF2, q);
     }
-    simple_integer_index_mapping_nearest_neighbour(0x416431E8u, 10000, per, step, 0, 0);
+    simple_integer_index_mapping_nearest_neighbour(RESAMPLE_BUF, 10000, per, step, 0, 0);
     copy_u16(GEN_BUF2, w - (per >> 1), per);
     for (i = 0; i < per; i++) {
         u32 lim = G32(0x2F58);

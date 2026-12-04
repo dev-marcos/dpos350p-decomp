@@ -27,4 +27,11 @@ _Static_assert(sizeof(struct ui_window) == 14, "record size");
 
 #define WREC(i, f) (*(volatile __typeof__(((struct ui_window *)0)->f) *)(WREC_BASE + 14u * (i) + offsetof(struct ui_window, f)))
 
+/* The window stack (docs/DRIVERS.md, "UI windows"): +0 the id on top, +1 its slot, +2..+0x15
+ * the 20 slots, bottom first. */
+#define WSTACK_BASE 0x42E68BC8u
+#define g_win_top (*(volatile unsigned char *)0x42E68BC8u)
+#define g_win_top_slot (*(volatile unsigned char *)0x42E68BC9u)
+#define WSTACK_SLOT(i) (*(volatile unsigned char *)(WSTACK_BASE + 2u + (i)))
+
 #endif

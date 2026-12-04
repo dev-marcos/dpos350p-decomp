@@ -10,7 +10,7 @@
 #include "ui/screens.h"
 #include "sys_info.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 #define U16(v) ((unsigned short)(v))
 
 void trace_markers_draw(void)

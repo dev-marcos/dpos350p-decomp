@@ -13,7 +13,7 @@
 #include "sys_info.h"
 #include "state/touch_buttons.h"
 
-#define TB(o) (*(volatile unsigned char *)(0x42E61FF8u + (o)))
+#define TB(o) (*(volatile unsigned char *)(BTN_TABLE + (o)))
 
 void main_menu_buttons(void)
 {

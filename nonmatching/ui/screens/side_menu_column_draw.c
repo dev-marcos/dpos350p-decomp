@@ -13,10 +13,12 @@
 #include "state/ui_windows.h"
 #include "shared/access.h"
 #include "state/theme.h"
+#include "state/touch_buttons.h"
+#include "state/ui_texts.h"
 
-#define SYS 0x40544E68u
-#define TXT 0x42C2FE74u              /* text table, 0x1A0 bytes per entry */
-#define BTN 0x42E61FF8u              /* touch button records */
+#define SYS SYS_INFO_BASE
+#define TXT UI_TEXT_BASE              /* text table, 0x1A0 bytes per entry */
+#define BTN BTN_TABLE              /* touch button records */
 #define ENT(n) (TXT + 0x1A0 * (n))
 
 /* the pressed shade of one button */

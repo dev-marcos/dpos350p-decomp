@@ -20,7 +20,7 @@
 void ui_window_03_redraw_raw(u32 a) __asm__("ui_window_03_redraw");
 void ui_window_05_redraw_raw(u32 a) __asm__("ui_window_05_redraw");
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 #define S8(a) (*(volatile signed char *)(a))
 
 #define SAVED 0x409223F0u            /* backup copy of the settings block (state_backup_all) */

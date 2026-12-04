@@ -8,11 +8,12 @@
 #include "hw/fpga.h"
 #include "storage/settings.h"
 #include "shared/storage.h"
+#include "sys_info.h"
 
 void settings_b_fields(void)
 {
     serializer_set_cursor(0);
-    serializer_process_field((volatile void *)(0x40544E68u + 0x7AC), 1);
-    serializer_process_field((volatile void *)(0x40544E68u + 0x658), 4);
-    serializer_process_field((volatile void *)0x40544E68u, 4);
+    serializer_process_field((volatile void *)(SYS_INFO_BASE + 0x7AC), 1);
+    serializer_process_field((volatile void *)(SYS_INFO_BASE + 0x658), 4);
+    serializer_process_field((volatile void *)SYS_INFO_BASE, 4);
 }

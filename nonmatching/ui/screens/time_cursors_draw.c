@@ -11,7 +11,7 @@
 #include "sys_info.h"
 #include "shared/access.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 #define CUR (SYS + 0x3DA52Cu)
 #define U16(v) ((unsigned short)(v))
 

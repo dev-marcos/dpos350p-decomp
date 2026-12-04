@@ -12,7 +12,7 @@
 
 void list_c_marks_count(void)
 {
-    volatile unsigned char *p = (volatile unsigned char *)(0x40544E68u + 0x5DC6u);
+    volatile unsigned char *p = (volatile unsigned char *)(SYS_INFO_BASE + 0x5DC6u);
     int n = SI(list_count);
     u32 c = 0;
     for (; n >= 1; n--) {

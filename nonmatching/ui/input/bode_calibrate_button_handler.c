@@ -14,13 +14,14 @@
 #include "state/bode_block.h"
 #include "state/touch_buttons.h"
 #include "state/ui_windows.h"
+#include "state/ui_texts.h"
 
 /* Same functions, declared the way the stock code calls them (see the definitions for the
  * full interface): the C must pass exactly these registers. */
 void ui_window_close_raw(u32 id) __asm__("ui_window_close");
 
-#define TX8(o) (*(volatile signed char *)(0x42C2FE74u + (o)))
-#define TX32(o) (*(volatile u32 *)(0x42C2FE74u + (o)))
+#define TX8(o) (*(volatile signed char *)(UI_TEXT_BASE + (o)))
+#define TX32(o) (*(volatile u32 *)(UI_TEXT_BASE + (o)))
 #define MSG(cx, cy, b) message_box_draw((int)(cx) + TX8((b) + 0x194), (int)(cy) + TX8((b) + 0x195), TX32(b), 0)
 
 void bode_calibrate_button_handler(void)

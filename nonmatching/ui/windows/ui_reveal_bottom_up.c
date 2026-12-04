@@ -9,9 +9,10 @@
 #include "ui/draw.h"
 #include "ui/windows.h"
 #include "shared/framebuffer.h"
+#include "state/ui_windows.h"
 
-#define WIN(id)  ((volatile unsigned char *)(0x42E64520u + (id) * 14u))
-#define WSTK     ((volatile unsigned char *)0x42E68BC8u)
+#define WIN(id)  ((volatile unsigned char *)(WREC_BASE + (id) * 14u))
+#define WSTK     ((volatile unsigned char *)WSTACK_BASE)
 typedef double (*tanh_fn)(double);
 #define TANH_T ((tanh_fn)CODE_ADDR(tanh))   /* tanh at 0x4005F91C is Thumb */
 

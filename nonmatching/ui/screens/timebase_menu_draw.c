@@ -16,8 +16,8 @@
 #include "state/ui_texts.h"
 #include "state/theme.h"
 
-#define SYS 0x40544E68u
-#define BTN 0x42E61FF8u              /* touch button records */
+#define SYS SYS_INFO_BASE
+#define BTN BTN_TABLE              /* touch button records */
 
 static const char tb_text[30][6] = {
     "20S", "10S", "5S", "2S", "1S", "500mS",

@@ -10,7 +10,7 @@
 #include "drivers/fpga_bus.h"
 #include "sys_info.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 
 void acquisition_block_bank_selector(u32 i)
 {

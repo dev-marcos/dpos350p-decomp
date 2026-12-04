@@ -47,7 +47,7 @@ void gen_fpga_settings_write(void)
     fpga_data_byte_write((GENS(period_len) - 2) & 0xFF);
     fpga_selector_command_write(0x44);
     fpga_data_byte_write(GENS(waveform) != 0);
-    smp = (volatile unsigned short *)(0x42E3F984u + 0xFB6);
+    smp = (volatile unsigned short *)(GENS_BASE + 0xFB6);
     for (i = 0; i < GENS(period_len); i++) {
         fpga_selector_command_write(0x3F);
         fpga_data_byte_write((i >> 8) & 0xFF);

@@ -7,8 +7,9 @@
 
 #include "hw/fpga.h"
 #include "ui/draw.h"
+#include "shared/framebuffer.h"
 
 void fb_target_offscreen(void)
 {
-    *(volatile u32 *)IMG(40095498) = 0x4233CBBCu;
+    *(volatile u32 *)IMG(40095498) = FB_OFF_BASE;
 }

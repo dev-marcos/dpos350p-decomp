@@ -10,7 +10,7 @@
 #include "processing.h"
 #include "sys_info.h"
 
-#define PB32(o) (*(volatile u32 *)(0x42E53A0Cu + (o)))
+#define PB32(o) (*(volatile u32 *)(CAL_BASE + (o)))
 
 void fpga_params_0e_13_write(void)
 {
@@ -21,13 +21,13 @@ void fpga_params_0e_13_write(void)
         b = SI(ch1_offset);
         d = PB32(0x18);
         e = PB32(0x38);
-        c = *(volatile u32 *)(0x40544E68u + 0x1C4 + 4 * SI(ch1_vdiv_index));
+        c = *(volatile u32 *)(SYS_INFO_BASE + 0x1C4 + 4 * SI(ch1_vdiv_index));
     } else {
         a = SI(f_1a0);
         b = SI(ch2_offset);
         d = PB32(0x14);
         e = PB32(0x34);
-        c = *(volatile u32 *)(0x40544E68u + 0x1C4 + 4 * SI(ch2_vdiv_index));
+        c = *(volatile u32 *)(SYS_INFO_BASE + 0x1C4 + 4 * SI(ch2_vdiv_index));
     }
     fpga_param_updater(0xE, 4, a, a);
     fpga_param_updater(0xF, 4, b, b);

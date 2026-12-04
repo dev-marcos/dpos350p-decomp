@@ -11,9 +11,10 @@
 #include "sys_info.h"
 #include "state/bode_block.h"
 #include "shared/access.h"
+#include "state/ui_texts.h"
 
-#define SYS 0x40544E68u
-#define BB 0x42E180C8u
+#define SYS SYS_INFO_BASE
+#define BB BODES_BASE
 #define U16(v) ((unsigned short)(v))
 
 static void curve(u32 tab, u32 colour)
@@ -33,7 +34,7 @@ static void curve(u32 tab, u32 colour)
 
 static void message(u32 e)
 {
-    volatile unsigned char *t = (volatile unsigned char *)(0x42C2FE74u + e * 0x1A0u);
+    volatile unsigned char *t = (volatile unsigned char *)(UI_TEXT_BASE + e * 0x1A0u);
     u32 tw = text_width(*(const char *volatile *)t), x, y;
     x = BODES(plot_x) + ((u32)(BODES(plot_w) - tw - 0x28) >> 1);
     y = BODES(plot_y) + ((int)BODES(plot_h) - 0x28) / 2;

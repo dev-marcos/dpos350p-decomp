@@ -7,8 +7,9 @@
 
 #include "hw/fpga.h"
 #include "ui/draw.h"
+#include "shared/framebuffer.h"
 
 void fb_target_back(void)
 {
-    *(volatile u32 *)IMG(40095498) = 0x41BFBF68u;
+    *(volatile u32 *)IMG(40095498) = FB_BACK_BASE;
 }

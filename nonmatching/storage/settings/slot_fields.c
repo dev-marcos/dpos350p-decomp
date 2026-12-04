@@ -8,10 +8,14 @@
 #include "hw/fpga.h"
 #include "storage/settings.h"
 #include "shared/access.h"
+#include "state/bode_block.h"
+#include "state/gen_block.h"
+#include "state/levels_block.h"
+#include "sys_info.h"
 
-#define SYS 0x40544E68u
-#define BLK 0x42E68668u    /* level (spectrum) view block */
-#define BODE 0x42E180C8u   /* frequency-response view block */
+#define SYS SYS_INFO_BASE
+#define BLK LEVELS_BASE    /* level (spectrum) view block */
+#define BODE BODES_BASE   /* frequency-response view block */
 
 #define FLD(p, s) serializer_process_field((volatile void *)(p), (s))
 
@@ -54,9 +58,9 @@ void slot_fields(void)
     for (j = 0; j < 50; j++) {
         FLD(SYS + 0x880 + 0x2 * j, 2);
     }
-    FLD(0x42E3F984u + 0x2EFA, 1);
+    FLD(GENS_BASE + 0x2EFA, 1);
     for (j = 0; j < 4; j++) {
-        FLD(0x42E3F984u + 0x2EFC + 0x4 * j, 4);
+        FLD(GENS_BASE + 0x2EFC + 0x4 * j, 4);
     }
     for (j = 0; j < 3; j++) {
         FLD(BLK + 0x1 + 0x1 * j, 1);

@@ -16,9 +16,10 @@
 #include "sys_info.h"
 #include "state/gen_block.h"
 #include "shared/access.h"
+#include "state/buffers.h"
 
-#define SYS 0x40544E68u
-#define GEN 0x42E3F984u
+#define SYS SYS_INFO_BASE
+#define GEN GENS_BASE
 
 static double measure(u32 a, u32 b, u32 range)
 {
@@ -57,9 +58,9 @@ void gen_output_calibrate(void)
     f0 = (float)k0;
     f1 = (float)k1;
     f2 = (float)k2;
-    F32(0x42E428F4u + 0x2F64) = f0;
-    F32(0x42E428F4u + 0x2F68) = f1;
-    F32(0x42E428F4u + 0x2F6C) = f2;
+    F32(GEN_BACKUP + 0x2F64) = f0;
+    F32(GEN_BACKUP + 0x2F68) = f1;
+    F32(GEN_BACKUP + 0x2F6C) = f2;
     GENS(rec_g_2) = f2;
     GENS(rec_g_1) = f1;
     GENS(rec_g_0) = f0;

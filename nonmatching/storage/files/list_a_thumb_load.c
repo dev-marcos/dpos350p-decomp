@@ -18,10 +18,10 @@ void list_a_thumb_load(void)
     if (f_open(fil, PATHBUF, 1) != 0)
         return;
     f_lseek(fil, 0x46);
-    f_read(fil, (void *)(0x40544E68u + 0x109684u), 2, 0);
+    f_read(fil, (void *)(SYS_INFO_BASE + 0x109684u), 2, 0);
     f_lseek(fil, 0x48);
-    f_read(fil, (void *)(0x40544E68u + 0x109686u), 2, 0);
+    f_read(fil, (void *)(SYS_INFO_BASE + 0x109686u), 2, 0);
     f_lseek(fil, 0x4A);
-    f_read(fil, (void *)(0x40544E68u + 0x109688u), SI(bmp_height) * SI(bmp_width) * 2u, 0);
+    f_read(fil, (void *)(SYS_INFO_BASE + 0x109688u), SI(bmp_height) * SI(bmp_width) * 2u, 0);
     f_close(fil);
 }

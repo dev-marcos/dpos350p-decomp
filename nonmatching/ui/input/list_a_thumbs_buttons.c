@@ -13,10 +13,10 @@
 #include "sys_info.h"
 #include "state/touch_buttons.h"
 
-#define TB(o) (*(volatile unsigned char *)(0x42E61FF8u + (o)))
+#define TB(o) (*(volatile unsigned char *)(BTN_TABLE + (o)))
 void inv_left(u32 id) __asm__("ui_window_invalidate_from");
-#define P16(o) (*(volatile unsigned short *)(0x40544E68u + 0xF90 + (o)))
-#define PS16(o) (*(volatile short *)(0x40544E68u + 0xF90 + (o)))
+#define P16(o) (*(volatile unsigned short *)(SYS_INFO_BASE + 0xF90 + (o)))
+#define PS16(o) (*(volatile short *)(SYS_INFO_BASE + 0xF90 + (o)))
 
 static int sdv(int a, int b)
 {
@@ -45,7 +45,7 @@ void list_a_thumbs_buttons(void)
                 c = PS16(0x14);
                 if (tot >= c + 1) {
                     if (SI(list_mark_mode)) {
-                        volatile unsigned char *m = (volatile unsigned char *)(0x40544E68u + 0x5DC6 + c);
+                        volatile unsigned char *m = (volatile unsigned char *)(SYS_INFO_BASE + 0x5DC6 + c);
                         *m = *m == 0;
                     } else {
                         ui_windows_reset();

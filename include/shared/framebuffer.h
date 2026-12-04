@@ -5,6 +5,9 @@
 
 #define FB_PIXELS 0x95B50u                                   /* 1022 * 600 */
 #define FB_W 1022u
+#define FB_BACK_BASE 0x41BFBF68u
+#define FB_FRONT_BASE 0x41FB8FE8u
+#define FB_OFF_BASE 0x4233CBBCu
 #define fb_back ((unsigned short *)0x41BFBF68u)
 #define fb_front ((unsigned short *)0x41FB8FE8u)
 #define fb_off ((unsigned short *)0x4233CBBCu)

@@ -7,8 +7,9 @@
 
 #include "hw/fpga.h"
 #include "ui/windows.h"
+#include "state/ui_windows.h"
 
-#define WSTK ((volatile unsigned char *)0x42E68BC8u)
+#define WSTK ((volatile unsigned char *)WSTACK_BASE)
 
 /* r1 as ui_window_invalidate_from (0x4003CD44) leaves it */
 static u32 inv_r1_out(u32 id, u32 r1)

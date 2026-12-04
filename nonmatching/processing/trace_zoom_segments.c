@@ -11,11 +11,12 @@
 #include "util.h"
 #include "sys_info.h"
 #include "shared/access.h"
+#include "state/buffers.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 #define I32(a) (*(volatile int *)(a))
 #define P(o) (SYS + 0x5F4 + (o))
-#define TRBUF(ch) (0x411AF3E8u + (ch) * 0x927C0u)
+#define TRBUF(ch) (TRACE_BUF + (ch) * 0x927C0u)
 
 void trace_zoom_segments(u32 tr)
 {

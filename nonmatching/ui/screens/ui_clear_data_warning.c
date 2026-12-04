@@ -12,9 +12,11 @@
 #include "shared/access.h"
 #include "state/ui_texts.h"
 #include "state/theme.h"
+#include "state/touch_buttons.h"
+#include "state/ui_windows.h"
 
-#define WR16(o) H16(0x42E64520u + (o))
-#define BTN ((volatile unsigned char *)0x42E61FF8u)
+#define WR16(o) H16(WREC_BASE + (o))
+#define BTN ((volatile unsigned char *)BTN_TABLE)
 #define U16(v) ((unsigned short)(v))
 
 /* Message box at rectangle roff: title text t centred, three lines b..b+2 at x offset xo, and a

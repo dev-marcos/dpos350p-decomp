@@ -9,10 +9,11 @@
 #include "ui/draw.h"
 #include "shared/access.h"
 #include "ui/fonts.h"
+#include "sys_info.h"
 
 void switch_on_off_draw(u32 x, u32 y, u32 on)
 {
-    volatile u32 *t = (volatile u32 *)(0x40544E68u + 0x3DD568u);
+    volatile u32 *t = (volatile u32 *)(SYS_INFO_BASE + 0x3DD568u);
     u32 font = g_font;
     unsigned short h = g_text_spacing;
     text_spacing_set(2);

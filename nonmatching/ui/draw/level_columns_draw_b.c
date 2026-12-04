@@ -9,13 +9,14 @@
 #include "ui/draw.h"
 #include "util.h"
 #include "state/levels_block.h"
+#include "state/buffers.h"
+#include "ui/colour.h"
 
-#define MB32(o) (*(volatile u32 *)(0x42E68668u + (o)))
-#define COLOUR16 (*(volatile unsigned short *)0x42E68660u)
+#define MB32(o) (*(volatile u32 *)(LEVELS_BASE + (o)))
 #define SCREEN (*(volatile u32 *)IMG(40095498))
 
 #define TOP16(c) (*(volatile unsigned short *)(0x42E61000u + 2 * (c)))
-#define TBL(i) (*(volatile u32 *)(0x42E583A0u + 4 * (i)))
+#define TBL(i) (*(volatile u32 *)(LEVEL_RAMP_B + 4 * (i)))
 #define BUF ((volatile unsigned short *)0x425948F4u)
 
 void level_columns_draw_b(void)
@@ -34,7 +35,7 @@ void level_columns_draw_b(void)
             do {
                 draw_colour_set(TBL((int)((double)i * k)));
                 i++;
-                BUF[LEVELS(f_0ec) * (u32)y + (u32)col] = COLOUR16;
+                BUF[LEVELS(f_0ec) * (u32)y + (u32)col] = g_colour565;
                 y--;
             } while (y >= top);
         }

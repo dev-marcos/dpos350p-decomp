@@ -15,7 +15,7 @@ void capture_samples_decimate(int n)
     int c;
     if (n <= 1)
         return;
-    d = s = (volatile unsigned short *)(0x40544E68u + 0x3DA548u);
+    d = s = (volatile unsigned short *)(SYS_INFO_BASE + 0x3DA548u);
     c = (int)SI(capture_len) / n;
     for (; c >= 1; c--) {
         *d++ = *s;

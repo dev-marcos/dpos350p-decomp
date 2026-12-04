@@ -10,10 +10,11 @@
 #include "ui/input.h"
 #include "ui/screens.h"
 #include "sys_info.h"
+#include "state/ui_texts.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 #define TH (SYS + 0x3DD550)          /* theme colours: fill, text, pressed */
-#define TXT 0x42C2FE74u              /* text table, 0x1A0 bytes per entry */
+#define TXT UI_TEXT_BASE              /* text table, 0x1A0 bytes per entry */
 #define ENT(n) (TXT + 0x1A0 * (n))
 
 /* grid lines and centre ticks of one part (ya..yb, horizontal centre line at cy) */

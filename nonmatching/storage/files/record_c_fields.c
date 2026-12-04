@@ -9,10 +9,12 @@
 #include "storage/files.h"
 #include "storage/settings.h"
 #include "shared/access.h"
+#include "sys_info.h"
+#include "state/buffers.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 
-#define SPUR 0x42E3C000u
+#define SPUR FFT_SPURS
 
 static void pairs(u32 vals, u32 idxs, u32 n)
 {

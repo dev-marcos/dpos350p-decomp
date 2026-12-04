@@ -10,9 +10,10 @@
 #include "ui/draw.h"
 #include "util.h"
 #include "shared/framebuffer.h"
+#include "state/ui_windows.h"
 
-#define WIN(id)  ((volatile unsigned char *)(0x42E64520u + (id) * 14u))
-#define WSTK     ((volatile unsigned char *)0x42E68BC8u)
+#define WIN(id)  ((volatile unsigned char *)(WREC_BASE + (id) * 14u))
+#define WSTK     ((volatile unsigned char *)WSTACK_BASE)
 
 void fb_present_rect(u32 x0, u32 y0, u32 x1, u32 y1)
 {

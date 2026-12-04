@@ -12,8 +12,9 @@
 #include "ui/screens.h"
 #include "state/levels_block.h"
 #include "shared/access.h"
+#include "state/buffers.h"
 
-#define BLK 0x42E68668u
+#define BLK LEVELS_BASE
 
 /* the frequency labels under a plot whose left edge is x0 and whose bottom is y */
 static u32 freq_labels(u32 x8, u32 x0off, u32 y)
@@ -112,12 +113,12 @@ void levels_graph_draw(void)
     draw_colour_set(0x888888);
     x8 = freq_labels(x8, 0xB0, LEVELS(plot_h) + LEVELS(plot_y) + 5);
     if (LEVELS(panel_a_on)) {
-        x8 = colour_bar(x8, 0xE0, 0xD8, 0x42E56C30u, 1000.0);
+        x8 = colour_bar(x8, 0xE0, 0xD8, LEVEL_RAMP_A, 1000.0);
         draw_colour_set(0x888888);
         x8 = freq_labels(x8, 0xD4, LEVELS(panel_a_rows) + LEVELS(panel_a_y) + 5);
     }
     if (LEVELS(panel_b_on)) {
-        x8 = colour_bar(x8, 0xF0, 0xE8, 0x42E583A0u, 512.0);
+        x8 = colour_bar(x8, 0xF0, 0xE8, LEVEL_RAMP_B, 512.0);
         draw_colour_set(0x888888);
         freq_labels(x8, 0xE4, LEVELS(panel_b_rows) + LEVELS(panel_b_y) + 5);
     }

@@ -13,10 +13,11 @@
 #include "util.h"
 #include "sys_info.h"
 #include "shared/storage.h"
+#include "state/ui_texts.h"
 
 void list_a_save_new(void)
 {
-    const signed char *t = (const signed char *)(0x42C2FE74u + 0xCB14u);
+    const signed char *t = (const signed char *)(UI_TEXT_BASE + 0xCB14u);
     int x = SI(plot_x0) + (SI(plot_width) >> 1);
     int y = SI(plot_y0) + (SI(plot_height) >> 1);
     screenshot_thumb_make();

@@ -9,8 +9,9 @@
 #include "ui/draw.h"
 #include "ui/screens.h"
 #include "state/levels_block.h"
+#include "state/buffers.h"
 
-#define MI(o) (*(volatile int *)(0x42E68668u + (o)))
+#define MI(o) (*(volatile int *)(LEVELS_BASE + (o)))
 
 void levels_shade_draw(void)
 {
@@ -29,7 +30,7 @@ void levels_shade_draw(void)
         if (y < 0)
             y = 0;
         d = top - y;
-        col = *(volatile u32 *)(0x42E56C30u + 4u * (u32)(int)((double)(d < 0 ? 0 : d) * k2));
+        col = *(volatile u32 *)(LEVEL_RAMP_A + 4u * (u32)(int)((double)(d < 0 ? 0 : d) * k2));
         if (LEVELS(f_160) < y)
             a = (u32)((double)d * k1) + 0x11;
         else
@@ -38,7 +39,7 @@ void levels_shade_draw(void)
         gg = a * ((col >> 8) & 0xFF) / 255u;
         bb = a * (col & 0xFF) / 255u;
         draw_colour_set((rr << 16) | (gg << 8) | bb);
-        lv = (volatile short *)0x42E5F010u;
+        lv = (volatile short *)LEVEL_PLOT;
         for (x = 0; x < MI(0xB8); x++, lv++) {
             if (y >= *lv)
                 pixel_put((unsigned short)(x + MI(0xB0)), (unsigned short)(y + MI(0xB4)));

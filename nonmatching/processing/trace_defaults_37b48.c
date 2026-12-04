@@ -8,8 +8,10 @@
 #include "hw/fpga.h"
 #include "processing.h"
 #include "sys_info.h"
+#include "state/gen_block.h"
+#include "state/buffers.h"
 
-#define H32(o) (*(volatile u32 *)(0x42E554B0u + (o)))
+#define H32(o) (*(volatile u32 *)(SETTINGS_D + (o)))
 
 void trace_defaults_37b48(void)
 {
@@ -32,8 +34,8 @@ void trace_defaults_37b48(void)
     SI(hires_option) = 8;
     SI(f_275) = 1;
     SI(f_274) = 1;
-    *(volatile unsigned char *)(0x42E3F984u + 0x2EFA) = 0;
-    *(volatile u32 *)(0x42E3F984u + 0x2F08) = 500;
+    *(volatile unsigned char *)(GENS_BASE + 0x2EFA) = 0;
+    *(volatile u32 *)(GENS_BASE + 0x2F08) = 500;
     H32(4) = 50000000;
     H32(0) = 1000000;
     H32(8) = 200000;

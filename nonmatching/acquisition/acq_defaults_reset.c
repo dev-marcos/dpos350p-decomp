@@ -9,7 +9,7 @@
 #include "acquisition.h"
 #include "sys_info.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 #define H16(a) (*(volatile unsigned short *)(a))
 #define W32(a) (*(volatile u32 *)(a))
 #define D64(a) (*(volatile unsigned long long *)(a))

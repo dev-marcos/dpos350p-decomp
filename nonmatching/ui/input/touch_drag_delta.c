@@ -8,15 +8,16 @@
 #include "hw/fpga.h"
 #include "ui/input.h"
 #include "sys_info.h"
+#include "state/touch_ctl.h"
 
 void touch_drag_delta(void)
 {
-    volatile short *t = (volatile short *)0x42E68BB0u;
+    volatile short *t = (volatile short *)TOUCH_BASE;
     int dx = t[2] - t[0], dy = t[3] - t[1];
     if (SI(fine_move)) {
         dx /= 10;
         dy /= 10;
     }
-    *(volatile int *)(0x42E68998u + 0x34) = dy;
-    *(volatile int *)(0x42E68998u + 0x30) = dx;
+    *(volatile int *)(TCS_BASE + 0x34) = dy;
+    *(volatile int *)(TCS_BASE + 0x30) = dx;
 }

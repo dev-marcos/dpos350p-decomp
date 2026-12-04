@@ -48,6 +48,6 @@ void levels_toolbar_buttons(void)
     } else if (BREC(295, state) == 2) {
         BREC(295, state) = 0;
         BREC_BYTE0 = 0;
-        *(volatile unsigned char *)0x42E68668u = *(volatile unsigned char *)0x42E68668u == 0;
+        *(volatile unsigned char *)LEVELS_BASE = *(volatile unsigned char *)LEVELS_BASE == 0;
     }
 }

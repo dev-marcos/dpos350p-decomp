@@ -46,7 +46,7 @@ void tcon_init(disp_t *dp)
     lcd_writel(tc + 0x34, 0x57575555u);
     lcd_writel(tc + 0x38, 0x7F7F7777u);
     lcd_writel(tc + 0x10, dp->bpp == 0x12 ? 0x80000000u : 0x80000050u);
-    v = t[0x24 / 4] == 0 ? 0x12000000u : 0x10000000u;
+    v = t[0x24 / 4] == 0 ? 0x12000000u : PLL_LOCK;
     if (t[0x28 / 4] == 0) v |= 0x1000000;
     if (t[0x2C / 4] == 0) v |= 0x08000000;
     if (t[0x30 / 4] == 0) v |= 0x04000000;

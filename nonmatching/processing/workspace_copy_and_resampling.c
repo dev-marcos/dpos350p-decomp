@@ -10,7 +10,7 @@
 #include "sys_info.h"
 #include "shared/access.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 
 #define WS 0x41A13AE8u
 

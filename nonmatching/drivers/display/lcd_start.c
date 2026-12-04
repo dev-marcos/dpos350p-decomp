@@ -7,11 +7,12 @@
 
 #include "hw/fpga.h"
 #include "drivers/display.h"
+#include "shared/framebuffer.h"
 
 void lcd_start(void)
 {
     tcon_clock_off();
     de_clock_off();
     lcd_pins_init();
-    display_init(0x3FE, 0x258, 0x41FB8FE8u);
+    display_init(0x3FE, 0x258, FB_FRONT_BASE);
 }

@@ -14,9 +14,11 @@
 #include "shared/access.h"
 #include "state/ui_texts.h"
 #include "state/theme.h"
+#include "state/levels_block.h"
+#include "sys_info.h"
 
-#define SYS 0x40544E68u
-#define BTN 0x42E61FF8u              /* touch button records */
+#define SYS SYS_INFO_BASE
+#define BTN BTN_TABLE              /* touch button records */
 
 /* one toolbar button: background, icon (colour c is set and at once replaced by the theme
    colour, as in the stock code), centred label of text entry e, touch record, pressed shade */
@@ -69,7 +71,7 @@ void levels_toolbar_draw(void)
     tx += 0xAA;
     draw_colour_set(THEME_TOOLBAR_FILL);
     rect_fill(tx & 0xFFFF, y, 0xA7, 0x2C);
-    draw_colour_set(B8(0x42E68668u) ? 0xFF0000 : 0xFF00);
+    draw_colour_set(B8(LEVELS_BASE) ? 0xFF0000 : 0xFF00);
     draw_text_shadowed((tx + 0x47) & 0xFFFF, (y + 8) & 0xFFFF, IMGU(400857fc), 2, 2, 0);
     touch_button_set_rect(tx & 0xFFFF, y, 0xA6, 0x2C, (volatile unsigned char *)(BTN + 0xB88));
     if (BREC(295, touch_code)) {

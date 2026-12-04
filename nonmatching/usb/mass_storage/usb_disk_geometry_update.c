@@ -14,6 +14,6 @@ void usb_disk_geometry_update(void)
     volatile unsigned long long *cap = (volatile unsigned long long *)0x42E68C60u;
     *(volatile u32 *)0x42E68D0Cu = ss;
     if (*(volatile u32 *)IMG(40095490) == 1)
-        *cap = (unsigned long long)*(volatile u32 *)(0x42E68A18u + 4) * ss;
+        *cap = (unsigned long long)*(volatile u32 *)(SD_INFO_BASE + 4) * ss;
     *(volatile u32 *)0x42E68D10u = (u32)__aeabi_uldivmod(*cap, ss);
 }

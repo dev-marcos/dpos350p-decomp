@@ -13,9 +13,11 @@
 #include "shared/access.h"
 #include "state/ui_texts.h"
 #include "state/theme.h"
+#include "state/touch_buttons.h"
+#include "sys_info.h"
 
-#define SYS 0x40544E68u
-#define BTN 0x42E61FF8u              /* touch button records */
+#define SYS SYS_INFO_BASE
+#define BTN BTN_TABLE              /* touch button records */
 
 void config_menu_draw(void)
 {

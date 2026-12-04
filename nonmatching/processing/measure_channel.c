@@ -12,7 +12,7 @@
 #include "sys_info.h"
 #include "shared/access.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 #define S16(a) (*(volatile short *)(a))
 #define Q64(a) (*(volatile long long *)(a))
 #define LDIV(a, b) __aeabi_ldivmod((long long)(a), (long long)(b))

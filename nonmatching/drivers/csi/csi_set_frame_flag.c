@@ -7,9 +7,10 @@
 #include "drivers/csi.h"
 #include "stock_asm.h"
 #include "shared/drivers.h"
+#include "sys_info.h"
 
 void csi_set_frame_flag(u32 v)
 {
-    *(unsigned char *)(0x40544E68u + 0x70E) = (unsigned char)v;
+    *(unsigned char *)(SYS_INFO_BASE + 0x70E) = (unsigned char)v;
     dcache_clean_inv_all();
 }

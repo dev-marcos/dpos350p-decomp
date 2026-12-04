@@ -10,7 +10,7 @@
 #include "state/touch_ctl.h"
 #include "state/bode_block.h"
 
-#define TS8     (*(volatile unsigned char *)0x42E68998u)   /* control code of the current touch */
+#define TS8     (*(volatile unsigned char *)TCS_BASE)   /* control code of the current touch */
 
 void touch_drag_delta_d(void)
 {

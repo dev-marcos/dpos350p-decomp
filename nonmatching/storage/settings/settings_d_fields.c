@@ -8,10 +8,11 @@
 #include "hw/fpga.h"
 #include "storage/settings.h"
 #include "shared/storage.h"
+#include "state/buffers.h"
 
 void settings_d_fields(void)
 {
-    volatile unsigned char *b = (volatile unsigned char *)0x42E554B0u;
+    volatile unsigned char *b = (volatile unsigned char *)SETTINGS_D;
     volatile unsigned char *w = b + 0x10, *d = b + 0x4C0;
     int i;
     serializer_set_cursor(0);

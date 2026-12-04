@@ -16,7 +16,7 @@ void list_b_page_validate(void)
     volatile unsigned short *p;
     int i;
     SI(list_page_index) = SI(list_selected) / (int)SI(list_page_size);
-    p = (volatile unsigned short *)(0x40544E68u + 0xFA6u + 2u * (u32)(SI(list_page_size) * SI(list_page_index)));
+    p = (volatile unsigned short *)(SYS_INFO_BASE + 0xFA6u + 2u * (u32)(SI(list_page_size) * SI(list_page_index)));
     for (i = 0; i < SI(list_page_size); i++) {
         u32 v = *p++;
         if (v == 0)

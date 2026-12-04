@@ -7,10 +7,11 @@
 
 #include "hw/fpga.h"
 #include "ui/draw.h"
+#include "ui/colour.h"
 
 void draw_colour_set(u32 c)
 {
-    volatile unsigned char *p = (volatile unsigned char *)0x42E6865Cu;
+    volatile unsigned char *p = (volatile unsigned char *)DRAW_COLOUR_BASE;
     p[1] = c >> 16;
     p[2] = c >> 8;
     p[0] = c >> 24;

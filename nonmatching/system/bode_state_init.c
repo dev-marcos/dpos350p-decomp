@@ -9,7 +9,7 @@
 #include "system.h"
 #include "state/bode_block.h"
 
-#define B(o) (*(volatile unsigned char *)(0x42E180C8u + (o)))
+#define B(o) (*(volatile unsigned char *)(BODES_BASE + (o)))
 
 void bode_state_init(void)
 {

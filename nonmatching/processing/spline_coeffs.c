@@ -8,8 +8,9 @@
 #include "hw/fpga.h"
 #include "processing.h"
 #include "shared/access.h"
+#include "sys_info.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 
 void spline_coeffs(int n, int end1, int end2, const volatile float *x, const volatile float *y, volatile float *b,
                    volatile float *c, volatile float *d, volatile u32 *iflag, float slope1, float slope2)

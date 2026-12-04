@@ -23,8 +23,8 @@ void list_a_page_thumbs(void)
             screenshot_path_make(v);
             list_a_thumb_load();
             k++;
-            copy_u16((unsigned short *)(0x40544E68u + 0x12ED5Cu + (u32)(unsigned short)n * 0x256D8u),
-                     (const unsigned short *)(0x40544E68u + 0x109684u), SI(bmp_width) * SI(bmp_height));
+            copy_u16((unsigned short *)(SYS_INFO_BASE + 0x12ED5Cu + (u32)(unsigned short)n * 0x256D8u),
+                     (const unsigned short *)(SYS_INFO_BASE + 0x109684u), SI(bmp_width) * SI(bmp_height));
             n++;
         }
     }

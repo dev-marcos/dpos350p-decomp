@@ -20,7 +20,7 @@
 
 void marker_value_remove(u32 mode, int v)
 {
-    volatile short *t = (volatile short *)(0x40544E68u + 0x880u);
+    volatile short *t = (volatile short *)(SYS_INFO_BASE + 0x880u);
     int i, k;
 
     if (mode == 1)

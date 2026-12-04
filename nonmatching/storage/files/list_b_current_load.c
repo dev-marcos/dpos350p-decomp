@@ -24,10 +24,10 @@ void list_b_current_load(void)
         state_restore_all();
     state_backup_all();
     f_lseek(fil, 0);
-    f_read(fil, (void *)(0x40544E68u + 0x360404u), 0x1C, 0);
+    f_read(fil, (void *)(SYS_INFO_BASE + 0x360404u), 0x1C, 0);
     settings_h_decode();
     f_lseek(fil, 0);
-    f_read(fil, (void *)(0x40544E68u + 0x360404u), SI(rec_hij_end), 0);
+    f_read(fil, (void *)(SYS_INFO_BASE + 0x360404u), SI(rec_hij_end), 0);
     f_close(fil);
     settings_image_decode();
     SI(f_665) = 1;

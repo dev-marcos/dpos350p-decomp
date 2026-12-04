@@ -9,8 +9,9 @@
 #include "ui/windows.h"
 #include "shared/access.h"
 #include "state/bode_block.h"
+#include "sys_info.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 #define U64(a) (*(volatile unsigned long long *)(a))
 
 void ui_layout_init(void)

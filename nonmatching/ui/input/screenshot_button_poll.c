@@ -8,8 +8,10 @@
 #include "hw/fpga.h"
 #include "storage/files.h"
 #include "ui/input.h"
+#include "state/touch_buttons.h"
+#include "state/ui_windows.h"
 
-#define WS8(o) (*(volatile unsigned char *)(0x42E68BC8u + (o)))
+#define WS8(o) (*(volatile unsigned char *)(WSTACK_BASE + (o)))
 
 void screenshot_button_poll(void)
 {
@@ -19,7 +21,7 @@ void screenshot_button_poll(void)
             touch_button_update((volatile unsigned char *)0x42E62040u);
             if (*(volatile unsigned char *)0x42E62040u == 2) {
                 *(volatile unsigned char *)0x42E62040u = 0;
-                *(volatile unsigned char *)0x42E61FF8u = 0;
+                *(volatile unsigned char *)BTN_TABLE = 0;
                 list_a_save_new();
             }
         }

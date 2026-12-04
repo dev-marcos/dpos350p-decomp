@@ -10,10 +10,11 @@
 #include "util.h"
 #include "sys_info.h"
 #include "shared/access.h"
+#include "state/buffers.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 
-#define AVG 0x416431E8u
+#define AVG RESAMPLE_BUF
 
 void moving_average_and_crossing_alignment_search(void)
 {

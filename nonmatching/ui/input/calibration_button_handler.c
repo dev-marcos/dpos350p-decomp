@@ -13,13 +13,14 @@
 #include "ui/windows.h"
 #include "state/touch_buttons.h"
 #include "state/ui_windows.h"
+#include "state/ui_texts.h"
 
 /* Same functions, declared the way the stock code calls them (see the definitions for the
  * full interface): the C must pass exactly these registers. */
 void ui_window_close_raw(u32 id) __asm__("ui_window_close");
 
-#define TX8(o) (*(volatile signed char *)(0x42C2FE74u + (o)))
-#define TX32(o) (*(volatile u32 *)(0x42C2FE74u + (o)))
+#define TX8(o) (*(volatile signed char *)(UI_TEXT_BASE + (o)))
+#define TX32(o) (*(volatile u32 *)(UI_TEXT_BASE + (o)))
 
 void calibration_button_handler(void)
 {

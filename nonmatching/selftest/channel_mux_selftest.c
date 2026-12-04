@@ -10,6 +10,7 @@
 #include "selftest.h"
 #include "system.h"
 #include "sys_info.h"
+#include "state/factory_block.h"
 
 static void apply2(void)
 {
@@ -65,5 +66,5 @@ void channel_mux_selftest(void)
 
     e = SI(level_default);
     p4 = (double)SI(ch2_mean_pos) < (double)e * 0.7;
-    *(volatile unsigned char *)(0x42E68AE0u + 0x13) = p4 & (p3 & (p2 & p1));
+    *(volatile unsigned char *)(FACT_BASE + 0x13) = p4 & (p3 & (p2 & p1));
 }

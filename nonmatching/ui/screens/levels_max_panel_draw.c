@@ -10,8 +10,9 @@
 #include "ui/screens.h"
 #include "state/levels_block.h"
 #include "shared/access.h"
+#include "ui/fonts.h"
 
-#define ADV 0x42E68BE4u
+#define ADV TEXT_WIDTH_ADDR
 
 void levels_max_panel_draw(void)
 {

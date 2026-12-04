@@ -8,10 +8,11 @@
 #include "hw/fpga.h"
 #include "storage/settings.h"
 #include "shared/storage.h"
+#include "state/gen_block.h"
 
 void settings_g_fields(void)
 {
-    volatile unsigned char *b = (volatile unsigned char *)0x42E3F984u;
+    volatile unsigned char *b = (volatile unsigned char *)GENS_BASE;
     serializer_set_cursor(0);
     serializer_process_field(b + 0x2F64, 4);
     serializer_process_field(b + 0x2F68, 4);

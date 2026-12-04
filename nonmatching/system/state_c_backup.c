@@ -8,8 +8,9 @@
 #include "hw/fpga.h"
 #include "system.h"
 #include "util.h"
+#include "state/bode_block.h"
 
 void state_c_backup(void)
 {
-    memcpy((void *)0x42E22DE8u, (void *)0x42E180C8u, 0xAD20);
+    memcpy((void *)0x42E22DE8u, (void *)BODES_BASE, 0xAD20);
 }

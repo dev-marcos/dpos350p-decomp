@@ -7,8 +7,9 @@
 
 #include "hw/fpga.h"
 #include "acquisition.h"
+#include "state/buffers.h"
 
 void capture_bank(u32 i)
 {
-    capture_block(i, 0x42DF76D4u + (int)(short)i * 0x2134);
+    capture_block(i, CSI_BANKS + (int)(short)i * 0x2134);
 }

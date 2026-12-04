@@ -8,8 +8,9 @@
 #include "hw/fpga.h"
 #include "system.h"
 #include "util.h"
+#include "sys_info.h"
 
 void sys_info_backup(void)
 {
-    memcpy(SYS_BACKUP, (void *)0x40544E68u, SYS_SIZE);
+    memcpy(SYS_BACKUP, (void *)SYS_INFO_BASE, SYS_SIZE);
 }

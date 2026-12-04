@@ -9,8 +9,10 @@
 #include "storage/files.h"
 #include "util.h"
 #include "shared/access.h"
+#include "sys_info.h"
+#include "shared/framebuffer.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 #define TW (SYS + 0x109684u)     /* u16 width, u16 height, then the RGB565 pixels */
 
 /* (1e6 * sum) / a / b with the stock reciprocal multiplications */
@@ -36,7 +38,7 @@ void screenshot_thumb_make(void)
     volatile unsigned short *fb = (volatile unsigned short *)0x42210D20u;
     volatile unsigned short *dst = (volatile unsigned short *)(SYS + 0x109688u);
     int x, y = 0, i, j, k = 0;
-    copy_u16((unsigned short *)0x42210D20u, (const unsigned short *)0x41FB8FE8u, 0x95B50);
+    copy_u16((unsigned short *)0x42210D20u, (const unsigned short *)FB_FRONT_BASE, 0x95B50);
     W32(TW) = 0;
     do {
         H16(TW) = 0;

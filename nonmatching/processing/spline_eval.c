@@ -8,8 +8,9 @@
 #include "hw/fpga.h"
 #include "processing.h"
 #include "shared/access.h"
+#include "sys_info.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 
 float spline_eval(u32 unused, int n, const volatile float *xk, const volatile float *a, const volatile float *b,
                   const volatile float *c, const volatile float *d, volatile int *idx, float x)

@@ -11,7 +11,7 @@
 
 void acquisition_dispatcher(void)
 {
-    volatile unsigned char *t = (volatile unsigned char *)0x42E68BB0u;
+    volatile unsigned char *t = (volatile unsigned char *)TOUCH_BASE;
     if (t[0x17] != 0)
         return;
     if (SI(acq_transition_flag) != 0) {

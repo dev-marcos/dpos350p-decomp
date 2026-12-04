@@ -10,6 +10,7 @@
 #include "system.h"
 #include "sys_info.h"
 #include "shared/storage.h"
+#include "state/factory_block.h"
 
 void settings_e_load(void)
 {
@@ -17,7 +18,7 @@ void settings_e_load(void)
     persistence_read(0, SI(rec_e_flash_addr), SER_IMAGE, 0x1000);
     serializer_set_decode_mode();
     settings_e_fields();
-    if (*(volatile u32 *)0x42E68AE0u == 0x5A5555A5u)
+    if (*(volatile u32 *)FACT_BASE == 0x5A5555A5u)
         return;
     factory_defaults();
     for (i = 1; i <= 5; i++) {

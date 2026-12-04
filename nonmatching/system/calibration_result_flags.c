@@ -15,7 +15,7 @@ void calibration_result_flags(void)
     int r;
     u32 a, b;
     FACT(f_021) = 0;
-    *(volatile unsigned short *)(0x42E68AE0u + 0x22) = 0;
+    *(volatile unsigned short *)(FACT_BASE + 0x22) = 0;
     r = system_calibration();
     if (r == 1) {
         FACT(f_021) = 1;

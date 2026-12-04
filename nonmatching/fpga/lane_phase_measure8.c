@@ -11,6 +11,7 @@
 #include "system.h"
 #include "util.h"
 #include "sys_info.h"
+#include "state/buffers.h"
 
 /* Same functions, declared the way the stock code calls them (see the definitions for the
  * full interface): the C must pass exactly these registers. */
@@ -64,7 +65,7 @@ void lane_phase_measure8(int *m)
         acq_wait_done();
         lph_capture_setup();
         capture_banks_all();
-        first_conversion_wrapper_raw(0x42C62AF4u, 0, SI(f_640));
+        first_conversion_wrapper_raw(CAPTURE_BUF, 0, SI(f_640));
         lph_scan((const volatile unsigned short *)0x42C62B58u, 0x9C0E, 8, sum, cnt);
         for (k = 0; k < 8; k++)
             q[k] = (double)sum[k] / (double)cnt[k];

@@ -11,8 +11,9 @@
 #include "system.h"
 #include "sys_info.h"
 #include "state/factory_block.h"
+#include "state/buffers.h"
 
-#define CAP8(o) (*(volatile unsigned char *)(0x42DF76D4u + (o)))
+#define CAP8(o) (*(volatile unsigned char *)(CSI_BANKS + (o)))
 
 static u32 spread_sum(int end)
 {

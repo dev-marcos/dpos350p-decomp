@@ -10,6 +10,7 @@
 #include "selftest.h"
 #include "ui/draw.h"
 #include "ui/input.h"
+#include "state/factory_block.h"
 
 #define IN(v, lo) ((u32)((v) - (lo)) < 0x4Fu)
 
@@ -52,5 +53,5 @@ void touch_targets_test(void)
         fb_present();
     } while ((got & 0xFF) != 0x1F);
     fb_clear_current();
-    *(volatile unsigned char *)(0x42E68AE0u + 0x46) = 0;
+    *(volatile unsigned char *)(FACT_BASE + 0x46) = 0;
 }

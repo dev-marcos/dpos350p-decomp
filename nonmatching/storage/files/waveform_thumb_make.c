@@ -10,8 +10,9 @@
 #include "util.h"
 #include "sys_info.h"
 #include "shared/access.h"
+#include "shared/framebuffer.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 #define TW (SYS + 0x109684u)     /* u16 width, u16 height, then the RGB565 pixels */
 
 /* (1e6 * sum) / a / b with the stock reciprocal multiplications */
@@ -34,7 +35,7 @@ static unsigned short pack(u32 r, u32 g, u32 b)
 
 void waveform_thumb_make(void)
 {
-    volatile unsigned short *fb = (volatile unsigned short *)0x41FB8FE8u;
+    volatile unsigned short *fb = (volatile unsigned short *)FB_FRONT_BASE;
     volatile unsigned short *dst = (volatile unsigned short *)(SYS + 0x109688u);
     int x0 = (int)(1000u * SI(plot_x0)), x1 = x0 + (int)(1000u * SI(plot_width));
     int y0 = (int)(1000u * SI(plot_y0)), y1 = y0 + (int)(1000u * SI(plot_height));

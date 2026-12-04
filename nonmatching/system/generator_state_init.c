@@ -12,7 +12,7 @@
 void generator_state_init(void)
 {
     GENS(f_001) = 0;
-    GENS(f_004) = 0x42E3F984u + 8;
+    GENS(f_004) = GENS_BASE + 8;
     GENS(waveform) = 1;
     GENS(frequency) = 1000;
     GENS(amplitude) = 1000;

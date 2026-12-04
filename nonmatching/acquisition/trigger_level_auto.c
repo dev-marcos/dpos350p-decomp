@@ -11,7 +11,7 @@
 #include "sys_info.h"
 #include "shared/access.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 
 /* register shift as the core does it: the low byte of n, 32 and more give 0 */
 static u32 shr(u32 v, u32 n)

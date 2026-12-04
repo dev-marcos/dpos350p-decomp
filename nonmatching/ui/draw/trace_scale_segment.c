@@ -9,6 +9,7 @@
 #include "acquisition.h"
 #include "ui/draw.h"
 #include "sys_info.h"
+#include "state/buffers.h"
 
 void trace_scale_segment(u32 tr, u32 start, u32 len)
 {
@@ -51,8 +52,8 @@ void trace_scale_segment(u32 tr, u32 start, u32 len)
     base = (int)((u32)base * k);
     pos = k * pos;
     if ((int)start < end) {
-        volatile unsigned short *s = (volatile unsigned short *)(0x42AC7CF4u + sel * 0x62250u) + start;
-        volatile unsigned short *d = (volatile unsigned short *)(0x411AF3E8u + tr * 0x927C0u) + start;
+        volatile unsigned short *s = (volatile unsigned short *)(ROLL_HIST_BUF + sel * 0x62250u) + start;
+        volatile unsigned short *d = (volatile unsigned short *)(TRACE_BUF + tr * 0x927C0u) + start;
         int n = end - (int)start;
         do {
             int t = (int)(((u32)*s++ - off - pos) * gain);

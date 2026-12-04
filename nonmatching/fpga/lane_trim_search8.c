@@ -83,7 +83,7 @@ int lane_trim_search8(u32 row, u32 bank, u32 step)
 {
     ltrim_t s;
     int m[8];
-    volatile unsigned char *p = (volatile unsigned char *)(0x40544E68u + bank * 8 + 0x684);
+    volatile unsigned char *p = (volatile unsigned char *)(SYS_INFO_BASE + bank * 8 + 0x684);
     unsigned char ok = 1, st = (unsigned char)step;
     int round, it, k;
     ltrim_setup(row, 0);

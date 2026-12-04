@@ -8,8 +8,9 @@
 #include "hw/fpga.h"
 #include "processing.h"
 #include "shared/access.h"
+#include "sys_info.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 
 #define SPL_B 0x42D6EB54u
 #define SPL_C 0x42D823D4u

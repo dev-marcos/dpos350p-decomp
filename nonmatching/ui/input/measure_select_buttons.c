@@ -11,9 +11,11 @@
 #include "ui/input.h"
 #include "util.h"
 #include "shared/access.h"
+#include "state/touch_buttons.h"
+#include "sys_info.h"
 
-#define SYS 0x40544E68u
-#define BTN 0x42E61FF8u              /* touch button records; byte 0 is the pending-touch flag */
+#define SYS SYS_INFO_BASE
+#define BTN BTN_TABLE              /* touch button records; byte 0 is the pending-touch flag */
 
 void measure_select_buttons(void)
 {

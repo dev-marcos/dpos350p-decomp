@@ -10,7 +10,7 @@
 #include "ui/windows.h"
 #include "state/levels_block.h"
 
-#define M64(o) (*(volatile long long *)(0x42E68668u + (o)))
+#define M64(o) (*(volatile long long *)(LEVELS_BASE + (o)))
 #define LIM 0x1.0400000000001p+8
 
 static void clamp4(void)

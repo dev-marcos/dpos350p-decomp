@@ -13,7 +13,7 @@
 #include "state/touch_ctl.h"
 
 
-#define DG32(o) (*(volatile u32 *)(0x42E68998u + (o)))
+#define DG32(o) (*(volatile u32 *)(TCS_BASE + (o)))
 
 void trigger_level_drag_buttons(void)
 {

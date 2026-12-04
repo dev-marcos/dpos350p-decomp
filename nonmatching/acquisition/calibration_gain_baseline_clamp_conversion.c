@@ -8,8 +8,9 @@
 #include "hw/fpga.h"
 #include "acquisition.h"
 #include "sys_info.h"
+#include "state/buffers.h"
 
-#define CAL_W(o) (*(volatile int *)(0x42E53A0Cu + (o)))
+#define CAL_W(o) (*(volatile int *)(CAL_BASE + (o)))
 
 void calibration_gain_baseline_clamp_conversion(u32 b, u32 ch, volatile unsigned short *buf, u32 nb,
                                                 u32 slot, u32 phase, u32 count)
@@ -34,7 +35,7 @@ void calibration_gain_baseline_clamp_conversion(u32 b, u32 ch, volatile unsigned
     off = (int)((u32)c2 - (u32)q * SI(f_1b8));
     top = (int)(SI(acq_geometry_1c0) * SI(plot_height));
     sh = SI(raw_shift);
-    src = (const volatile unsigned char *)(0x42DF76D4u + (int)(short)b * 0x2134 + SI(runtime_position_base) + (phase & 0xFFFF));
+    src = (const volatile unsigned char *)(CSI_BANKS + (int)(short)b * 0x2134 + SI(runtime_position_base) + (phase & 0xFFFF));
     buf += slot & 0xFFFF;
     for (; n != 0; n--) {
         v = (int)((u32)q * *src + (u32)off);

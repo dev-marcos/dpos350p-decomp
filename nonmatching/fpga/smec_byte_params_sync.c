@@ -9,8 +9,9 @@
 #include "drivers/fpga_bus.h"
 #include "fpga.h"
 #include "shared/access.h"
+#include "sys_info.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 
 void smec_byte_params_sync(void)
 {

@@ -11,13 +11,14 @@
 #include "processing.h"
 #include "sys_info.h"
 #include "state/levels_block.h"
+#include "state/buffers.h"
 
-#define MI(o) (*(volatile int *)(0x42E68668u + (o)))
+#define MI(o) (*(volatile int *)(LEVELS_BASE + (o)))
 
 void fft_levels_db(void)
 {
     int n, i;
-    volatile float *m = (volatile float *)0x42D364B4u;
+    volatile float *m = (volatile float *)FFT_MAG;
     volatile short *dst;
     if (g_touch->serviced)
         return;
@@ -28,7 +29,7 @@ void fft_levels_db(void)
     for (i = 0; i < n; i++) {
         float v = m[i] / (float)n;
         double g = (double)SI(grid_step);
-        double fr = (double)*(volatile unsigned long long *)(0x40544E68u + 0x50);
+        double fr = (double)*(volatile unsigned long long *)(SYS_INFO_BASE + 0x50);
         double t = (double)v * 6.916 / g * fr / 1000.0 * 80.0 / g;
         double r = log10(t) * 20.0 + (double)MI(0xD0) * LEVELS(attenuation);
         long long q = (long long)((r - LEVELS(reference)) * (double)MI(0xCC) / LEVELS(attenuation));

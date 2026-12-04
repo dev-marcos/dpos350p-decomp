@@ -10,7 +10,7 @@
 #include "sys_info.h"
 #include "shared/access.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 #define U64(a) (*(volatile unsigned long long *)(a))
 
 #define R_1000 0xE8D4A51000ULL

@@ -7,12 +7,13 @@
 
 #include "hw/fpga.h"
 #include "ui/input.h"
+#include "state/touch_ctl.h"
 
 void touch_moved_flag(void)
 {
-    volatile short *t = (volatile short *)0x42E68BB0u;
+    volatile short *t = (volatile short *)TOUCH_BASE;
     if (t[2] == 0 && t[3] == 0)
-        *(volatile unsigned char *)0x42E68998u = 0;
+        *(volatile unsigned char *)TCS_BASE = 0;
     else
-        *(volatile unsigned char *)0x42E68998u = 0x12;
+        *(volatile unsigned char *)TCS_BASE = 0x12;
 }

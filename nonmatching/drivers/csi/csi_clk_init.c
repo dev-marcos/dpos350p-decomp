@@ -14,7 +14,7 @@ void csi_clk_init(void)
     ccu_gate_on(0x0C885888);
     csi_writel(0x01C20100u, csi_readl(0x01C20100u) | 2);
     csi_writel(0x01C2002Cu, csi_readl(0x01C2002Cu) | 0x80000000u);
-    while (!(csi_readl(0x01C2002Cu) & 0x10000000u))
+    while (!(csi_readl(0x01C2002Cu) & PLL_LOCK))
         ;
     csi_writel(0x01C20134u, 0x81008000u);
 }

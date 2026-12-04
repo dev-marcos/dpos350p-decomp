@@ -9,13 +9,14 @@
 #include "storage/files.h"
 #include "sys_info.h"
 #include "shared/access.h"
+#include "state/buffers.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 #define ST (SYS + 0x3DA530u)
 
 void saved_wave_trace_build(void)
 {
-    u32 base = 0x411AF3E8u + 0x927C0u * B8(ST);
+    u32 base = TRACE_BUF + 0x927C0u * B8(ST);
     int x = (int)W32(ST + 4);
     W32(ST + 0xC) = W32(ST + 8) - W32(ST + 4);
     for (; x < (int)W32(ST + 8); x++) {

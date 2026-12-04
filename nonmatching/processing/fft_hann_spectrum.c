@@ -9,7 +9,7 @@
 #include "processing.h"
 #include "sys_info.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 
 typedef struct { float re, im; } cfloat;
 typedef double (*dfn)(double);

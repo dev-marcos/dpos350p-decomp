@@ -16,7 +16,7 @@
  * full interface): the C must pass exactly these registers. */
 void ui_window_invalidate_from_raw(u32 id) __asm__("ui_window_invalidate_from");
 
-#define TB(o) (*(volatile unsigned char *)(0x42E61FF8u + (o)))
+#define TB(o) (*(volatile unsigned char *)(BTN_TABLE + (o)))
 
 void output_select_buttons(void)
 {

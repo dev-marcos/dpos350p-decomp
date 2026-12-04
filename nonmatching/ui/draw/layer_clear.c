@@ -8,6 +8,7 @@
 #include "hw/fpga.h"
 #include "ui/draw.h"
 #include "util.h"
+#include "state/buffers.h"
 
 /* Same functions, declared the way the stock code calls them (see the definitions for the
  * full interface): the C must pass exactly these registers. */
@@ -15,5 +16,5 @@ void fill_u16_raw(u32 dst, u32 v, u32 n) __asm__("fill_u16");
 
 void layer_clear(u32 n)
 {
-    fill_u16_raw(0x400954A4u + n * 0x12BE70u, 0, 0x95B50);
+    fill_u16_raw(HIT_BUF + n * 0x12BE70u, 0, 0x95B50);
 }

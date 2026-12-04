@@ -8,8 +8,9 @@
 #include "hw/fpga.h"
 #include "generator.h"
 #include "util.h"
+#include "state/buffers.h"
 
 void gen_state_restore(void)
 {
-    memcpy((void *)GEN_G, (void *)0x42E428F4u, 0x2F70);
+    memcpy((void *)GEN_G, (void *)GEN_BACKUP, 0x2F70);
 }

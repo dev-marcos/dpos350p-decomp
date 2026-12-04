@@ -19,7 +19,7 @@
  * full interface): the C must pass exactly these registers. */
 u32 channel_level_mean_raw(u32 a, u32 ch, u32 n, u32 p) __asm__("channel_level_mean");
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 
 #define K 0x429D3AB4u
 #define DIV W32(SYS + 0x26C)
@@ -130,7 +130,7 @@ void frontend_offset_calibrate(u32 r)
     vl2 = mean(1);
     g1 = gain(dh1, dl1, vh1, vl1);
     g2 = gain(dh2, dl2, vh2, vl2);
-    t = 0x42E53A0Cu + 4 * r;
+    t = CAL_BASE + 4 * r;
     W32(t + 0x50) = (u32)g1;
     W32(t + 0xA0) = (u32)g2;
     W32(t + 0xF0) = SI(acq_geometry_270) * dl1 - (u32)((int)(vl1 * (u32)g1) / (int)DIV);

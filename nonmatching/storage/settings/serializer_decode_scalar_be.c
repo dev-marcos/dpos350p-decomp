@@ -7,10 +7,9 @@
 
 #include "hw/fpga.h"
 #include "storage/settings.h"
+#include "shared/storage.h"
 
-#define SER_CURSOR (*(volatile u32 *)0x4091F38Cu)            /* SYS_INFO+0x3DA524 */
-#define SER_MODE   (*(volatile unsigned char *)0x4091F390u)  /* 0 = encode, 1 = decode */
-#define SER_IMAGE  ((volatile unsigned char *)0x408A526Cu)   /* SYS_INFO+0x360404 */
+#define SER_IMAGE  ((volatile unsigned char *)SER_IMAGE_BASE)   /* SYS_INFO+0x360404 */
 
 void serializer_decode_scalar_be(u32 off, volatile void *dst, u32 size)
 {

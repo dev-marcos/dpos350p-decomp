@@ -16,14 +16,14 @@ void amplitude_statistical_normalization(u32 ch)
     float s0, s2;
     unsigned long long span, p;
     if (ch == 0) {
-        dst = (volatile unsigned char *)(0x40544E68u + 0x51C);
+        dst = (volatile unsigned char *)(SYS_INFO_BASE + 0x51C);
         amp = SI(f_b68);
         lo = SI(f_b78); hi = SI(f_b7c);
-        s0 = *(volatile float *)(0x40544E68u + 0xB70);
+        s0 = *(volatile float *)(SYS_INFO_BASE + 0xB70);
     } else {
-        dst = (volatile unsigned char *)(0x40544E68u + 0x51D);
+        dst = (volatile unsigned char *)(SYS_INFO_BASE + 0x51D);
         amp = SI(f_b90);
-        s0 = *(volatile float *)(0x40544E68u + 0xB98);
+        s0 = *(volatile float *)(SYS_INFO_BASE + 0xB98);
         lo = SI(f_ba0); hi = SI(f_ba4);
     }
     s0 = (float)SI(f_55c) * s0;

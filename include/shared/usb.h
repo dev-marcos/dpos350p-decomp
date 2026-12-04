@@ -13,6 +13,7 @@
 #define CSW_SIG (*(u32 *)0x42E68C10u)
 #define CSW_TAG (*(u32 *)0x42E68C14u)
 #define cbw ((unsigned char *)0x42E68B90u)                   /* 31-byte command block wrapper */
+#define CSW_BASE 0x42E68C10u
 #define csw ((unsigned char *)0x42E68C10u)                   /* 13-byte command status wrapper */
 #define line_coding ((unsigned char *)IMG(40095484))           /* 7 bytes */
 #define line_coding_rx (*(u32 *)0x42E68CECu)

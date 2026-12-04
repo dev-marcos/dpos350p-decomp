@@ -9,13 +9,14 @@
 #include "ui/input.h"
 #include "util.h"
 #include "state/entry_pad.h"
+#include "state/ui_windows.h"
 
-#define WIN21   ((volatile unsigned short *)(0x42E64520u + 0x21u * 14u))
+#define WIN21   ((volatile unsigned short *)(WREC_BASE + 0x21u * 14u))
 
 void numpad_reset(void)
 {
     mem_clear((void *)0x42E68A8Bu, 0x14);
-    *(volatile unsigned short *)0x42E68A88u = 0;
+    *(volatile unsigned short *)NUMPAD_BASE = 0;
     NUMPAD(len) = 0;
     *(volatile unsigned short *)0x42E68AA0u = 0;
     *(volatile double *)0x42E68AA8u = 0.0;

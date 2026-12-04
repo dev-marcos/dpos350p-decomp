@@ -8,8 +8,9 @@
 #include "hw/fpga.h"
 #include "ui/draw.h"
 #include "ui/screens.h"
+#include "sys_info.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 #define U16(v) ((unsigned short)(v))
 
 void measure_panel_draw(void)

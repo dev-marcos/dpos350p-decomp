@@ -8,12 +8,13 @@
 #include "hw/fpga.h"
 #include "ui/input.h"
 #include "state/touch_ctl.h"
+#include "state/bode_block.h"
 
-#define TS8     (*(volatile unsigned char *)0x42E68998u)   /* control code of the current touch */
+#define TS8     (*(volatile unsigned char *)TCS_BASE)   /* control code of the current touch */
 
 void touch_hit_pair_b(void)
 {
-    volatile unsigned char *b = (volatile unsigned char *)0x42E180C8u;
+    volatile unsigned char *b = (volatile unsigned char *)BODES_BASE;
     int x = g_touch->down_x;
     u32 o = *(volatile unsigned short *)b;
     int a = (int)(*(volatile u32 *)(b + 0xAC64) + o);

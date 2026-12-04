@@ -9,10 +9,11 @@
 #include "processing.h"
 #include "state/levels_block.h"
 #include "shared/access.h"
+#include "state/buffers.h"
 
-#define BLK 0x42E68668u
-#define SPT 0x42E3C000u
-#define SPEC 0x42D364B4u
+#define BLK LEVELS_BASE
+#define SPT FFT_SPURS
+#define SPEC FFT_MAG
 typedef long long (*f2lz_fn)(float) __attribute__((pcs("aapcs")));
 #define F2LZ(x) (((f2lz_fn)CODE_ADDR(__aeabi_f2lz))(x))   /* __aeabi_f2lz at 0x4006A4E8 is Thumb */
 

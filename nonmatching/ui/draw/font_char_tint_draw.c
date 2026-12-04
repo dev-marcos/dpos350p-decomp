@@ -9,16 +9,17 @@
 #include "ui/draw.h"
 #include "shared/access.h"
 #include "ui/fonts.h"
+#include "ui/colour.h"
 
-#define CB8(o) (*(volatile unsigned char *)(0x42E6865Cu + (o)))
-#define CB16(o) (*(volatile unsigned short *)(0x42E6865Cu + (o)))
+#define CB8(o) (*(volatile unsigned char *)(DRAW_COLOUR_BASE + (o)))
+#define CB16(o) (*(volatile unsigned short *)(DRAW_COLOUR_BASE + (o)))
 #define FBP (*(volatile u32 *)IMG(40095498))
 
 
 void font_char_tint_draw(u32 x, u32 y, u32 ch)
 {
     int r0 = CB8(1), g0 = CB8(2), b0 = CB8(3);
-    u32 saved = *(volatile u32 *)0x42E68664u;
+    u32 saved = g_colour;
     const unsigned char *bits = *(const unsigned char * volatile *)(g_font + FONT_DATA);
     unsigned short r, k;
     ch = (unsigned short)ch;

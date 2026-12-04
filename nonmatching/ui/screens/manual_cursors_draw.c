@@ -11,7 +11,7 @@
 #include "sys_info.h"
 #include "shared/access.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 #define U16(v) ((unsigned short)(v))
 
 static void hmark(u32 xc, u32 top, const char *digit, unsigned short ty1, unsigned short ty2, u32 dx2)

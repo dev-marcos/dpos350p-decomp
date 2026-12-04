@@ -16,14 +16,15 @@
 #include "util.h"
 #include "sys_info.h"
 #include "shared/storage.h"
+#include "state/ui_texts.h"
 
 void list_b_save_new(void)
 {
-    const unsigned char *p = (const unsigned char *)(0x42C2FE74u + 0xC980u);
+    const unsigned char *p = (const unsigned char *)(UI_TEXT_BASE + 0xC980u);
     int x = SI(plot_x0) + (SI(plot_width) >> 1);
     int y = SI(plot_y0) + (SI(plot_height) >> 1);
     if (disk_free_bytes() < SI(rec_hij_end) * 2u) {
-        const signed char *t = (const signed char *)(0x42C2FE74u + 0xD9B4u);
+        const signed char *t = (const signed char *)(UI_TEXT_BASE + 0xD9B4u);
         message_box_draw(x + t[0], y + t[1], *(const u32 *)(p + 0xEA0), 0);
         delay_ms(1000);
     } else {

@@ -19,11 +19,11 @@ void list_b_index_create(void)
     f_open(fil, (const char *)IMG(4008e2d0), 7);
     f_chmod((const char *)IMG(4008e2d0), 2, 2);
     f_chmod((const char *)IMG(4008e2d0), 4, 4);
-    fill_u16((unsigned short *)(0x40544E68u + 0xFA6u), 0, SI(f_756) + 2);
+    fill_u16((unsigned short *)(SYS_INFO_BASE + 0xFA6u), 0, SI(f_756) + 2);
     SI(list_count) = 0;
     f_lseek(fil, 0);
-    f_write(fil, (void *)(0x40544E68u + 0xFA0u), 2, 0);
+    f_write(fil, (void *)(SYS_INFO_BASE + 0xFA0u), 2, 0);
     f_lseek(fil, 2);
-    f_write(fil, (void *)(0x40544E68u + 0xFA6u), SI(f_756) * 2u, 0);
+    f_write(fil, (void *)(SYS_INFO_BASE + 0xFA6u), SI(f_756) * 2u, 0);
     f_close(fil);
 }

@@ -12,7 +12,7 @@
 #include "state/touch_buttons.h"
 #include "state/touch_ctl.h"
 
-#define DG32(o) (*(volatile u32 *)(0x42E68998u + (o)))
+#define DG32(o) (*(volatile u32 *)(TCS_BASE + (o)))
 
 #define CUR(o) (*(volatile int *)(0x42E22D2Cu + (o)))
 

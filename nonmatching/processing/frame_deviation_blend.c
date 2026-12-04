@@ -9,6 +9,7 @@
 #include "processing.h"
 #include "util.h"
 #include "sys_info.h"
+#include "state/buffers.h"
 
 /* Same functions, declared the way the stock code calls them (see the definitions for the
  * full interface): the C must pass exactly these registers. */
@@ -16,9 +17,9 @@ void fill_u32_raw(volatile u32 *d, u32 v, u32 n) __asm__("fill_u32");
 
 void frame_deviation_blend(u32 ch, u32 n, float fr)
 {
-    volatile unsigned short *buf = (volatile unsigned short *)(0x42AC7CF4u + ch * 0x62250u);
+    volatile unsigned short *buf = (volatile unsigned short *)(ROLL_HIST_BUF + ch * 0x62250u);
     volatile u32 *mean = (volatile u32 *)0x42C947D4u;
-    volatile u32 *off = (volatile u32 *)(0x40544E68u + 0x2C4);
+    volatile u32 *off = (volatile u32 *)(SYS_INFO_BASE + 0x2C4);
     int dev[100];
     int lim = (int)(SI(acq_geometry_1c0) * n), init;
     u32 L = SI(block_points), F, j, k;

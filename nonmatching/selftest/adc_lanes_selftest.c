@@ -13,8 +13,9 @@
 #include "system.h"
 #include "sys_info.h"
 #include "state/factory_block.h"
+#include "state/buffers.h"
 
-#define RS8(o) (*(volatile unsigned char *)(0x42E68AE0u + (o)))
+#define RS8(o) (*(volatile unsigned char *)(FACT_BASE + (o)))
 #define LANE8(o) (*(volatile unsigned char *)(0x42E51EB4u + (o)))
 
 void adc_lanes_selftest(void)
@@ -34,7 +35,7 @@ void adc_lanes_selftest(void)
     SI(fpga_cmd62_value) = 1;
     g_touch->enabled = 0;
     outputs_apply();
-    *(volatile long long *)(0x40544E68u + 0x30) = 10;
+    *(volatile long long *)(SYS_INFO_BASE + 0x30) = 10;
     SI(f_640) = 10;
     SI(f_644) = 1;
     stream_geometry_fpga_selector_0x22_configuration();
@@ -49,7 +50,7 @@ void adc_lanes_selftest(void)
         trigger_pos_update();
         capture_banks_all();
         for (k = 0; k < 8; k++)
-            LANE8(k * 1000 + s) = *(volatile unsigned char *)(0x42DF76D4u + k * 0x2134);
+            LANE8(k * 1000 + s) = *(volatile unsigned char *)(CSI_BANKS + k * 0x2134);
     }
     for (k = 0; k < 8; k++)
         for (b = 0; b < 8; b++)

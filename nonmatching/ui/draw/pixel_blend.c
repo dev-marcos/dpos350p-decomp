@@ -7,11 +7,12 @@
 
 #include "hw/fpga.h"
 #include "ui/draw.h"
+#include "ui/colour.h"
 
 void pixel_blend(u32 x, u32 y)
 {
     volatile unsigned short *px = (volatile unsigned short *)(*(volatile u32 *)IMG(40095498) + (x + y * 1022u) * 2u);
-    volatile unsigned char *c = (volatile unsigned char *)0x42E6865Cu;
+    volatile unsigned char *c = (volatile unsigned char *)DRAW_COLOUR_BASE;
     int a = c[0], cr = c[1], cg = c[2], cb = c[3], v = *px, r, g, b;
     r = (v >> 11) & 31;
     g = (v >> 5) & 63;

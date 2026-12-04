@@ -14,9 +14,9 @@
 #include "util.h"
 #include "sys_info.h"
 #include "state/levels_block.h"
+#include "ui/colour.h"
 
-#define MB32(o) (*(volatile u32 *)(0x42E68668u + (o)))
-#define COLOUR16 (*(volatile unsigned short *)0x42E68660u)
+#define MB32(o) (*(volatile u32 *)(LEVELS_BASE + (o)))
 #define SCREEN (*(volatile u32 *)IMG(40095498))
 
 static void scroll_rows(u32 buf, u32 ow, u32 oh)
@@ -69,7 +69,7 @@ void auto_level_search(void)
             break;
         }
     }
-    *(volatile double *)0x42E22DC0u = (double)*(volatile long long *)(0x40544E68u + 0x910);
+    *(volatile double *)0x42E22DC0u = (double)*(volatile long long *)(SYS_INFO_BASE + 0x910);
     fft_input_prepare_b();
     if (LEVELS(panel_a_on))
         scroll_rows(0x42B8C194u, 0xDC, 0xE0);

@@ -187,8 +187,12 @@ type the code reads it with:
 #define g_text_width (*(volatile unsigned short *)0x42E68BE4u)    /* width + 1 of the last text_draw */
 ```
 
-`python3 tools/name_globals.py <header>` then rewrites the C (`--dry` lists first): every
-`(*(volatile T *)0x...u)` and access macro (`H16(0x...u)`...) of the same type becomes the name,
+A block or buffer gets a plain base address instead, `#define TRACE_BUF 0x411AF3E8u`.
+
+`python3 tools/name_globals.py <header>...` then rewrites the C (`--dry` lists first): every
+`(*(volatile T *)0x...u)`, bare `*(volatile T *)0x...u` where the `*` cannot be a multiplication,
+and access macro (`H16(0x...u)`...) of the same type becomes the name; a base address replaces
+the same constant `0x...u` (only with the `u` suffix, so the type stays unsigned);
 local `#define`s of the same access are dropped, and the header is included where needed. Uses
 with another type or with address arithmetic are listed and left alone. Before and after, compare
 the objects; nothing may change:

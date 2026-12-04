@@ -10,7 +10,7 @@
 #include "ui/input.h"
 #include "state/entry_pad.h"
 
-#define NPS8(o) (*(volatile signed char *)(0x42E68A88u + (o)))
+#define NPS8(o) (*(volatile signed char *)(NUMPAD_BASE + (o)))
 
 void numpad_value_parse(u32 unit)
 {

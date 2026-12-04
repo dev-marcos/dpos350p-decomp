@@ -8,11 +8,12 @@
 #include "hw/fpga.h"
 #include "usb/mass_storage.h"
 #include "shared/access.h"
+#include "shared/usb.h"
 
 #define ST 0x42E68D1Bu               /* data stage state: 0 idle, 1 busy */
 #define ERR 0x42E68D1Cu              /* error bits: 8 read, 4 write */
 #define CSWST 0x42E68D1Du            /* command state: 3 send status, 4 host ended the data */
-#define USB 0x42E68C10u              /* +8: data residue */
+#define USB CSW_BASE              /* +8: data residue */
 #define BUF 0x42E08074u              /* sector bounce buffer */
 
 void usb_disk_hook(void)

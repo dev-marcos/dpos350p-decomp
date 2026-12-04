@@ -10,9 +10,11 @@
 #include "ui/screens.h"
 #include "ui/windows.h"
 #include "shared/framebuffer.h"
+#include "state/entry_pad.h"
+#include "state/ui_windows.h"
 
-#define WIN(id)  ((volatile unsigned char *)(0x42E64520u + (id) * 14u))
-#define WSTK     ((volatile unsigned char *)0x42E68BC8u)
+#define WIN(id)  ((volatile unsigned char *)(WREC_BASE + (id) * 14u))
+#define WSTK     ((volatile unsigned char *)WSTACK_BASE)
 
 void ui_window_33_redraw(u32 anim)
 {
@@ -23,7 +25,7 @@ void ui_window_33_redraw(u32 anim)
     numpad_draw();
     if (anim) {
         fb_target_back();
-        if (*(volatile unsigned char *)(0x42E68A88u + 2))
+        if (*(volatile unsigned char *)(NUMPAD_BASE + 2))
             ui_reveal_slide_down((volatile unsigned short *)WIN(33));
         else
             ui_reveal_bottom_up((volatile unsigned short *)WIN(33));

@@ -8,8 +8,9 @@
 #include "hw/fpga.h"
 #include "ui/input.h"
 #include "ui/windows.h"
+#include "state/ui_windows.h"
 
-#define WIN(id)  ((volatile unsigned char *)(0x42E64520u + (id) * 14u))
+#define WIN(id)  ((volatile unsigned char *)(WREC_BASE + (id) * 14u))
 #define WH(p, o) (*(volatile unsigned short *)((p) + (o)))
 
 void ui_window_touch_handle(u32 id)

@@ -13,8 +13,10 @@
 #include "shared/access.h"
 #include "state/ui_texts.h"
 #include "state/theme.h"
+#include "state/touch_buttons.h"
+#include "sys_info.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 
 void menu_three_rows_draw(void)
 {
@@ -31,7 +33,7 @@ void menu_three_rows_draw(void)
     for (i = 0; i < 3; i++) {
         sl = y + 0x14 + 0x3C * i;
         e = UI_TEXT(110 + i);
-        rec = (volatile unsigned char *)(0x42E61FF8u + 0x340 + 0xA * i);
+        rec = (volatile unsigned char *)(BTN_TABLE + 0x340 + 0xA * i);
         draw_colour_set(THEME_MENU_TEXT);
         draw_text_shadowed((x + 0x14) & 0xFFFF, sl & 0xFFFF, IMGU(4008a038) + 0x170 * i, 2, 2, 0);
         draw_colour_set(THEME_MENU_TEXT);

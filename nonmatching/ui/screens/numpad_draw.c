@@ -10,16 +10,19 @@
 #include "ui/input.h"
 #include "ui/screens.h"
 #include "shared/access.h"
+#include "state/levels_block.h"
+#include "state/touch_buttons.h"
+#include "ui/fonts.h"
 
 /* Same functions, declared the way the stock code calls them (see the definitions for the
  * full interface): the C must pass exactly these registers. */
 u32 number_text_width_mode0_raw(u32 lo, u32 hi, u32 dec) __asm__("number_text_width_mode0");
 void glyph_alpha_draw_raw(u32 x, u32 y, u32 s) __asm__("glyph_alpha_draw");
 
-#define BLK 0x42E68668u
-#define ADV 0x42E68BE4u
+#define BLK LEVELS_BASE
+#define ADV TEXT_WIDTH_ADDR
 
-#define REC 0x42E61FF8u
+#define REC BTN_TABLE
 
 void numpad_draw(void)
 {

@@ -9,6 +9,7 @@
 #include "processing.h"
 #include "util.h"
 #include "sys_info.h"
+#include "state/buffers.h"
 
 
 void simple_integer_index_mapping_nearest_neighbour(u32 src_a, u32 center_a, u32 w, u32 m, u32 shift_a, u32 unused)
@@ -16,7 +17,7 @@ void simple_integer_index_mapping_nearest_neighbour(u32 src_a, u32 center_a, u32
     volatile unsigned short *src = (volatile unsigned short *)src_a;
     int center = (int)center_a, shift = (int)shift_a;
     u32 k = SI(f_554), t, acc, sl;
-    volatile unsigned short *out = (volatile unsigned short *)0x416431E8u, *p, *o;
+    volatile unsigned short *out = (volatile unsigned short *)RESAMPLE_BUF, *p, *o;
     unsigned short *q;
     int n, L, i, pos, prev, last, cur, diff;
     if (k >= m)

@@ -8,10 +8,11 @@
 #include "hw/fpga.h"
 #include "storage/settings.h"
 #include "shared/storage.h"
+#include "state/factory_block.h"
 
 void settings_e_fields(void)
 {
-    volatile unsigned char *p = (volatile unsigned char *)0x42E68AE0u;
+    volatile unsigned char *p = (volatile unsigned char *)FACT_BASE;
     serializer_set_cursor(0);
     serializer_process_field(p, 4);
     serializer_process_field(p + 4, 4);

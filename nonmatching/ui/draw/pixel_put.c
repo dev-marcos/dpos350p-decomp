@@ -7,10 +7,11 @@
 
 #include "hw/fpga.h"
 #include "ui/draw.h"
+#include "ui/colour.h"
 
 void pixel_put(u32 x, u32 y)
 {
-    if (*(volatile unsigned char *)0x42E6865Cu) {
+    if g_colour_alpha {
         pixel_blend(x, y);
         return;
     }

@@ -7,8 +7,9 @@
 
 #include "hw/fpga.h"
 #include "ui/input.h"
+#include "state/ui_windows.h"
 
-#define WS8(o) (*(volatile unsigned char *)(0x42E68BC8u + (o)))
+#define WS8(o) (*(volatile unsigned char *)(WSTACK_BASE + (o)))
 
 void window_touch_poll(void)
 {
@@ -19,7 +20,7 @@ void window_touch_poll(void)
     for (i = WS8(1); i >= 0; i--) {
         u32 id = WS8(2 + i);
         window_buttons_dispatch(id);
-        if (*(volatile unsigned char *)(0x42E64520u + id * 14 + 2) == 0)
+        if (*(volatile unsigned char *)(WREC_BASE + id * 14 + 2) == 0)
             break;
     }
     g_touch->event = 0;

@@ -11,13 +11,14 @@
 #include "ui/draw.h"
 #include "sys_info.h"
 #include "shared/access.h"
+#include "state/buffers.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 
-#define HITS(tr) (0x400954A4u + (tr) * 0x12BE70u)
+#define HITS(tr) (HIT_BUF + (tr) * 0x12BE70u)
 #define FBP (*(volatile u32 *)IMG(40095498))
-#define PAL_A 0x42E45864u
-#define PAL_B 0x42E47B8Cu
+#define PAL_A INTENSITY_PAL_A
+#define PAL_B INTENSITY_PAL_B
 
 void trace_intensity_draw_window(u32 tr)
 {

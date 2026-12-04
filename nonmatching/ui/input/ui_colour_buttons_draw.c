@@ -10,10 +10,13 @@
 #include "ui/input.h"
 #include "shared/access.h"
 #include "state/theme.h"
+#include "state/touch_buttons.h"
+#include "state/ui_texts.h"
+#include "state/ui_windows.h"
 
-#define WR16(o) H16(0x42E64520u + (o))
-#define BTN ((volatile unsigned char *)0x42E61FF8u)
-#define TXE(k) (0x42C2FE74u + 0x1A0u * (k))
+#define WR16(o) H16(WREC_BASE + (o))
+#define BTN ((volatile unsigned char *)BTN_TABLE)
+#define TXE(k) (UI_TEXT_BASE + 0x1A0u * (k))
 #define TXS(k) ((const char *)W32(TXE(k)))
 #define DX(k) (*(volatile signed char *)(TXE(k) + 0x194))
 #define DY(k) (*(volatile signed char *)(TXE(k) + 0x195))

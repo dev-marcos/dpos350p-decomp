@@ -8,13 +8,14 @@
 #include "hw/fpga.h"
 #include "ui/input.h"
 #include "state/touch_ctl.h"
+#include "state/levels_block.h"
 
-#define TS8     (*(volatile unsigned char *)0x42E68998u)   /* control code of the current touch */
+#define TS8     (*(volatile unsigned char *)TCS_BASE)   /* control code of the current touch */
 
 void touch_drag_delta_c(void)
 {
     int dx = g_touch->down_x - g_touch->x, dy = g_touch->down_y - g_touch->y;
-    if (*(volatile unsigned char *)(0x42E68668u + 3)) {
+    if (*(volatile unsigned char *)(LEVELS_BASE + 3)) {
         dx /= 10;
         dy /= 10;
     }

@@ -12,14 +12,15 @@
 #include "state/entry_pad.h"
 #include "state/gen_block.h"
 #include "shared/access.h"
+#include "state/touch_buttons.h"
 
 /* Same functions, declared the way the stock code calls them (see the definitions for the
  * full interface): the C must pass exactly these registers. */
 void ui_window_invalidate_from_raw(u32 n) __asm__("ui_window_invalidate_from");
 
-#define BTN 0x42E61FF8u              /* touch button records; byte 0 is the pending-touch flag */
+#define BTN BTN_TABLE              /* touch button records; byte 0 is the pending-touch flag */
 
-#define GEN 0x42E3F984u
+#define GEN GENS_BASE
 
 static const int step8[8] = { 10000000, 1000000, 100000, 10000, 1000, 100, 10, 1 };
 static const int step4[4] = { 1000, 100, 10, 1 };

@@ -8,8 +8,9 @@
 #include "hw/fpga.h"
 #include "ui/input.h"
 #include "sys_info.h"
+#include "state/touch_buttons.h"
 
-#define TBU(o) touch_button_update((volatile unsigned char *)(0x42E61FF8u + (o)))
+#define TBU(o) touch_button_update((volatile unsigned char *)(BTN_TABLE + (o)))
 
 void list_b_window_buttons_update(void)
 {

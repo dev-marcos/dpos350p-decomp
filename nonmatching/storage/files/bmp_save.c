@@ -12,7 +12,7 @@
 #include "util.h"
 #include "sys_info.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 #define BMP ((volatile unsigned char *)0x41D3E3A8u)
 
 static const unsigned char bmp_header[0x46] = {

@@ -9,6 +9,7 @@
 #include "processing.h"
 #include "util.h"
 #include "sys_info.h"
+#include "state/buffers.h"
 
 void channel_to_display_copy(u32 ch, u32 k)
 {
@@ -20,6 +21,6 @@ void channel_to_display_copy(u32 ch, u32 k)
             return;
     }
 
-    copy_u16((unsigned short *)(0x42AC7CF4u + ch * 0x62250u + SYS32(0x2C4 + 4 * k) * 2),
+    copy_u16((unsigned short *)(ROLL_HIST_BUF + ch * 0x62250u + SYS32(0x2C4 + 4 * k) * 2),
              (const unsigned short *)SYS32(0x7B4 + 4 * ch), SYS32(0x454 + 4 * k));
 }

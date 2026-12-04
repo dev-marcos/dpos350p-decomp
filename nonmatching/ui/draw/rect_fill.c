@@ -8,9 +8,10 @@
 #include "hw/fpga.h"
 #include "ui/draw.h"
 #include "util.h"
+#include "ui/colour.h"
 
-#define CB8(o) (*(volatile unsigned char *)(0x42E6865Cu + (o)))
-#define CB16(o) (*(volatile unsigned short *)(0x42E6865Cu + (o)))
+#define CB8(o) (*(volatile unsigned char *)(DRAW_COLOUR_BASE + (o)))
+#define CB16(o) (*(volatile unsigned short *)(DRAW_COLOUR_BASE + (o)))
 #define FBP (*(volatile u32 *)IMG(40095498))
 
 void rect_fill(u32 x, u32 y, u32 w, u32 h)

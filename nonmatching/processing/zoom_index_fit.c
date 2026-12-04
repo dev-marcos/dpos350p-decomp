@@ -10,8 +10,8 @@
 #include "ui/windows.h"
 #include "sys_info.h"
 
-#define Z64(o) (*(volatile unsigned long long *)(0x40544E68u + 0x590u + (o)))
-#define Z8(o) (*(volatile unsigned char *)(0x40544E68u + 0x590u + (o)))
+#define Z64(o) (*(volatile unsigned long long *)(SYS_INFO_BASE + 0x590u + (o)))
+#define Z8(o) (*(volatile unsigned char *)(SYS_INFO_BASE + 0x590u + (o)))
 
 void zoom_index_fit(void)
 {
@@ -22,7 +22,7 @@ void zoom_index_fit(void)
     for (;;) {
         zoom_entry_select();
         q = Z64(0) / Z64(0x10);
-        q = q / *(volatile u32 *)(0x40544E68u + 0x590u + 0x44);
+        q = q / *(volatile u32 *)(SYS_INFO_BASE + 0x590u + 0x44);
         k = Z8(8);
         if ((u32)(q >> 32) == 0 && (u32)q < SI(f_2ac))
             break;

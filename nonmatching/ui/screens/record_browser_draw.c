@@ -15,18 +15,20 @@
 #include "state/ui_texts.h"
 #include "state/theme.h"
 #include "ui/fonts.h"
+#include "state/touch_buttons.h"
+#include "sys_info.h"
 
 #define U16(v)    ((v) & 0xFFFFu)
-#define LAY16(o)  (*(volatile unsigned short *)(0x42E64520u + (o)))
-#define BR8(o)    (*(volatile unsigned char *)(0x40544E68u + 0xF90u + (o)))
-#define BR16(o)   (*(volatile unsigned short *)(0x40544E68u + 0xF90u + (o)))
-#define BRS16(o)  (*(volatile short *)(0x40544E68u + 0xF90u + (o)))
-#define TXE(k)    (0x42C2FE74u + (k) * 0x1A0u)
+#define LAY16(o)  (*(volatile unsigned short *)(WREC_BASE + (o)))
+#define BR8(o)    (*(volatile unsigned char *)(SYS_INFO_BASE + 0xF90u + (o)))
+#define BR16(o)   (*(volatile unsigned short *)(SYS_INFO_BASE + 0xF90u + (o)))
+#define BRS16(o)  (*(volatile short *)(SYS_INFO_BASE + 0xF90u + (o)))
+#define TXE(k)    (UI_TEXT_BASE + (k) * 0x1A0u)
 #define TXP(k)    (*(const char *volatile *)TXE(k))
-#define TREC(o)   ((volatile unsigned char *)(0x42E61FF8u + (o)))
-#define NAME      ((const char *)(0x40544E68u + 0x88C1u))
-#define THUMB_W   (*(volatile unsigned short *)(0x40544E68u + 0x109684u))
-#define THUMB_H   (*(volatile unsigned short *)(0x40544E68u + 0x109686u))
+#define TREC(o)   ((volatile unsigned char *)(BTN_TABLE + (o)))
+#define NAME      ((const char *)(SYS_INFO_BASE + 0x88C1u))
+#define THUMB_W   (*(volatile unsigned short *)(SYS_INFO_BASE + 0x109684u))
+#define THUMB_H   (*(volatile unsigned short *)(SYS_INFO_BASE + 0x109686u))
 #define FB_PTR    (*(volatile u32 *)IMG(40095498))
 
 /* one text-table entry at (x + dx, y + dy) with a 1 x 2 shadow */
@@ -125,8 +127,8 @@ static void tb_draw(u32 lay, void (*path)(u32), u32 grid_rec, u32 img, u32 title
     idx = (u32)(BRS16(0xE) * BR16(0xA));
     cy = 0x2D;
     for (row = 0; row < 3; row++, cy += 0xA5) {
-        item = (volatile unsigned short *)(0x40544E68u + 0xFA6u + 2 * idx);
-        sel = (volatile unsigned char *)(0x40544E68u + 0x5DC6u + idx);
+        item = (volatile unsigned short *)(SYS_INFO_BASE + 0xFA6u + 2 * idx);
+        sel = (volatile unsigned char *)(SYS_INFO_BASE + 0x5DC6u + idx);
         cx = x;
         for (col = 0; col < 5; col++, cx += 0xCC, idx++, k++) {
             u32 dst, src;
@@ -135,7 +137,7 @@ static void tb_draw(u32 lay, void (*path)(u32), u32 grid_rec, u32 img, u32 title
             path(item[col]);
             /* thumbnail k of the page: THUMB_W x THUMB_H pixels into the frame buffer */
             dst = 2 * (row * 0x292B6u + x + 0xCC * col);
-            src = 0x40544E68u + 0x256D8u * U16(k) + 0x12ED60u;
+            src = SYS_INFO_BASE + 0x256D8u * U16(k) + 0x12ED60u;
             for (i = 0; i < THUMB_H; i++, dst += 0x7FC)
                 copy_u16((unsigned short *)(FB_PTR + dst + 0x1674C), (const unsigned short *)(src + 2 * THUMB_W * i),
                          THUMB_W);
@@ -163,9 +165,9 @@ bars:
     tb_bars(x, y, w, img, title, bar_rec);
 }
 
-#define NAME_C    ((const char *)(0x40544E68u + 0x88C0u))
-#define PLOT(i)   (*(volatile unsigned short *)(0x40544E68u + 0x10968Eu + 2 * (i)))
-#define CUR_REC   (*(volatile unsigned short *)(0x40544E68u + 0x3DA52Eu))
+#define NAME_C    ((const char *)(SYS_INFO_BASE + 0x88C0u))
+#define PLOT(i)   (*(volatile unsigned short *)(SYS_INFO_BASE + 0x10968Eu + 2 * (i)))
+#define CUR_REC   (*(volatile unsigned short *)(SYS_INFO_BASE + 0x3DA52Eu))
 
 void record_browser_draw(void)
 {
@@ -178,8 +180,8 @@ void record_browser_draw(void)
     idx = (u32)(BRS16(0xE) * BR16(0xA));
     cy = 0x2D;
     for (row = 0; row < 3; row++, cy += 0xA5) {
-        item = (volatile unsigned short *)(0x40544E68u + 0xFA6u + 2 * idx);
-        sel = (volatile unsigned char *)(0x40544E68u + 0x5DC6u + idx);
+        item = (volatile unsigned short *)(SYS_INFO_BASE + 0xFA6u + 2 * idx);
+        sel = (volatile unsigned char *)(SYS_INFO_BASE + 0x5DC6u + idx);
         cx = x;
         for (col = 0; col < 5; col++, cx += 0xCC, idx++, k++) {
             n = item[col];

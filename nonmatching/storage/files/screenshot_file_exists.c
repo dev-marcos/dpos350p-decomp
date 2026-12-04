@@ -8,13 +8,14 @@
 #include "hw/fpga.h"
 #include "fatfs_app.h"
 #include "storage/files.h"
+#include "shared/storage.h"
 
 u32 screenshot_file_exists(u32 a)
 {
     unsigned char fil[0x250];
     u32 r = 0;
     screenshot_path_make(a);
-    if (f_open(fil, (const char *)0x4054D728u, 1) == 0) {
+    if (f_open(fil, (const char *)PATHBUF_BASE, 1) == 0) {
         r = 1;
         f_close(fil);
     }

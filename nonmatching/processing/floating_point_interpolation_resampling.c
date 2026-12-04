@@ -10,14 +10,15 @@
 #include "util.h"
 #include "sys_info.h"
 #include "shared/access.h"
+#include "state/buffers.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 
 #define FY 0x42DBCD54u
 #define FX 0x42DA94D4u
 #define FQ 0x42DD05D4u
 #define FO 0x42DE3E54u
-#define OUT16 0x416431E8u
+#define OUT16 RESAMPLE_BUF
 
 void floating_point_interpolation_resampling(u32 ws, u32 half, u32 len, u32 m, long long shift)
 {

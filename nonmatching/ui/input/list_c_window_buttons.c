@@ -14,11 +14,11 @@
 #include "sys_info.h"
 #include "state/touch_buttons.h"
 
-#define LC_REC (*(volatile unsigned short *)(0x40544E68u + 0x3DA52E))
-#define TB(o) (*(volatile unsigned char *)(0x42E61FF8u + (o)))
+#define LC_REC (*(volatile unsigned short *)(SYS_INFO_BASE + 0x3DA52E))
+#define TB(o) (*(volatile unsigned char *)(BTN_TABLE + (o)))
 void inv_left(u32 id) __asm__("ui_window_invalidate_from");
-#define P16(o) (*(volatile unsigned short *)(0x40544E68u + 0xF90 + (o)))
-#define PS16(o) (*(volatile short *)(0x40544E68u + 0xF90 + (o)))
+#define P16(o) (*(volatile unsigned short *)(SYS_INFO_BASE + 0xF90 + (o)))
+#define PS16(o) (*(volatile short *)(SYS_INFO_BASE + 0xF90 + (o)))
 
 static int sdv(int a, int b)
 {
@@ -47,10 +47,10 @@ void list_c_window_buttons(void)
                 c = PS16(0x14);
                 if (tot >= c + 1) {
                     if (SI(list_mark_mode)) {
-                        volatile unsigned char *m = (volatile unsigned char *)(0x40544E68u + 0x5DC6 + c);
+                        volatile unsigned char *m = (volatile unsigned char *)(SYS_INFO_BASE + 0x5DC6 + c);
                         *m = *m == 0;
                     } else {
-                        LC_REC = *(volatile unsigned short *)(0x40544E68u + 0xFA6 + 2 * c);
+                        LC_REC = *(volatile unsigned short *)(SYS_INFO_BASE + 0xFA6 + 2 * c);
                         list_c_index_save();
                         list_c_record_select(LC_REC);
                         gen_load_samples();

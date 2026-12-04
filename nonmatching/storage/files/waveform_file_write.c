@@ -18,7 +18,7 @@ u32 waveform_file_write(const char *path)
     u32 r = 0;
     if (f_open(fil, path, 0xB) == 0) {
         f_lseek(fil, 0);
-        if (f_write(fil, (void *)(0x40544E68u + 0x360404u), SI(rec_hij_end), 0) == 0)
+        if (f_write(fil, (void *)(SYS_INFO_BASE + 0x360404u), SI(rec_hij_end), 0) == 0)
             r = 1;
         f_close(fil);
     }

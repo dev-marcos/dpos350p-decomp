@@ -8,6 +8,7 @@
 
 #include <stddef.h>
 
+#define BTN_TABLE 0x42E61FF8u    /* the table: byte 0 (hold flag), then the records */
 #define BREC_BASE 0x42E61FFAu
 
 struct touch_button {

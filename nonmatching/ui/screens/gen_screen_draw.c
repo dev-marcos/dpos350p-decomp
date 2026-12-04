@@ -13,13 +13,14 @@
 #include "state/ui_windows.h"
 #include "state/ui_texts.h"
 #include "state/theme.h"
+#include "state/touch_buttons.h"
 
 #define U16(v)    ((v) & 0xFFFFu)
 #define PAL(i)    (*(volatile u32 *)(0x409223B4u + 4 * (i)))
-#define GN16(o)    (*(volatile unsigned short *)(0x42E3F984u + (o)))
-#define GN32(o)    (*(volatile int *)(0x42E3F984u + (o)))
-#define TREC(o)   ((volatile unsigned char *)(0x42E61FF8u + (o)))
-#define TXE(k)    (0x42C2FE74u + (k) * 0x1A0u)
+#define GN16(o)    (*(volatile unsigned short *)(GENS_BASE + (o)))
+#define GN32(o)    (*(volatile int *)(GENS_BASE + (o)))
+#define TREC(o)   ((volatile unsigned char *)(BTN_TABLE + (o)))
+#define TXE(k)    (UI_TEXT_BASE + (k) * 0x1A0u)
 #define TXP(k)    (*(const char *volatile *)TXE(k))
 
 static void gs_text(u32 x, u32 y, const char *s)
@@ -146,7 +147,7 @@ void gen_screen_draw(void)
     text_centring_set(0);                                      /* edit cursor */
     draw_colour_set(PAL(5));
     sel = GENS(f_001);
-    cur = **(volatile unsigned char *volatile *)(0x42E3F984u + 4);
+    cur = **(volatile unsigned char *volatile *)(GENS_BASE + 4);
     cx = cur * 20 + U16(x + 0x9E - 7);
     if (sel == 0) {
         if (cur >= 2)

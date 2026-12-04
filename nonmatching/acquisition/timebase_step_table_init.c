@@ -9,7 +9,7 @@
 #include "acquisition.h"
 #include "sys_info.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 
 void timebase_step_table_init(void)
 {

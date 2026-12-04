@@ -11,7 +11,7 @@
 #include "state/levels_block.h"
 #include "shared/access.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 
 void levels_view_layout(void)
 {

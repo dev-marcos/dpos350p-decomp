@@ -10,6 +10,7 @@
 #include "usb/mass_storage.h"
 #include "util.h"
 #include "shared/access.h"
+#include "shared/usb.h"
 
 /* Same functions, declared the way the stock code calls them (see the definitions for the
  * full interface): the C must pass exactly these registers. */
@@ -19,7 +20,7 @@ u32 usb_mass_send_csw_raw(u32 a, u32 b) __asm__("usb_mass_send_csw");
 #define ST 0x42E68D1Bu               /* data stage state: 0 idle, 1 busy */
 #define ERR 0x42E68D1Cu              /* error bits: 8 read, 4 write */
 #define CSWST 0x42E68D1Du            /* command state: 3 send status, 4 host ended the data */
-#define USB 0x42E68C10u              /* +8: data residue */
+#define USB CSW_BASE              /* +8: data residue */
 #define BUF 0x42E08074u              /* sector bounce buffer */
 
 #define LBA 0x42E68C88u

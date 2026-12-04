@@ -14,7 +14,7 @@
 #include "sys_info.h"
 #include "shared/access.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 #define Q64(a) (*(volatile unsigned long long *)(a))
 
 /* Thumb runtime helpers, called through their Thumb addresses like the stock BLX */

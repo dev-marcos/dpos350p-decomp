@@ -11,10 +11,14 @@
 #include "ui/screens.h"
 #include "shared/access.h"
 #include "state/theme.h"
+#include "state/touch_buttons.h"
+#include "state/ui_texts.h"
+#include "state/ui_windows.h"
+#include "sys_info.h"
 
-#define WR16(o) H16(0x42E64520u + (o))
-#define BTN ((volatile unsigned char *)0x42E61FF8u)
-#define TXE(k) (0x42C2FE74u + 0x1A0u * (k))
+#define WR16(o) H16(WREC_BASE + (o))
+#define BTN ((volatile unsigned char *)BTN_TABLE)
+#define TXE(k) (UI_TEXT_BASE + 0x1A0u * (k))
 #define TXS(k) ((const char *)W32(TXE(k)))
 #define DX(k) (*(volatile signed char *)(TXE(k) + 0x194))
 #define DY(k) (*(volatile signed char *)(TXE(k) + 0x195))
@@ -37,7 +41,7 @@ void ui_language_menu_draw(void)
         draw_colour_set(THEME_MENU_TEXT);
         text_shadow_draw(U16(bx + 0x41), U16(row + 3), (const char *)name[i], 1, 2, 0);
         touch_button_set_rect(U16(bx), U16(row - 0x14), w, 0x3C, BTN + 0x156 + 10 * i);
-        if (BTN[0x157 + 10 * i] || *(volatile unsigned char *)(0x40544E68u + 0x7AC) == i + 1) {
+        if (BTN[0x157 + 10 * i] || *(volatile unsigned char *)(SYS_INFO_BASE + 0x7AC) == i + 1) {
             draw_colour_set(THEME_MENU_ROW_PRESSED);
             rect_fill(U16(bx), U16(row - 0x14), w, 0x3C);
         }

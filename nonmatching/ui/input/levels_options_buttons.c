@@ -11,7 +11,7 @@
 #include "state/levels_block.h"
 #include "state/touch_buttons.h"
 
-#define TB(o) (*(volatile unsigned char *)(0x42E61FF8u + (o)))
+#define TB(o) (*(volatile unsigned char *)(BTN_TABLE + (o)))
 
 
 void levels_options_buttons(void)

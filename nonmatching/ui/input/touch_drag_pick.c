@@ -11,8 +11,8 @@
 #include "state/touch_ctl.h"
 #include "shared/access.h"
 
-#define SYS 0x40544E68u
-#define U 0x42E68998u                /* drag state */
+#define SYS SYS_INFO_BASE
+#define U TCS_BASE                /* drag state */
 
 #define SPLIT B8(SYS + 0x2AA)
 

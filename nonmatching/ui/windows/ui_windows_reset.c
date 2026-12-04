@@ -8,13 +8,14 @@
 #include "hw/fpga.h"
 #include "ui/windows.h"
 #include "util.h"
+#include "state/ui_windows.h"
 
 /* Same functions, declared the way the stock code calls them (see the definitions for the
  * full interface): the C must pass exactly these registers. */
 void mem_clear_raw(volatile void *p, u32 n) __asm__("mem_clear");
 
-#define WIN(id)  ((volatile unsigned char *)(0x42E64520u + (id) * 14u))
-#define WSTK     ((volatile unsigned char *)0x42E68BC8u)
+#define WIN(id)  ((volatile unsigned char *)(WREC_BASE + (id) * 14u))
+#define WSTK     ((volatile unsigned char *)WSTACK_BASE)
 
 void ui_windows_reset(void)
 {

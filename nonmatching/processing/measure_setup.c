@@ -16,10 +16,10 @@ void measure_setup(void)
 {
     double d;
     long long v, t;
-    *(volatile unsigned char *)0x42E68668u = 0;
+    *(volatile unsigned char *)LEVELS_BASE = 0;
     levels_view_layout();
     auto_level_search();
-    *(volatile unsigned char *)(0x42E68668u + 5) = 1;
+    *(volatile unsigned char *)(LEVELS_BASE + 5) = 1;
     fft_spur_cancel();
     fft_level_stats();
     d = (LEVELS(max_level_dbmv) - (LEVELS(f_020) + LEVELS(f_028)) * 0.5) / 6.0;

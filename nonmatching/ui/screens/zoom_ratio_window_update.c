@@ -13,7 +13,7 @@
 #include "sys_info.h"
 #include "shared/access.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 #define TH (SYS + 0x3DD550)          /* theme colours: fill, text, pressed */
 
 #define U64(a) (*(volatile unsigned long long *)(a))

@@ -16,7 +16,7 @@
  * full interface): the C must pass exactly these registers. */
 void ui_windows_invalidate_1_5_raw(void) __asm__("ui_windows_invalidate_1_5");
 
-#define TB(o) (*(volatile unsigned char *)(0x42E61FF8u + (o)))
+#define TB(o) (*(volatile unsigned char *)(BTN_TABLE + (o)))
 void inv_left(u32 id) __asm__("ui_window_invalidate_from");
 
 /* b = first button (toggle), s = SYS offset of the channel enable byte */

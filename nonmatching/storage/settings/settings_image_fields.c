@@ -10,7 +10,7 @@
 #include "sys_info.h"
 #include "shared/access.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 
 #define FLD(p, s) serializer_process_field((volatile void *)(p), (s))
 

@@ -11,7 +11,7 @@
 #include "sys_info.h"
 #include "shared/access.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 #define SH16(a) (*(volatile short *)(a))
 
 static int clamp(int a, int lo, int hi)

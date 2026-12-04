@@ -14,9 +14,11 @@
 #include "shared/access.h"
 #include "state/ui_texts.h"
 #include "state/theme.h"
+#include "state/touch_buttons.h"
+#include "sys_info.h"
 
-#define SYS 0x40544E68u
-#define BTN 0x42E61FF8u              /* touch button records */
+#define SYS SYS_INFO_BASE
+#define BTN BTN_TABLE              /* touch button records */
 
 /* the stock code measures "Dt+" / "Dt-" but draws "Du+" / "Du-" (the centring uses the other text) */
 static const char ms_text[12][5] = { "Vmax", "Vmin", "Vavg", "Vrms", "Vp", "Vpp", "F", "T", "T+", "T-", "Dt+", "Dt-" };

@@ -10,8 +10,9 @@
 #include "sys_info.h"
 #include "shared/access.h"
 #include "state/bode_block.h"
+#include "state/buffers.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 #define U16(v) ((unsigned short)(v))
 
 static int sdiv0(int a, int b)
@@ -23,7 +24,7 @@ void bode_phase_measure(u32 idx)
 {
     u32 step = SI(bank_count), start = 50 * step, end, pos, sh, a, b, prev_a = 0, prev_b = 0;
     int level = SI(level_default);
-    volatile unsigned short *p = (volatile unsigned short *)(0x42AC7CF4u + 2 * start);
+    volatile unsigned short *p = (volatile unsigned short *)(ROLL_HIST_BUF + 2 * start);
     int na = 0, nb = 0, count = 0, sum = 0, first_a = 0, last_a = 0, first_b = 0, last_b = 0;
     int got_a = 0, got_b = 0, fl_a = 0, fl_b = 0, cnt_a = 8, cnt_b = 8, k = 0, avg, pa, pb, ph, v;
     end = SI(block_points) - start;

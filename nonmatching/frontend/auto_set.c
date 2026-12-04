@@ -8,9 +8,10 @@
 #include "hw/fpga.h"
 #include "frontend.h"
 #include "shared/access.h"
+#include "sys_info.h"
 
-#define SYS 0x40544E68u
-#define TCH 0x42E68BB0u
+#define SYS SYS_INFO_BASE
+#define TCH TOUCH_BASE
 #define S8(a) (*(volatile signed char *)(a))
 
 void auto_set(void)

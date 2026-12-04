@@ -11,9 +11,10 @@
 #include "ui/screens.h"
 #include "state/levels_block.h"
 #include "shared/access.h"
+#include "ui/fonts.h"
 
-#define BLK 0x42E68668u
-#define ADV 0x42E68BE4u
+#define BLK LEVELS_BASE
+#define ADV TEXT_WIDTH_ADDR
 
 /* the triangle-topped flag of a marker at x r7 */
 static void marker_flag(u32 r7, u32 r4, u32 r6, u32 r8)

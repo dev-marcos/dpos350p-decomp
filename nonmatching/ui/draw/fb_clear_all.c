@@ -15,7 +15,7 @@ void fb_clear_all(void)
     fill_u16(fb_front, 0, FB_PIXELS);
     fill_u16(fb_back, 0, FB_PIXELS);
     fill_u16((unsigned short *)0x420E4E84u, 0, FB_PIXELS);
-    fill_u16((unsigned short *)0x4233CBBCu, 0, FB_PIXELS);
+    fill_u16((unsigned short *)FB_OFF_BASE, 0, FB_PIXELS);
     fill_u32((u32 *)0x40CFF978u, 0, FB_PIXELS);
     fill_u32((u32 *)0x40F576B0u, 0, FB_PIXELS);
     fb_present();

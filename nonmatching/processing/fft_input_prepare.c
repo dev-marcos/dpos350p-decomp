@@ -8,6 +8,7 @@
 #include "hw/fpga.h"
 #include "processing.h"
 #include "sys_info.h"
+#include "state/buffers.h"
 
 static u32 shr(u32 v, u32 s)
 {
@@ -21,7 +22,7 @@ void fft_input_prepare(void)
     int st = (int)q <= 0 ? 1 : (int)q;
     off = (SI(block_len) - st * n) >> 1;
     if (SI(ch1_enabled) && SI(ch1_fft_enabled)) {
-        volatile unsigned short *s = (volatile unsigned short *)0x42AC7CF4u + off;
+        volatile unsigned short *s = (volatile unsigned short *)ROLL_HIST_BUF + off;
         volatile float *d = (volatile float *)0x42E49EB4u;
         u32 sh = SI(raw_shift);
         for (i = 0; i < n; i++, s += st)
@@ -30,7 +31,7 @@ void fft_input_prepare(void)
             d[i] = 0.0f;
     }
     if (SI(ch2_enabled) && SI(ch2_fft_enabled)) {
-        volatile unsigned short *s = (volatile unsigned short *)(0x42AC7CF4u + off * 2u + 0x62250u);
+        volatile unsigned short *s = (volatile unsigned short *)(ROLL_HIST_BUF + off * 2u + 0x62250u);
         volatile float *d = (volatile float *)0x42E4DEB4u;
         u32 sh = SI(raw_shift);
         for (i = 0; i < n; i++, s += st)

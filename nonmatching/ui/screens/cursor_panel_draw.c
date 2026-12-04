@@ -12,7 +12,7 @@
 #include "sys_info.h"
 #include "ui/fonts.h"
 
-#define SYSB      0x40544E68u
+#define SYSB      SYS_INFO_BASE
 #define U16(v)    ((v) & 0xFFFFu)
 #define S8(o)     (*(volatile unsigned char *)(SYSB + (o)))
 #define S16(o)    (*(volatile unsigned short *)(SYSB + (o)))

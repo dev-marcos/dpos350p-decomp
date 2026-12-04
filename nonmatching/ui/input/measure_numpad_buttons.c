@@ -25,7 +25,7 @@ void measure_numpad_buttons(void)
         BREC_BYTE0 = 0;
         NUMPAD(f_002) = 0;
         numpad_open_mode3(2, 0xE9);
-        NUMPAD(target_0) = 0x42E68668u + 0x148;
+        NUMPAD(target_0) = LEVELS_BASE + 0x148;
         NUMPAD(f_050) = CB;
         NUMPAD(f_04c) = 1;
         return;
@@ -37,7 +37,7 @@ void measure_numpad_buttons(void)
         BREC_BYTE0 = 0;
         NUMPAD(f_002) = 0;
         numpad_open_mode3(0x92, 0xE9);
-        NUMPAD(target_0) = 0x42E68668u + 0x140;
+        NUMPAD(target_0) = LEVELS_BASE + 0x140;
         NUMPAD(f_050) = CB;
         NUMPAD(f_04c) = 1;
         return;
@@ -47,7 +47,7 @@ void measure_numpad_buttons(void)
         BREC_BYTE0 = 0;
         NUMPAD(f_002) = 0;
         numpad_open_mode1(0x124, 0xE9);
-        tgt = 0x42E68668u + 0x120, fl = 1, cb = CB, mode = 1;
+        tgt = LEVELS_BASE + 0x120, fl = 1, cb = CB, mode = 1;
     } else {
         tgt = NUMPAD(target_1);
         mode = LEVELS(window_mode);
@@ -56,19 +56,19 @@ void measure_numpad_buttons(void)
             BREC_BYTE0 = 0;
             NUMPAD(f_002) = 0;
             numpad_open_mode1(0x1B6, 0xE9);
-            tgt = 0x42E68668u + 0x128, fl = 1, cb = CB, mode = 2;
+            tgt = LEVELS_BASE + 0x128, fl = 1, cb = CB, mode = 2;
         } else if (BREC(300, state) == 2) {
             BREC(300, state) = 0;
             BREC_BYTE0 = 0;
             NUMPAD(f_002) = 0;
             numpad_open_mode1(0x248, 0xE9);
-            tgt = 0x42E68668u + 0x130, fl = 1, cb = CB, mode = 3;
+            tgt = LEVELS_BASE + 0x130, fl = 1, cb = CB, mode = 3;
         } else if (BREC(301, state) == 2) {
             BREC(301, state) = 0;
             BREC_BYTE0 = 0;
             NUMPAD(f_002) = 0;
             numpad_open_mode1(0x28B, 0xE9);
-            tgt = 0x42E68668u + 0x138, fl = 1, cb = CB, mode = 4;
+            tgt = LEVELS_BASE + 0x138, fl = 1, cb = CB, mode = 4;
         } else if (BREC(302, state) == 2) {
             BREC(302, state) = 0;
             BREC_BYTE0 = 0;

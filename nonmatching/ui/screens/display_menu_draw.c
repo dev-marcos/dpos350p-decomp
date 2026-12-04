@@ -15,13 +15,14 @@
 #include "state/ui_texts.h"
 #include "state/theme.h"
 #include "ui/fonts.h"
+#include "state/touch_buttons.h"
 
 /* Same functions, declared the way the stock code calls them (see the definitions for the
  * full interface): the C must pass exactly these registers. */
 u32 number_text_width_mode0_raw(u32 a, u32 b, u32 c) __asm__("number_text_width_mode0");
 
-#define SYS 0x40544E68u
-#define BTN 0x42E61FF8u              /* touch button records */
+#define SYS SYS_INFO_BASE
+#define BTN BTN_TABLE              /* touch button records */
 
 static void label_row(u32 x, u32 y, u32 img, u32 e)
 {

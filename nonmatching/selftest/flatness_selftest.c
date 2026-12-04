@@ -14,8 +14,9 @@
 #include "state/factory_block.h"
 #include "state/gen_block.h"
 #include "shared/access.h"
+#include "state/buffers.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 
 void flatness_selftest(void)
 {
@@ -50,7 +51,7 @@ void flatness_selftest(void)
         mx = 0;
         mn = 0x0FFFFFFF;
         if ((int)start < (int)(start + n)) {
-            s = (volatile unsigned short *)(0x42AC7CF4u + 2 * start);
+            s = (volatile unsigned short *)(ROLL_HIST_BUF + 2 * start);
             for (j = 0; j < n; j++) {
                 v = s[j];
                 if (v >= mx)
@@ -64,7 +65,7 @@ void flatness_selftest(void)
         mx = 0;
         mn = 0x0FFFFFFF;
         if ((int)start < (int)(start + n)) {
-            s = (volatile unsigned short *)(0x42AC7CF4u + 0x62250u + 2 * start);
+            s = (volatile unsigned short *)(ROLL_HIST_BUF + 0x62250u + 2 * start);
             for (j = 0; j < n; j++) {
                 v = s[j];
                 if (v >= mx)

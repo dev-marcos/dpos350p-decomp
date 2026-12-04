@@ -13,7 +13,7 @@
 void window_64_recalc(void)
 {
     long long span = LEVELS(freq_span), c = LEVELS(center_freq), t, h;
-    int mode = *(volatile int *)(0x42E68668u + 0x18C);
+    int mode = *(volatile int *)(LEVELS_BASE + 0x18C);
     if (mode == 1 || mode == 2) {
         long long a = LEVELS(stop_freq), b = LEVELS(start_freq);
         c = (long long)((unsigned long long)b + (unsigned long long)a) / 2;

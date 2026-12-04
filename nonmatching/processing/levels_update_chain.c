@@ -7,12 +7,13 @@
 
 #include "hw/fpga.h"
 #include "processing.h"
+#include "state/levels_block.h"
 
 void levels_update_chain(void)
 {
     if (g_touch->serviced)
         return;
-    if (*(volatile unsigned char *)(0x42E68668u + 4)) {
+    if (*(volatile unsigned char *)(LEVELS_BASE + 4)) {
         fft_levels_db();
         levels_samples_window();
     }

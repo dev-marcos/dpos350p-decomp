@@ -9,7 +9,7 @@
 #include "ui/input.h"
 #include "state/touch_ctl.h"
 
-#define TS8     (*(volatile unsigned char *)0x42E68998u)   /* control code of the current touch */
+#define TS8     (*(volatile unsigned char *)TCS_BASE)   /* control code of the current touch */
 
 void touch_pick_b(void)
 {

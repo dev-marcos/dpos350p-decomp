@@ -10,7 +10,7 @@
 #include "processing.h"
 #include "state/bode_block.h"
 
-#define TH(o) (*(volatile unsigned short *)(0x42E180C8u + (o)))
+#define TH(o) (*(volatile unsigned short *)(BODES_BASE + (o)))
 
 void trace_cursor_values(void)
 {

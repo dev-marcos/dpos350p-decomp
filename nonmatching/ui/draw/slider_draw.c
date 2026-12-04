@@ -8,10 +8,11 @@
 #include "hw/fpga.h"
 #include "ui/draw.h"
 #include "shared/access.h"
+#include "sys_info.h"
 
 void slider_draw(u32 x, u32 y, unsigned char v)
 {
-    volatile u32 *t = (volatile u32 *)(0x40544E68u + 0x3DD578u);
+    volatile u32 *t = (volatile u32 *)(SYS_INFO_BASE + 0x3DD578u);
     int w = v * 410 / 100, c = w;
     if (c < 10)
         c = 10;

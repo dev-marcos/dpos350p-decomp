@@ -8,9 +8,10 @@
 #include "hw/fpga.h"
 #include "ui/input.h"
 #include "state/entry_pad.h"
+#include "state/ui_windows.h"
 
-#define PAD(o)  (*(volatile unsigned char *)(0x42E68A88u + (o)))
-#define WIN21   ((volatile unsigned short *)(0x42E64520u + 0x21u * 14u))
+#define PAD(o)  (*(volatile unsigned char *)(NUMPAD_BASE + (o)))
+#define WIN21   ((volatile unsigned short *)(WREC_BASE + 0x21u * 14u))
 
 void numpad_backspace(void)
 {

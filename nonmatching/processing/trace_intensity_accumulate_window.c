@@ -11,11 +11,12 @@
 #include "util.h"
 #include "sys_info.h"
 #include "shared/access.h"
+#include "state/buffers.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 
-#define HITS(tr) (0x400954A4u + (tr) * 0x12BE70u)
-#define SMP(tr) (0x413F92E8u + (tr) * 0x927C0u)
+#define HITS(tr) (HIT_BUF + (tr) * 0x12BE70u)
+#define SMP(tr) (TRACE_DISP_BUF + (tr) * 0x927C0u)
 #define COLB 0x426BFF94u   /* per column: 600 u16 "row covered" flags (0x4B0 bytes) */
 #define MAXL 0x42E63528u   /* per column: highest covered row + 1 (u16) */
 #define MINL 0x42E63D24u   /* per column: lowest covered row - 1 (u16) */

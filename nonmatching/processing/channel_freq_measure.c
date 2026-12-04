@@ -9,7 +9,7 @@
 #include "processing.h"
 #include "sys_info.h"
 
-#define SB 0x40544E68u
+#define SB SYS_INFO_BASE
 
 void channel_freq_measure(u32 ch)
 {

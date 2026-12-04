@@ -51,6 +51,7 @@ typedef struct {
 _Static_assert(__builtin_offsetof(touch_t, event) == 0x0C, "event");
 _Static_assert(__builtin_offsetof(touch_t, prev_x) == 0x10, "prev_x");
 _Static_assert(__builtin_offsetof(touch_t, busy) == 0x14, "busy");
+#define TOUCH_BASE 0x42E68BB0u
 #define g_touch          ((volatile touch_t *)0x42E68BB0u)
 #define g_touch_last     (*(volatile u32 *)0x42E68C70u)   /* tick of the last poll */
 #define g_touch_hold     (*(volatile unsigned char *)0x42E61FF8u)    /* repeat while held */
@@ -68,6 +69,7 @@ _Static_assert(__builtin_offsetof(touch_t, busy) == 0x14, "busy");
 
 /* ---- front end set-up (batch 12) */
 #define SYS64(o)  (*(volatile unsigned long long *)(0x40544E68u + (o)))
+#define CAL_BASE 0x42E53A0Cu
 #define CAL_OBJ   ((volatile u32 *)0x42E53A0Cu)          /* calibration object: aux values at +0..+0xC */
 long long __aeabi_ldivmod(long long n, long long d);       /* 0x4003453C */
 
@@ -94,6 +96,7 @@ unsigned long long __aeabi_uldivmod(unsigned long long n, unsigned long long d);
 /* ---- disk glue (FatFs diskio for the SD card, drive 0) */
 #define g_sd_state     (*(volatile u32 *)IMG(40095490))   /* 1 = card ready */
 #define g_sector_size  (*(volatile u32 *)IMG(4009548c))
+#define SD_INFO_BASE 0x42E68A18u
 #define g_sd_info      ((volatile u32 *)0x42E68A18u)    /* [1] = sector count */
 #define SD_BOUNCE      ((unsigned char *)0x427EB634u)
 #define g_fatfs0       ((void *)0x42E67E24u)

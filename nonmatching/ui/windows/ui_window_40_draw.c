@@ -14,7 +14,7 @@
 #include "ui/windows.h"
 #include "state/levels_block.h"
 
-#define CB8(o)  (*(volatile unsigned char *)(0x42E68668u + (o)))
+#define CB8(o)  (*(volatile unsigned char *)(LEVELS_BASE + (o)))
 
 void ui_window_40_draw(void)
 {

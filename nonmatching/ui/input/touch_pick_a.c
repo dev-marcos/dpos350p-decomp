@@ -8,8 +8,9 @@
 #include "hw/fpga.h"
 #include "ui/input.h"
 #include "state/touch_ctl.h"
+#include "state/levels_block.h"
 
-#define TS8     (*(volatile unsigned char *)0x42E68998u)   /* control code of the current touch */
+#define TS8     (*(volatile unsigned char *)TCS_BASE)   /* control code of the current touch */
 
 void touch_pick_a(void)
 {
@@ -18,7 +19,7 @@ void touch_pick_a(void)
         TS8 = 0;
         return;
     }
-    if (*(volatile u32 *)(0x42E68668u + 0x58) != 0) {
+    if (*(volatile u32 *)(LEVELS_BASE + 0x58) != 0) {
         touch_hit_pair_a();
         if (TCS(f_06c) < 0x7FFFFFFF) {
             best = TCS(f_06c);

@@ -7,11 +7,12 @@
 
 #include "hw/fpga.h"
 #include "ui/draw.h"
+#include "ui/colour.h"
 
 void number_mode0_shadow_draw(u32 x, u32 y, u32 a, u32 b, unsigned char e, unsigned char n, unsigned char m,
                            unsigned char alpha)
 {
-    u32 saved = *(volatile u32 *)0x42E68664u, xx, yy, i, j;
+    u32 saved = g_colour, xx, yy, i, j;
     draw_colour_set((u32)alpha << 24);
     if (n) {
         xx = (unsigned short)x + 1;

@@ -23,7 +23,7 @@ void fpga_position_update(void)
         if ((int)r < 0)
             r += SI(record_length);
     } else {
-        unsigned long long t = *(volatile unsigned long long *)(0x40544E68u + 0x30);
+        unsigned long long t = *(volatile unsigned long long *)(SYS_INFO_BASE + 0x30);
         u32 x = SI(trigger_offset_1c);
         if (t < x)
             r = 0;

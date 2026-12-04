@@ -9,6 +9,7 @@
 #include "drivers/uart.h"
 #include "libc.h"
 #include "shared/drivers.h"
+#include "hw/fpga.h"
 
 typedef struct { unsigned short opcode, pad; u32 flags, arg, resp[4]; } mmc_cmd_t;   /* flags: 1 resp, 2 long, 4 crc, 8 busy */
 typedef struct { u32 *buf; unsigned char flags, pad[3]; u32 blocks, blksz; } mmc_xfer_t; /* flags: 1 read, 2 write */
@@ -106,7 +107,7 @@ int mmc_card_init(u32 n)
             mmc_rca = cmd.resp[3];
         }
     }
-    mmc_read_csd_cid(n, &cmd, (void *)0x42E68A18u);
+    mmc_read_csd_cid(n, &cmd, (void *)SD_INFO_BASE);
     mmc_select_setup(n, &cmd, 1);
     return 0;
 }

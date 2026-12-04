@@ -10,10 +10,11 @@
 #include "processing.h"
 #include "sys_info.h"
 #include "shared/access.h"
+#include "state/buffers.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 #define P(o) (SYS + 0x5F4 + (o))
-#define TRBUF(ch) (0x411AF3E8u + (ch) * 0x927C0u)
+#define TRBUF(ch) (TRACE_BUF + (ch) * 0x927C0u)
 
 void trace_segments_gather(u32 tr, u32 start, u32 n)
 {
@@ -30,7 +31,7 @@ void trace_segments_gather(u32 tr, u32 start, u32 n)
             off[k] = (int)(W32(SYS + 0x38C + 4 * k) - W32(SYS + 0x2C4 + 4 * k)) - half;
     }
     src = (volatile unsigned short *)TRBUF(tr);
-    dst = (volatile unsigned short *)(0x413F92E8u + tr * 0x927C0u);
+    dst = (volatile unsigned short *)(TRACE_DISP_BUF + tr * 0x927C0u);
     for (i = (int)start; i < (int)end; i++) {
         if ((int)segs <= 0)
             continue;

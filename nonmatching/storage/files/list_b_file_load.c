@@ -19,10 +19,10 @@ void list_b_file_load(void)
     if (f_open(fil, PATHBUF, 1) != 0)
         return;
     f_lseek(fil, 0);
-    f_read(fil, (void *)(0x40544E68u + 0x360404u), 0x1C, 0);
+    f_read(fil, (void *)(SYS_INFO_BASE + 0x360404u), 0x1C, 0);
     settings_h_decode();
     f_lseek(fil, SI(rec_i_start));
-    f_read(fil, (void *)(0x40544E68u + 0x360404u + SI(rec_i_start)), SI(rec_i_size), 0);
+    f_read(fil, (void *)(SYS_INFO_BASE + 0x360404u + SI(rec_i_start)), SI(rec_i_size), 0);
     f_close(fil);
     settings_i_decode();
 }

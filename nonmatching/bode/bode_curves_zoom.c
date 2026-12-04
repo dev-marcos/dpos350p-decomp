@@ -12,11 +12,12 @@
 #include "sys_info.h"
 #include "state/bode_block.h"
 #include "shared/access.h"
+#include "state/buffers.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 
-#define BB 0x42E180C8u
-#define WS 0x416431E8u
+#define BB BODES_BASE
+#define WS RESAMPLE_BUF
 #define MID (WS + 0x4E20u)
 
 static void zoom_one(u32 off)

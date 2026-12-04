@@ -9,6 +9,7 @@
 #include "acquisition.h"
 #include "util.h"
 #include "sys_info.h"
+#include "state/buffers.h"
 
 /* Same functions, declared the way the stock code calls them (see the definitions for the
  * full interface): the C must pass exactly these registers. */
@@ -52,6 +53,6 @@ void one_runtime_capture_step(void)
             bank_unpack_all_raw(SI(ch2_buffer), 1);
         }
     }
-    copy_u16((unsigned short *)(0x42AC7CF4u + SI(runtime_fine_progress) * 2), (const unsigned short *)(SI(ch1_buffer) + SI(runtime_field_704) * 2), SI(runtime_step));
-    copy_u16((unsigned short *)(0x42AC7CF4u + SI(runtime_fine_progress) * 2 + 0x62250), (const unsigned short *)(SI(ch2_buffer) + SI(runtime_field_704) * 2), SI(runtime_step));
+    copy_u16((unsigned short *)(ROLL_HIST_BUF + SI(runtime_fine_progress) * 2), (const unsigned short *)(SI(ch1_buffer) + SI(runtime_field_704) * 2), SI(runtime_step));
+    copy_u16((unsigned short *)(ROLL_HIST_BUF + SI(runtime_fine_progress) * 2 + 0x62250), (const unsigned short *)(SI(ch2_buffer) + SI(runtime_field_704) * 2), SI(runtime_step));
 }

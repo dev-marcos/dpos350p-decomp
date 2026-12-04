@@ -1,7 +1,7 @@
 /*
  * runtime_sweep_path -- stock 0x4004191C (176 bytes, ARM)
  * Status: NONMATCHING; behaviour (incl. the ordered MMIO access sequence) verified by tools/emu
- * Roll/sweep acquisition: only for the run modes 1, 2, 3, 5 and 0x13 (byte 0x42E68BC8) with no touch activity; re-arms, then captures and processes record by record while SYS+0x700 < SYS16+8, stopping (SYS+0x38 = 1) on a touch. (name: Hack)
+ * Roll/sweep acquisition: only while the window on top of the stack (byte 0x42E68BC8) is 1, 2, 3, 5 or 0x13, with no touch activity; re-arms, then captures and processes record by record while SYS+0x700 < SYS16+8, stopping (SYS+0x38 = 1) on a touch. (name: Hack)
  */
 #include "hw/platform.h"
 
@@ -13,7 +13,7 @@
 
 void runtime_sweep_path(void)
 {
-    volatile unsigned char *t = (volatile unsigned char *)0x42E68BB0u;
+    volatile unsigned char *t = (volatile unsigned char *)TOUCH_BASE;
     u32 mode = t[0x18];
     if (mode != 1 && mode != 2 && mode != 3 && mode != 5 && mode != 0x13)
         return;

@@ -19,8 +19,8 @@ void list_a_index_save(void)
         return;
     }
     f_lseek(fil, 0);
-    f_write(fil, (void *)(0x40544E68u + 0xFA0u), 2, 0);
+    f_write(fil, (void *)(SYS_INFO_BASE + 0xFA0u), 2, 0);
     f_lseek(fil, 2);
-    f_write(fil, (void *)(0x40544E68u + 0xFA6u), SI(f_754) * 2u, 0);
+    f_write(fil, (void *)(SYS_INFO_BASE + 0xFA6u), SI(f_754) * 2u, 0);
     f_close(fil);
 }

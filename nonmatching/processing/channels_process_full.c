@@ -7,8 +7,9 @@
 
 #include "hw/fpga.h"
 #include "processing.h"
+#include "sys_info.h"
 
 void channels_process_full(void)
 {
-    channels_process_full_ordered((volatile unsigned char *)0x40544E68u);
+    channels_process_full_ordered((volatile unsigned char *)SYS_INFO_BASE);
 }

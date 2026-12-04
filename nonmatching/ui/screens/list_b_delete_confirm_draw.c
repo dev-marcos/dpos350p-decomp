@@ -13,9 +13,12 @@
 #include "state/ui_texts.h"
 #include "state/theme.h"
 #include "ui/fonts.h"
+#include "state/touch_buttons.h"
+#include "state/ui_windows.h"
+#include "sys_info.h"
 
-#define WR16(o) H16(0x42E64520u + (o))
-#define BTN ((volatile unsigned char *)0x42E61FF8u)
+#define WR16(o) H16(WREC_BASE + (o))
+#define BTN ((volatile unsigned char *)BTN_TABLE)
 #define U16(v) ((unsigned short)(v))
 
 /* "Delete selected" <count SYS+0x88BE> "items" " ?" over a box at rectangle roff of the window
@@ -32,7 +35,7 @@ static void delete_dialog(u32 roff, u32 boff, int dx_in_x2)
     x1 = U16(x + 0x38);
     text_shadow_draw(U16(x1 + TEXT_DX(UI_TEXT(118))), U16(ty + TEXT_DY(UI_TEXT(118))), TEXT_STR(UI_TEXT(118)), 1, 2, 0);
     x2 = U16(g_text_width + x1 + (dx_in_x2 ? TEXT_DX(UI_TEXT(118)) : 0) + 8);
-    number_mode0_shadow_draw(x2, U16(ty), H16(0x40544E68u + 0x88BE), 0, 0, 1, 2, 0);
+    number_mode0_shadow_draw(x2, U16(ty), H16(SYS_INFO_BASE + 0x88BE), 0, 0, 1, 2, 0);
     x3 = U16(g_text_width + x2 + 8);
     text_shadow_draw(U16(x3 + TEXT_DX(UI_TEXT(120))), U16(ty + TEXT_DY(UI_TEXT(120))), TEXT_STR(UI_TEXT(120)), 1, 2, 0);
     text_shadow_draw(U16(g_text_width + x3), U16(ty), " ?", 1, 2, 0);

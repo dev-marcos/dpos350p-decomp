@@ -5,7 +5,10 @@
 
 A table is a header that defines the names, with one line per global:
     #define <name> (*(volatile <type> *)0x<address>u)   ...
+or, for a block, its base address:
+    #define <name> 0x<address>u   ...
 The tool rewrites, in code (never in comments or strings):
+  * the constant 0x<address>u of a block -> <name> (only with the u suffix: the type stays);
   * (*(volatile <type> *)0x<address>u) and the access macros of shared/access.h of the same
     width and signedness (B8, SB8, H16, W32, F32, D64, S64) -> <name>;
   * a local `#define X <one of those>` -> the line is dropped and X becomes <name> in that file.
@@ -34,6 +37,7 @@ TYPES = {   # canonical type -> spellings in the C, access macro
     "u64": (("unsigned long long", "u64"), None),
 }
 DEF = re.compile(r"^#define (\w+) \(\*\(volatile ([\w ]+?) \*\)0x([0-9A-Fa-f]{8})u\)", re.M)
+BASE = re.compile(r"^#define (\w+)[ \t]+0x([0-9A-Fa-f]{8})u[ \t]*(?:/\*.*\*/)?[ \t]*$", re.M)
 TOK = re.compile(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|[^/"\']+|.', re.S)
 
 
@@ -50,9 +54,17 @@ def load(tables):
     for t in tables:
         p = Path(t).resolve()
         hdr = p.relative_to(INC).as_posix()
-        for m in DEF.finditer(p.read_text()):
+        text = p.read_text()
+        for m in DEF.finditer(text):
             out.append((m.group(1), canon(m.group(2)), int(m.group(3), 16), hdr))
-    return out
+        for m in BASE.finditer(text):
+            out.append((m.group(1), "base", int(m.group(2), 16), hdr))
+    seen, table = set(), []
+    for e in sorted(out, key=lambda e: e[1] == "base"):     # accesses first, then base addresses
+        if (e[1], e[2]) not in seen:                        # the first name of an address wins
+            seen.add((e[1], e[2]))
+            table.append(e)
+    return table
 
 
 def forms(ty, addr):
@@ -61,6 +73,11 @@ def forms(ty, addr):
     sp, mac = TYPES[ty]
     words = [r"\s+".join(map(re.escape, s.split())) for s in sp]
     alts = [rf"\(\s*\*\s*\(\s*volatile\s+{w}\s*\*\s*\)\s*{a}\s*\)" for w in words]
+    # bare '*(volatile T *)0x...u', where the * cannot be a multiplication (no operand before it)
+    # and nothing binds tighter after it
+    op = r"[=(,;?:!~&|^<>+\-*/%{\[]"
+    alts += [rf"(?:(?<={op})|(?<={op}\s)|(?<=return\s))\*\s*\(\s*volatile\s+{w}\s*\*\s*\)\s*{a}(?!\s*[\[(.]|\s*->|\s*\+\+|\s*--)"
+             for w in words]
     if mac:
         alts.append(rf"\b{mac}\(\s*{a}\s*\)")
     return re.compile("|".join(alts), re.I)
@@ -86,6 +103,12 @@ def main():
         s = orig = f.read_text(encoding="utf-8")
         need = set()
         for name, ty, addr, hdr in table:
+            if ty == "base":                # the same unsigned constant, so no type changes
+                s2 = code_sub(s, lambda t, a=addr, n=name: re.sub(rf"\b0x0*{a:X}u\b", n, t, flags=re.I))
+                if s2 != s:
+                    need.add(hdr)
+                    s = s2
+                continue
             rx = forms(ty, addr)
             for m in list(re.finditer(rf"^#define (\w+)[ \t]+({rx.pattern})[ \t]*(?:/\*.*?\*/)?[ \t]*\n", s, re.M | re.I)):
                 local = m.group(1)
@@ -97,6 +120,7 @@ def main():
             if s2 != s:
                 need.add(hdr)
                 s = s2
+        for addr in sorted({e[2] for e in table}):
             for m in re.finditer(rf"0x0*{addr:X}u?\b", s, re.I):
                 line = s.count("\n", 0, m.start()) + 1
                 text = s.splitlines()[line - 1]

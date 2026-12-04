@@ -10,6 +10,7 @@
 #include "fpga.h"
 #include "system.h"
 #include "sys_info.h"
+#include "state/buffers.h"
 
 /* Same functions, declared the way the stock code calls them (see the definitions for the
  * full interface): the C must pass exactly these registers. */
@@ -79,7 +80,7 @@ void lane_phase_measure4x2(int *m1, int *m2)
         acq_wait_done();
         lph_capture_setup();
         capture_banks_0_3();
-        bank_unpack_0_3_n_raw(0x42C62AF4u, 0, SI(f_640));
+        bank_unpack_0_3_n_raw(CAPTURE_BUF, 0, SI(f_640));
         lph_capture_setup();
         capture_banks_4_7();
         second_conversion_wrapper_raw(0x42C7B964u, 1, SI(f_640));

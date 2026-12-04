@@ -16,19 +16,20 @@
 #include "state/ui_windows.h"
 #include "state/ui_texts.h"
 #include "state/theme.h"
+#include "state/touch_buttons.h"
 
 /* Same functions, declared the way the stock code calls them (see the definitions for the
  * full interface): the C must pass exactly these registers. */
 u32 number_text_width_mode0_raw(u32 lo, u32 hi, u32 dec) __asm__("number_text_width_mode0");
 void str_copy_raw(char *d, const char *s) __asm__("str_copy");
 
-#define SYSB      0x40544E68u
+#define SYSB      SYS_INFO_BASE
 #define U16(v)    ((v) & 0xFFFFu)
 #define S8(o)     (*(volatile unsigned char *)(SYSB + (o)))
 #define S64(o)    (*(volatile unsigned long long *)(SYSB + (o)))
-#define GN32(o)    (*(volatile int *)(0x42E3F984u + (o)))
-#define TREC(o)   ((volatile unsigned char *)(0x42E61FF8u + (o)))
-#define TXE(k)    (0x42C2FE74u + (k) * 0x1A0u)
+#define GN32(o)    (*(volatile int *)(GENS_BASE + (o)))
+#define TREC(o)   ((volatile unsigned char *)(BTN_TABLE + (o)))
+#define TXE(k)    (UI_TEXT_BASE + (k) * 0x1A0u)
 #define TXP(k)    (*(const char *volatile *)TXE(k))
 
 struct sbc {

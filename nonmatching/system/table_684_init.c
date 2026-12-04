@@ -7,10 +7,11 @@
 
 #include "hw/fpga.h"
 #include "system.h"
+#include "sys_info.h"
 
 void table_684_init(void)
 {
-    volatile u32 *p = (volatile u32 *)(0x40544E68u + 0x684);
+    volatile u32 *p = (volatile u32 *)(SYS_INFO_BASE + 0x684);
     p[0] = 0x5252534Du;
     p[1] = 0x4045484Cu;
     p[2] = 0x53545550u;

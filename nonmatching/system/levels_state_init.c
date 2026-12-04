@@ -9,8 +9,8 @@
 #include "system.h"
 #include "state/levels_block.h"
 
-#define H(o) (*(volatile unsigned short *)(0x42E68668u + (o)))
-#define W(o) (*(volatile u32 *)(0x42E68668u + (o)))
+#define H(o) (*(volatile unsigned short *)(LEVELS_BASE + (o)))
+#define W(o) (*(volatile u32 *)(LEVELS_BASE + (o)))
 
 void levels_state_init(void)
 {

@@ -8,13 +8,14 @@
 #include "hw/fpga.h"
 #include "ui/draw.h"
 #include "shared/access.h"
+#include "ui/colour.h"
 
 void glyph_alpha_draw(u32 x, u32 y, const unsigned char *g)
 {
-    volatile unsigned char *c = (volatile unsigned char *)0x42E6865Cu;
+    volatile unsigned char *c = (volatile unsigned char *)DRAW_COLOUR_BASE;
     u32 w = ((u32)g[0] << 8) | g[1], h = ((u32)g[2] << 8) | g[3];
     int k = 255 - c[0], R = c[1], G = c[2], B = c[3];
-    unsigned short solid = H16(0x42E68660u);
+    unsigned short solid = g_colour565;
     u32 idx = x + y * 1022u;
     const unsigned char *src = g;
     if (h == 0)

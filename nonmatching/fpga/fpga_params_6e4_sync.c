@@ -12,7 +12,7 @@
 #include "sys_info.h"
 #include "shared/access.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 
 typedef u32 u32_unaligned __attribute__((aligned(1)));
 #define WU(a) (*(volatile u32_unaligned *)(a))

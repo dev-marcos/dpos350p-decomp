@@ -37,6 +37,7 @@
 #define g_font (*(volatile u32 *)0x42E68C74u)                /* current font descriptor (font_set) */
 #define g_text_centred (*(volatile unsigned char *)0x42E68BE0u)   /* centre each glyph on x, fixed advance */
 #define g_text_spacing (*(volatile unsigned short *)0x42E68BE2u)  /* extra pixels after each glyph */
+#define TEXT_WIDTH_ADDR 0x42E68BE4u                                /* address of g_text_width */
 #define g_text_width (*(volatile unsigned short *)0x42E68BE4u)    /* width + 1 of the last text_draw */
 
 #endif

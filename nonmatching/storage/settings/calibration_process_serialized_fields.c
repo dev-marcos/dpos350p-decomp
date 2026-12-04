@@ -8,10 +8,13 @@
 #include "hw/fpga.h"
 #include "storage/settings.h"
 #include "shared/access.h"
+#include "state/bode_block.h"
+#include "state/levels_block.h"
+#include "sys_info.h"
 
-#define SYS 0x40544E68u
-#define BLK 0x42E68668u    /* level (spectrum) view block */
-#define BODE 0x42E180C8u   /* frequency-response view block */
+#define SYS SYS_INFO_BASE
+#define BLK LEVELS_BASE    /* level (spectrum) view block */
+#define BODE BODES_BASE   /* frequency-response view block */
 
 #define FLD(p, s) serializer_process_field((volatile void *)(p), (s))
 
@@ -20,43 +23,43 @@ void calibration_process_serialized_fields(void)
     int j;
     serializer_set_cursor(0);
     for (j = 0; j < 50; j++) {
-        FLD(0x42E53A0Cu + 0x190 + 0x4 * j, 4);
-        FLD(0x42E53A0Cu + 0x258 + 0x4 * j, 4);
-        FLD(0x42E53A0Cu + 0x320 + 0x4 * j, 4);
-        FLD(0x42E53A0Cu + 0x3E8 + 0x4 * j, 4);
-        FLD(0x42E53A0Cu + 0x4B0 + 0x4 * j, 4);
-        FLD(0x42E53A0Cu + 0x578 + 0x4 * j, 4);
-        FLD(0x42E53A0Cu + 0x640 + 0x4 * j, 4);
-        FLD(0x42E53A0Cu + 0x708 + 0x4 * j, 4);
-        FLD(0x42E53A0Cu + 0x7D0 + 0x4 * j, 4);
-        FLD(0x42E53A0Cu + 0x898 + 0x4 * j, 4);
-        FLD(0x42E53A0Cu + 0x960 + 0x4 * j, 4);
-        FLD(0x42E53A0Cu + 0xA28 + 0x4 * j, 4);
-        FLD(0x42E53A0Cu + 0xAF0 + 0x4 * j, 4);
-        FLD(0x42E53A0Cu + 0xBB8 + 0x4 * j, 4);
-        FLD(0x42E53A0Cu + 0xC80 + 0x4 * j, 4);
-        FLD(0x42E53A0Cu + 0xD48 + 0x4 * j, 4);
-        FLD(0x42E53A0Cu + 0xE10 + 0x4 * j, 4);
-        FLD(0x42E53A0Cu + 0xED8 + 0x4 * j, 4);
-        FLD(0x42E53A0Cu + 0xFA0 + 0x4 * j, 4);
-        FLD(0x42E53A0Cu + 0x1068 + 0x4 * j, 4);
-        FLD(0x42E53A0Cu + 0x1130 + 0x4 * j, 4);
-        FLD(0x42E53A0Cu + 0x11F8 + 0x4 * j, 4);
-        FLD(0x42E53A0Cu + 0x12C0 + 0x4 * j, 4);
-        FLD(0x42E53A0Cu + 0x1388 + 0x4 * j, 4);
-        FLD(0x42E53A0Cu + 0x1450 + 0x4 * j, 4);
-        FLD(0x42E53A0Cu + 0x1518 + 0x4 * j, 4);
-        FLD(0x42E53A0Cu + 0x15E0 + 0x4 * j, 4);
-        FLD(0x42E53A0Cu + 0x16A8 + 0x4 * j, 4);
-        FLD(0x42E53A0Cu + 0x1770 + 0x4 * j, 4);
-        FLD(0x42E53A0Cu + 0x1838 + 0x4 * j, 4);
-        FLD(0x42E53A0Cu + 0x1900 + 0x4 * j, 4);
-        FLD(0x42E53A0Cu + 0x19C8 + 0x4 * j, 4);
+        FLD(CAL_BASE + 0x190 + 0x4 * j, 4);
+        FLD(CAL_BASE + 0x258 + 0x4 * j, 4);
+        FLD(CAL_BASE + 0x320 + 0x4 * j, 4);
+        FLD(CAL_BASE + 0x3E8 + 0x4 * j, 4);
+        FLD(CAL_BASE + 0x4B0 + 0x4 * j, 4);
+        FLD(CAL_BASE + 0x578 + 0x4 * j, 4);
+        FLD(CAL_BASE + 0x640 + 0x4 * j, 4);
+        FLD(CAL_BASE + 0x708 + 0x4 * j, 4);
+        FLD(CAL_BASE + 0x7D0 + 0x4 * j, 4);
+        FLD(CAL_BASE + 0x898 + 0x4 * j, 4);
+        FLD(CAL_BASE + 0x960 + 0x4 * j, 4);
+        FLD(CAL_BASE + 0xA28 + 0x4 * j, 4);
+        FLD(CAL_BASE + 0xAF0 + 0x4 * j, 4);
+        FLD(CAL_BASE + 0xBB8 + 0x4 * j, 4);
+        FLD(CAL_BASE + 0xC80 + 0x4 * j, 4);
+        FLD(CAL_BASE + 0xD48 + 0x4 * j, 4);
+        FLD(CAL_BASE + 0xE10 + 0x4 * j, 4);
+        FLD(CAL_BASE + 0xED8 + 0x4 * j, 4);
+        FLD(CAL_BASE + 0xFA0 + 0x4 * j, 4);
+        FLD(CAL_BASE + 0x1068 + 0x4 * j, 4);
+        FLD(CAL_BASE + 0x1130 + 0x4 * j, 4);
+        FLD(CAL_BASE + 0x11F8 + 0x4 * j, 4);
+        FLD(CAL_BASE + 0x12C0 + 0x4 * j, 4);
+        FLD(CAL_BASE + 0x1388 + 0x4 * j, 4);
+        FLD(CAL_BASE + 0x1450 + 0x4 * j, 4);
+        FLD(CAL_BASE + 0x1518 + 0x4 * j, 4);
+        FLD(CAL_BASE + 0x15E0 + 0x4 * j, 4);
+        FLD(CAL_BASE + 0x16A8 + 0x4 * j, 4);
+        FLD(CAL_BASE + 0x1770 + 0x4 * j, 4);
+        FLD(CAL_BASE + 0x1838 + 0x4 * j, 4);
+        FLD(CAL_BASE + 0x1900 + 0x4 * j, 4);
+        FLD(CAL_BASE + 0x19C8 + 0x4 * j, 4);
     }
     for (j = 0; j < 20; j++) {
-        FLD(0x42E53A0Cu + 0x50 + 0x4 * j, 4);
-        FLD(0x42E53A0Cu + 0xF0 + 0x4 * j, 4);
-        FLD(0x42E53A0Cu + 0xA0 + 0x4 * j, 4);
-        FLD(0x42E53A0Cu + 0x140 + 0x4 * j, 4);
+        FLD(CAL_BASE + 0x50 + 0x4 * j, 4);
+        FLD(CAL_BASE + 0xF0 + 0x4 * j, 4);
+        FLD(CAL_BASE + 0xA0 + 0x4 * j, 4);
+        FLD(CAL_BASE + 0x140 + 0x4 * j, 4);
     }
 }

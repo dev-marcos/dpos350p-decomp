@@ -10,8 +10,9 @@
 #include "libm.h"
 #include "processing.h"
 #include "state/levels_block.h"
+#include "state/buffers.h"
 
-#define MI(o) (*(volatile int *)(0x42E68668u + (o)))
+#define MI(o) (*(volatile int *)(LEVELS_BASE + (o)))
 
 void marker_values_compute(void)
 {
@@ -30,8 +31,8 @@ void marker_values_compute(void)
     sc = (double)MI(0xCC);
     top = LEVELS(reference);
     stp = LEVELS(attenuation);
-    y1 = (double)*(volatile short *)(0x42E5F010u + 2u * (u32)LEVELS(marker2_x));
-    y0 = (double)*(volatile short *)(0x42E5F010u + 2u * (u32)LEVELS(marker1_x));
+    y1 = (double)*(volatile short *)(LEVEL_PLOT + 2u * (u32)LEVELS(marker2_x));
+    y0 = (double)*(volatile short *)(LEVEL_PLOT + 2u * (u32)LEVELS(marker1_x));
     l0 = top - y0 / sc * stp;
     l1 = top - y1 / sc * stp;
     LEVELS(c2_level) = l1;

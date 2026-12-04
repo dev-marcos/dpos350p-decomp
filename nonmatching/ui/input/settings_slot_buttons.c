@@ -17,16 +17,17 @@
 #include "sys_info.h"
 #include "state/touch_buttons.h"
 #include "state/ui_windows.h"
+#include "state/ui_texts.h"
 
 /* Same functions, declared the way the stock code calls them (see the definitions for the
  * full interface): the C must pass exactly these registers. */
 void ui_window_close_raw(u32 id) __asm__("ui_window_close");
 
-#define TB(o) (*(volatile unsigned char *)(0x42E61FF8u + (o)))
+#define TB(o) (*(volatile unsigned char *)(BTN_TABLE + (o)))
 void inv_left(u32 id) __asm__("ui_window_invalidate_from");
 
-#define TX8(o) (*(volatile signed char *)(0x42C2FE74u + (o)))
-#define TX32(o) (*(volatile u32 *)(0x42C2FE74u + (o)))
+#define TX8(o) (*(volatile signed char *)(UI_TEXT_BASE + (o)))
+#define TX32(o) (*(volatile u32 *)(UI_TEXT_BASE + (o)))
 
 void settings_slot_buttons(void)
 {
@@ -42,7 +43,7 @@ void settings_slot_buttons(void)
     TB(0x124 + 10 * i) = 0;
     BREC_BYTE0 = 0;
     SI(settings_slot) = i + 1;
-    m = *(volatile unsigned char *)(0x42E64520u + 0x67);
+    m = *(volatile unsigned char *)(WREC_BASE + 0x67);
     if (m == 1) {
         settings_slot_save();
     } else if (m == 2) {

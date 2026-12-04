@@ -15,9 +15,10 @@
 #include "state/bode_block.h"
 #include "state/gen_block.h"
 #include "shared/access.h"
+#include "state/buffers.h"
 
-#define SYS 0x40544E68u
-#define DREC 0x42E554B0u
+#define SYS SYS_INFO_BASE
+#define DREC SETTINGS_D
 #define W(a) (*(volatile u32 *)(a))
 #define DD(a) (*(volatile double *)(a))
 #define U16(v) ((unsigned short)(v))

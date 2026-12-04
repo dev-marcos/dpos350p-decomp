@@ -7,13 +7,15 @@
 
 #include "hw/fpga.h"
 #include "ui/input.h"
+#include "state/gen_block.h"
+#include "state/touch_buttons.h"
 
-#define TBU(o) touch_button_update((volatile unsigned char *)(0x42E61FF8u + (o)))
+#define TBU(o) touch_button_update((volatile unsigned char *)(BTN_TABLE + (o)))
 
 void touch_buttons_6xx_update(void)
 {
     TBU(0x64C);
-    if (*(volatile unsigned char *)(0x42E3F984u + 0xC) == 0) {
+    if (*(volatile unsigned char *)(GENS_BASE + 0xC) == 0) {
         TBU(0x624);
         TBU(0x62E);
         TBU(0x638);

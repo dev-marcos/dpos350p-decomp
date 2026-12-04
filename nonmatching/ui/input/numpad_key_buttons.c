@@ -10,7 +10,7 @@
 #include "ui/windows.h"
 #include "state/touch_buttons.h"
 
-#define TB(o) (*(volatile unsigned char *)(0x42E61FF8u + (o)))
+#define TB(o) (*(volatile unsigned char *)(BTN_TABLE + (o)))
 void inv_left(u32 id) __asm__("ui_window_invalidate_from");
 
 void numpad_key_buttons(void)

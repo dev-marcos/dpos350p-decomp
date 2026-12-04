@@ -12,13 +12,14 @@
 #include "ui/draw.h"
 #include "ui/screens.h"
 #include "sys_info.h"
+#include "state/ui_texts.h"
 
 void battery_empty_check(void)
 {
     u32 cx = SI(plot_x0) + (SI(plot_width) >> 1);
     u32 cy = SI(plot_y0) + (SI(plot_height) >> 1);
     if (SI(battery_level) == 0) {
-        unsigned char *p = (unsigned char *)(0x42C2FE74u + 0xDD00);
+        unsigned char *p = (unsigned char *)(UI_TEXT_BASE + 0xDD00);
         timer_stop(0);
         draw_target_default();
         message_box_draw(cx + (signed char)p[0x194], cy + (signed char)p[0x195], *(u32 *)p, 0);

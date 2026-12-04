@@ -24,5 +24,5 @@ void list_a_page_mark(void)
     if (lim > end)
         lim = end;
     if (start < lim)
-        __aeabi_memset_entry((void *)(0x40544E68u + 0x5DC6u + start), lim - start, 1);
+        __aeabi_memset_entry((void *)(SYS_INFO_BASE + 0x5DC6u + start), lim - start, 1);
 }

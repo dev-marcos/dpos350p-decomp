@@ -9,7 +9,7 @@
 #include "processing.h"
 #include "state/levels_block.h"
 
-#define MB32(o) (*(volatile int *)(0x42E68668u + (o)))
+#define MB32(o) (*(volatile int *)(LEVELS_BASE + (o)))
 #define SRC (*(volatile short *volatile *)0x42E68CB0u)
 
 static int sdv(int a, int b)

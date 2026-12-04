@@ -14,10 +14,11 @@
 #include "state/ui_windows.h"
 #include "shared/access.h"
 #include "state/ui_texts.h"
+#include "state/touch_buttons.h"
 
-#define SYS 0x40544E68u
+#define SYS SYS_INFO_BASE
 
-#define BTN 0x42E61FF8u              /* touch button records */
+#define BTN BTN_TABLE              /* touch button records */
 
 void screenshot_view_frame_draw(void)
 {

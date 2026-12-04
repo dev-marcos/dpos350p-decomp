@@ -386,8 +386,8 @@ STATIC-CONFIRMED; the roles are DERIVED.
   - with SYS_INFO+0x3C (stop) set, it only clears SYS+0x38;
   - otherwise it runs the full acquisition (`full_acquisition_entry`, when SYS+0x28 = 0) or
     `runtime_sweep_path`, then `runtime_state_commit_copy`.
-- **`runtime_sweep_path`** (Hack name) runs only for run modes 1, 2, 3, 5 and 0x13 (byte
-  0x42E68BC8) and only with no touch activity. It re-arms, then loops while SYS+0x700 <
+- **`runtime_sweep_path`** (Hack name) runs only while the window on top of the window stack
+  (byte 0x42E68BC8, `g_win_top`) is 1, 2, 3, 5 or 0x13, and only with no touch activity. It re-arms, then loops while SYS+0x700 <
   SYS16+8. Each pass runs:
   1. `one_runtime_capture_step`;
   2. `runtime_state_commit_copy`;

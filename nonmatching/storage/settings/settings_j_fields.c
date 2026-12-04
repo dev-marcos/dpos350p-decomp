@@ -8,13 +8,14 @@
 #include "hw/fpga.h"
 #include "storage/settings.h"
 #include "sys_info.h"
+#include "state/buffers.h"
 
 void settings_j_fields(void)
 {
     u32 i;
     if (SI(ch1_enabled))
         for (i = 0; i < SI(block_points); i++)
-            serializer_process_field((volatile void *)(0x42AC7CF4u + 2 * i), 2);
+            serializer_process_field((volatile void *)(ROLL_HIST_BUF + 2 * i), 2);
     if (SI(ch2_enabled))
         for (i = 0; i < SI(block_points); i++)
             serializer_process_field((volatile void *)(0x42B29F44u + 2 * i), 2);
